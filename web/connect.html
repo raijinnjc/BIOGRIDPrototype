@@ -20,13 +20,13 @@
 <main>
 <aside id="directory" aria-label="Direktori fasilitas">
 <div class="searchbox">
-<h1>Jelajahi Bangka</h1>
-<p class="lead">Cari peluang pemanfaatan limbah cair sawit (POME). Pasokan dan penerimaan belum dikonfirmasi.</p>
+<h1>Cari mitra di Bangka</h1>
+<p class="lead">Pilih lokasi di peta untuk menguji biaya kirim limbah cair sawit (POME). Belum ada mitra terkonfirmasi.</p>
 <div id="modes" role="group" aria-label="Jenis fasilitas yang dicari">
 <button data-mode="mill" aria-pressed="true">Cari pemasok</button><button data-mode="plant" aria-pressed="false">Cari penerima</button>
 </div>
-<label id="originLabel" for="origin">Pembangkit pilihan</label><div class="searchline originline"><select id="origin"></select><button id="inspectOrigin" disabled>Detail asal</button></div>
-<div class="searchline"><input id="query" type="search" placeholder="Cari fasilitas atau perusahaan" aria-label="Cari fasilitas atau perusahaan"><button id="filter" aria-controls="filters" aria-expanded="false">Filter</button></div>
+<label id="originLabel" for="origin">Pembangkit pilihan</label><div class="searchline originline"><select id="origin"></select><button id="inspectOrigin" disabled>Profil asal</button></div>
+<div class="searchline"><input id="query" type="search" placeholder="Nama fasilitas atau perusahaan" aria-label="Cari fasilitas atau perusahaan"><button id="filter" aria-controls="filters" aria-expanded="false">Filter</button></div>
 <div id="filters" hidden>
 <label>Wilayah<select id="region"><option value="">Semua wilayah</option></select></label>
 <label>Radius lurus (km)<input id="radius" type="number" min="0" max="20000" step="any" placeholder="Tanpa batas"></label>
@@ -40,27 +40,32 @@
 </aside>
 <section id="atlas" aria-label="Peta fasilitas Pulau Bangka">
 <div id="map" aria-label="Peta interaktif. Gunakan tombol panah serta plus dan minus."></div>
-<div id="mapTools"><button id="fit">Lihat semua</button><button id="layers" aria-expanded="false" aria-controls="options">Lapisan</button></div>
+<div id="mapTools"><button id="fit" title="Tampilkan seluruh lokasi" aria-label="Tampilkan seluruh lokasi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/></svg></button><button id="satellite" aria-pressed="false">Satelit</button><button id="layers" aria-expanded="false" aria-controls="options">Lapisan</button></div>
 <div id="options" hidden>
-<label><input type="checkbox" id="prov" checked> Provinsi Bangka Belitung</label>
+<strong id="basemap">Peta lokal</strong><p id="imagery" role="status"></p>
+<label for="locate">Lihat sekitar kota</label><select id="locate"><option value="">Pilih kota</option></select>
+<label><input type="checkbox" id="places" checked> Nama kota</label>
+<label><input type="checkbox" id="prov"> Provinsi Bangka Belitung</label>
 <label><input type="checkbox" id="lines" checked> Garis kandidat</label>
 <button id="probe">Periksa layanan PIKSEL</button>
-<p id="service" role="status">Citra dan jalan belum terverifikasi. Peta lokal tetap aktif.</p>
+<p id="service" role="status">PIKSEL dan rute jalan belum terverifikasi.</p>
 <a href="https://piksel.big.go.id/en/docs/services/web-services/" target="_blank" rel="noopener">Dokumentasi BIG ↗</a>
 </div>
-<div id="legend"><span class="mill">PKS</span><span class="plant">Biogas</span><span class="home">Pilihan awal</span><small>Garis putus-putus menunjukkan jarak lurus, bukan rute jalan.</small></div>
+<div id="legend"><span class="mill">Pabrik sawit</span><span class="plant">Biogas</span><small id="guide">Pilih penanda untuk memeriksa lokasi.</small></div>
 <p id="status" role="status">Menyiapkan peta lokal…</p>
 <button id="listToggle" aria-expanded="false" aria-controls="results">Daftar fasilitas</button>
 </section>
 </main>
 <dialog id="detail" aria-labelledby="title"><div class="top"><strong id="panelName">Profil fasilitas</strong><button data-close>Tutup</button></div>
-<h2 id="title"></h2><div id="profile"></div>
-<div class="row actions"><button id="pick">Bandingkan</button><button class="primary" id="plan">Uji pasangan</button></div>
+<div id="summary"><h2 id="title"></h2><p id="company"></p><div id="journey"></div><p id="assurance"></p></div>
+<div class="row actions"><button id="pick">Bandingkan</button><button class="primary" id="plan">Uji biaya kirim</button></div>
+<details id="evidence"><summary>Lokasi, kapasitas dan sumber</summary><div id="profile"></div></details>
 <form id="cost" hidden>
 <h3>Rencana pengiriman</h3>
 <p>Isi asumsi untuk satu pasangan. Angka contoh hanya untuk belajar. Semua biaya dalam rupiah.</p>
 <button type="button" id="example">Isi contoh hipotetis</button>
 <div id="fields"></div>
+<details id="capacity"><summary>Batas kapasitas</summary><p>Isi batas jika diketahui. Jika kosong, model menganggap kapasitas cukup.</p><div id="capFields"></div></details>
 <details id="economy"><summary>Asumsi pembangkit</summary><div id="economyFields"></div></details>
 <p id="basis"></p>
 <label class="confirm"><input type="checkbox" required id="consent"><span>Saya mengasumsikan mutu sesuai, pasokan dan penerimaan tersedia untuk skenario ini. Batas kosong dianggap cukup. Nilai pembangkit kosong mengikuti acuan historis Bangka.</span></label>

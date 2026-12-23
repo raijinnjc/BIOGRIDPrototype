@@ -16,7 +16,7 @@ for(const [name,value] of Object.entries({clientWidth:980,clientHeight:680,offse
 HTMLElement.prototype.scrollIntoView=()=>{}
 HTMLElement.prototype.getClientRects=()=>[]
 for(const d of document.querySelectorAll('dialog')){
-  d.showModal=()=>d.open=true;d.close=()=>{d.open=false;d.onclose?.()}
+  d.show=d.showModal=()=>d.open=true;d.close=()=>{d.open=false;d.onclose?.()}
 }
 const create=document.createElementNS.bind(document)
 document.createElementNS=(ns,tag)=>{const x=create(ns,tag);if(tag==='svg')x.createSVGRect=()=>({});return x}
@@ -24,7 +24,7 @@ for(const c of document.querySelectorAll('[checked]'))c.checked=true
 const storage=new Map()
 const location={assign(url){this.url=url}}
 const context=vm.createContext({...explore,Element:dom.Element,console,window,document,navigator:{platform:'Mac',userAgent:'Mozilla',appVersion:'5.0'},location,AbortController,
-  sessionStorage:{setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),
+  sessionStorage:{setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,matchMedia:q=>({matches:process.argv.includes('--mobile')&&/max-width|reduced-motion/.test(q)}),
   ResizeObserver:class{observe(){}},fetch:async(path,options={})=>{
     if(path.endsWith('json'))return {ok:true,json:async()=>JSON.parse(read(path.slice(1)))}
     const body=options.body||''
@@ -55,7 +55,30 @@ if(context.L){
  assert.equal(run('markers.getLayers().length'),count()+1)
  assert.equal($('status').textContent,'')
 
+ assert(document.querySelector('.leaflet-overlay-pane path'))
+ $('prov').checked=true;$('prov').onchange()
  assert(document.querySelectorAll('.leaflet-overlay-pane path').length>=2)
+ // Synthetic tile events verify layer switching without contacting EOX.
+ $('satellite').click()
+ const tiles=run("Object.values(map._layers).find(l=>l instanceof L.TileLayer)")
+ assert.match(tiles._url,/s2cloudless-2024_3857/)
+ tiles.fire('tileload');tiles.fire('load')
+ assert($('map').classList.contains('satView'))
+ tiles.fire('tileerror')
+ await new Promise(resolve=>setTimeout(resolve,15))
+ assert(!$('map').classList.contains('satView'))
+ assert.equal($('satellite').getAttribute('aria-pressed'),'false')
+ assert.match($('status').textContent,/lokal/)
+ $('satellite').click();$('satellite').click()
+ assert.equal(run("Object.values(map._layers).filter(l=>l instanceof L.TileLayer).length"),0)
+ $('radius').value='50';$('radius').oninput()
+ assert(run('edges.getLayers().some(item=>item instanceof L.Circle&&item.getRadius()===50000)'))
+ $('radius').value='';$('radius').oninput()
+ const pin=run("pins.get('BG03')")
+ run("openProfile(byId('BG05'));openProfile(byId('BG03'))")
+ assert.equal(pin,run("pins.get('BG03')"))
+ assert.match($('journey').textContent,/Tengkalat/)
+ $('detail').close()
  console.log('Leaflet projection, clusters and land paths rendered in synthetic DOM',Math.round(performance.now()-start),'ms including Python /config and test wait')
 }else assert.match($('status').textContent,/tidak tersedia/)
 $('query').value='Palmindo';$('query').oninput()
