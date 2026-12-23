@@ -8,7 +8,8 @@ const CAMERA_STEP_MS=380
 const COLOR_MS=360
 const ORBIT_MS=150000
 
-export function viewport(canvas,inspect,failed){
+export function viewport(canvas,inspect,failed,projectLabel){
+  const anchor=new T.Vector3()
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-8,8,5,-5,.1,80)
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
   const compact=matchMedia('(max-width: 680px)').matches
@@ -106,6 +107,10 @@ export function viewport(canvas,inspect,failed){
       }
     }
     renderer.render(scene,camera)
+    if(selected&&projectLabel){
+      anchor.set(...centers[selected]).project(camera)
+      projectLabel((1+anchor.x)/2,(1-anchor.y)/2)
+    }
   }
   // One frame loop. A manual zoom can interrupt zoom without freezing the lid.
   const tracks=new Map()

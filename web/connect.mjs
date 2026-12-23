@@ -509,6 +509,8 @@ $('cost').oninput=invalidate
 $('example').onclick=()=>{invalidate();fill();$('p-volume').focus()}
 $('send').onclick=()=>{
   try{
+    sessionStorage.setItem('bg-return',JSON.stringify({mode,origin:origin.id,active:current.id,checked:[...checked],
+      filters:Object.fromEntries(['query','region','radius','identity','sort','profileType'].map(id=>[id,$(id).value]))}))
     sessionStorage.setItem('bg-plan',JSON.stringify(calculations.get(key(current)).plan))
     location.assign('/?pair=1#sim')
   }catch{$('outcome').append(node('p','Aktifkan penyimpanan tab untuk membuka simulator.'))}
@@ -618,6 +620,37 @@ document.addEventListener('keydown',e=>{
   if(!$('options').hidden)toggle('layers','options')
   if(!$('filters').hidden)toggle('filter','filters')
 })
+$('expandMap').onclick=()=>{
+  dismiss()
+  const wide=main.classList.toggle('wide')
+  $('expandMap').textContent=wide?'Tampilkan daftar':'Sembunyikan daftar'
+  $('expandMap').setAttribute('aria-expanded',String(!wide))
+  map?.invalidateSize({animate:false})
+}
+async function restorePair(){
+  try{
+    const state=JSON.parse(sessionStorage.getItem('bg-return'))
+    if(!state||!['mill','plant'].includes(state.mode))return
+    const plan=JSON.parse(sessionStorage.getItem('bg-plan'))
+    const src=byId(state.origin),dst=byId(state.active)
+    if(!src||!dst||!dst.roles.includes(state.mode)||!src.roles.includes(state.mode==='mill'?'plant':'mill'))return
+    const ids=pair(src,dst,state.mode)
+    if(ids.supplier!==plan.supplier||ids.receiver!==plan.receiver)return
+    sessionStorage.removeItem('bg-return')
+    changeMode(state.mode)
+    $('origin').value=src.id;start()
+    for(const id of ['query','region','radius','identity','sort','profileType'])$(id).value=state.filters[id]
+    for(const id of state.checked.slice(0,3))if(id!==src.id&&byId(id)?.roles.includes(mode))checked.add(id)
+    render()
+    if(!rows.some(s=>s.id===dst.id))clearFilters()
+    openProfile(dst)
+    const result=await json('/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(plan)})
+    if(origin===src&&current===dst&&$('detail').open&&$('cost').hidden){
+      calculations.set(key(dst),result)
+      showResult(result)
+    }
+  }catch{ /* A fresh visit or blocked tab storage leaves the directory usable. */ }
+}
 async function init(){
   try{
     const registry=await json('/facilities.json')
@@ -642,6 +675,7 @@ async function init(){
   }
   try{
     defaults=(await json('/config')).defaults
+    restorePair()
     $('basis').textContent='Asumsi Bangka per tahun. Target '+num(defaults.target_kwh)+' kWh, internal '+num(defaults.base_kwh)+' kWh, nilai hingga target Rp'+num(defaults.target_value_rp_kwh)+'/kWh, surplus Rp'+num(defaults.surplus_value_rp_kwh)+'/kWh. Biaya rinci menggantikan proksi. Isi biaya angkut pulang-pergi per rit, atau tarif per km dengan jarak satu arah. Waktu opsional untuk perbandingan. Acuan listrik bisa diganti pada bagian Asumsi pembangkit.'
   }catch{$('plan').disabled=true;$('plan').textContent='Server simulasi tidak tersedia'}
 }

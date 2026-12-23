@@ -19,7 +19,7 @@
 <button id="compareTab" disabled data-screen-link="analysis">Strategi</button>
 <a id="connectLink" href="/connect">Connect</a>
 <span id="navLine" aria-hidden="true"></span></nav>
-<div class="mastActions"><button class="library" id="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</button><button id="export" aria-label="Ekspor hasil" class="action" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Ekspor</span></button></div>
+<div class="mastActions"><button id="launcher" aria-label="Cari tindakan" aria-keyshortcuts="Control+k Meta+k" title="Cari tindakan (Ctrl atau ⌘ K)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m15 15 5 5"/></svg></button><button class="library" id="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</button><button id="export" aria-label="Ekspor hasil" class="action" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Ekspor</span></button></div>
 </header>
 <main>
 <div class="workspace" id="workspace">
@@ -28,11 +28,20 @@
 <p>Limbah cair sawit (POME) bisa diolah menjadi biogas untuk menghasilkan listrik. Di Bangka, penjualan listrik pada 2018 hingga 2020 selalu di bawah target.</p>
 <p class="premise">Jika listrik di atas target tidak dibayar, kapan sebaiknya pembangkit berhenti membeli POME?</p>
 <button id="begin" class="primary" data-screen-link="lab">Coba simulasi <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="startTour" disabled><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-11 7Z"/></svg>Demo 90 detik</button>
 <p class="access">Tanpa akun. Hasil simulasi bisa diunduh.</p>
+</section>
+<section id="tour" hidden aria-labelledby="tourTitle">
+<div class="row"><span id="tourCount"></span><button id="tourExit" class="plain">Akhiri demo</button></div>
+<progress id="progress" max="5" value="1" aria-label="Langkah demo"></progress>
+<div id="chapter" aria-live="polite"><h2 id="tourTitle" tabindex="-1"></h2><p id="tourText"></p><div id="tourData"></div><p id="tourReason"></p></div>
+<div class="row"><button id="tourPrev">Kembali</button><button id="tourNext" class="primary">Lanjut</button></div>
+<p class="foot">Gunakan ← dan → untuk berpindah. Esc mengakhiri demo.</p>
 </section>
 <section class="visual" aria-label="Proses pengolahan POME">
 <div class="stage" id="stage">
 <canvas id="world" tabindex="0" aria-label="Model industri konseptual. Geser untuk memutar, gunakan panah kiri atau kanan, tombol tambah, kurang dan Home. Pilih tahap di bawah."></canvas>
+<div id="anchor" hidden><svg aria-hidden="true" width="100%" height="100%"><line id="leader" x1="80" y1="44" stroke="currentColor" stroke-width="1.5"/><circle id="pin" r="4" fill="currentColor"/></svg><button id="sceneNext"><span id="partName"></span><small id="nextPart"></small></button></div>
 <div id="readout" hidden><span id="allocation"></span><div class="gauge"><div id="portion"></div></div></div>
 <div id="flat" hidden></div>
 <div class="tools" id="tools" hidden>
@@ -58,17 +67,17 @@
 <div class="experiment">
 <div class="row price"><label for="surplus_value_rp_kwh">Nilai listrik di atas target</label><div class="unit"><input id="surplus_value_rp_kwh" type="number" min="0" step="any" inputmode="decimal" aria-describedby="boundary"><span>Rp/kWh</span></div></div>
 <div class="track"><input type="range" id="price" aria-describedby="boundary" min="0" max="2000" value="0" step="1" aria-label="Nilai surplus dalam rupiah per kWh"><i id="mark" hidden></i></div>
-<p id="boundary"></p>
+<button id="boundary" aria-label="Lihat perhitungan ambang biaya"></button>
 <div class="trials" role="group" aria-label="Uji nilai listrik surplus dalam rupiah per kWh">
 <button id="zero">Rp0</button><button id="below" hidden></button><button id="above" hidden></button><button id="try">Rp1.575</button>
 </div>
-<p id="changed"></p>
+<div id="delta" hidden></div><p id="changed"></p>
 </div>
 <div id="feedback" role="status" aria-atomic="true">Menyiapkan simulasi…</div>
 <button hidden id="retry">Coba lagi</button>
 <div class="energy"><div class="row"><span id="delivered"></span><span id="gap"></span></div><div class="rail" aria-hidden="true"><i id="flow"></i><i id="internal"></i><b id="goal"></b></div><div class="row energyKey"><span id="own"></span><span id="extra"></span></div></div>
 <p id="limits"></p>
-<button id="edit">Parameter lanjutan</button>
+<div class="row labTools"><button id="edit">Parameter lanjutan</button><button id="library">Skenario saya</button></div>
 <p id="portable" hidden>Versi portabel · Hanya skenario dan nilai surplus yang bisa diubah.</p>
 <button class="primary" id="analyse" disabled data-screen-link="analysis">Bandingkan strategi</button>
 </aside>
@@ -108,6 +117,21 @@
 </footer>
 <noscript>Aktifkan JavaScript untuk mencoba skenario.</noscript>
 </div>
+<dialog id="commands" aria-labelledby="cmdTitle"><div class="row"><h2 id="cmdTitle">Cari tindakan</h2><button data-close>Tutup</button></div>
+<input type="search" id="findCmd" aria-label="Cari tindakan" placeholder="Simulasi, riset, ekspor…" autocomplete="off"><div id="actions"></div></dialog>
+<dialog id="saved" aria-labelledby="savedTitle">
+<div class="row"><h2 id="savedTitle">Skenario saya</h2><button data-close>Tutup</button></div>
+<p>Disimpan di browser ini. Setiap skenario dihitung ulang saat dibuka.</p>
+<div class="row storage"><input id="scenarioName" aria-label="Nama skenario" maxlength="56" placeholder="Nama skenario"><button id="saveCase" class="primary">Simpan</button></div>
+<label id="loadFile">Impor parameter dari JSON BIOGRID<input id="importCase" type="file" accept="application/json,.json"></label>
+<p id="saveStatus" role="status"></p><div id="savedRows"></div>
+<button id="compareSaved" disabled>Bandingkan dua pilihan</button><div id="savedCompare" aria-live="polite"></div>
+</dialog>
+<dialog id="economics" aria-labelledby="costTitle">
+<div class="row"><h2 id="costTitle">Kapan surplus bernilai?</h2><button data-close>Tutup</button></div>
+<p id="equation"></p><div id="samples" aria-live="polite"></div>
+<p>Setiap baris memakai asumsi kapasitas dan biaya yang sama. Pilih harga untuk mencobanya. Ambang biaya saja tidak menjamin listrik tambahan bisa disalurkan.</p>
+</dialog>
 <dialog id="settings" aria-labelledby="setTitle">
 <div class="row"><h2 id="setTitle">Parameter skenario</h2><button data-close>Tutup</button></div>
 <p>Perubahan dihitung langsung. Satuan energi dan volume memakai periode satu tahun.</p>
@@ -121,10 +145,10 @@
 <section id="past"><h3>Seberapa jauh penjualan listrik dari target?</h3>
 <p id="historicalGoal"></p><div id="history"></div>
 <p>Penjualan tercatat di bawah target selama tiga tahun. Angka ini tidak menjelaskan penyebab kekurangan listrik.</p>
-<button id="readSource">Telusuri perhitungan</button></section>
+<div class="row researchLinks"><button id="readSource">Telusuri perhitungan</button><button id="replay2019">Simulasikan ulang 2019</button></div></section>
 <section id="assumptions" hidden><label for="fieldChoice">Pilih parameter simulasi</label><select id="fieldChoice"></select><div id="register"></div></section>
 <section id="sources" hidden><h3>Publikasi acuan</h3><p id="citation"></p>
-<h3>Rekonstruksi neto</h3><p id="netBasis"></p><p id="costBasis"></p>
+<h3>Rekonstruksi neto</h3><div id="researchWalk"></div><p id="netBasis"></p><p id="costBasis"></p><button id="testBoundary">Uji ambang skenario aktif</button>
 
 <h3>Batas interpretasi</h3><p>Model satu aliran tidak memverifikasi donor, rute, mutu, izin, jam operasi maupun kontrak penjualan. Kapasitas kosong dianggap tidak mengikat. Tarif historis menjadi asumsi nilai hingga target. Nilai surplus dapat berbeda.</p>
 </section>

@@ -46,8 +46,8 @@ const viewport=Function('T','plant','applyScenario','centers','matchMedia','devi
   class {constructor(fn){resize=fn} observe(){} disconnect(){}},id=>pending.delete(id),cb=>{pending.set(++nextFrame,cb);return nextFrame},{now:()=>now},Visibility,schedule,id=>delays.delete(id))
 const canvas={ownerDocument:page,clientWidth:800,clientHeight:500,getBoundingClientRect(){return {left:0,top:0,width:this.clientWidth,height:this.clientHeight}},
  addEventListener(){},removeEventListener(){},setPointerCapture(){}}
-let picked
-const view=viewport(canvas,id=>{picked=id;view.focus(id)},()=>assert.fail())
+let picked,anchor
+const view=viewport(canvas,id=>{picked=id;view.focus(id)},()=>assert.fail(),(x,y)=>{anchor=[x,y]})
 view.update(data[0])
 const batch=root.children.map(o=>o.uuid)
 for(const [w,h] of [[292,220],[674,400],[520,410],[860,510]]){
@@ -63,6 +63,7 @@ for(const [w,h] of [[292,220],[674,400],[520,410],[860,510]]){
   const e={clientX:(p.x+1)*w/2,clientY:(1-p.y)*h/2,isPrimary:true,button:0}
   canvas.onpointerdown(e);canvas.onpointerup(e)
   assert.equal(picked,'digester')
+  assert(anchor.every(n=>Number.isFinite(n)&&Math.abs(n-.5)<.001))
   view.focus(picked,true)
   assert(root.children.find(o=>o.userData.part==='lid').position.y>1)
   const before=cam.position.clone()

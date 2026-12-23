@@ -436,6 +436,105 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media(max-width:680px){
  nav:has(#connectLink){gap:4px;overflow-x:auto}
  nav:has(#connectLink)>:is(a,button){white-space:nowrap;font-size:clamp(11px,3.4vw,13px);flex-shrink:0}
+}
+
+/* Guided study, personal simulations and command search */
+.mast #launcher{padding:0;width:44px;height:44px;border:0;background:none;color:var(--color-muted)}
+#launcher:hover,#startTour:hover{color:var(--color-accent)}
+#story #begin,#startTour{display:inline-flex;vertical-align:middle;margin-top:24px}
+#startTour{min-height:52px;margin-left:8px;background:none;border-color:var(--rule);font-size:14px}
+.touring .mast,.touring .modelEnd,.touring #story,.touring #lab{display:none}
+.touring .workspace{min-height:100svh;padding-block:24px}
+.touring .visual{align-self:center;width:100%}
+.touring .stage{height:min(62vh,640px)}
+#tour{grid-area:1 / 1;min-width:0}
+#tourCount{font-size:14px;color:var(--color-muted)}
+#progress{appearance:none;display:block;width:100%;height:3px;border:0;margin:12px 0 var(--space-3xl);background:var(--rule);accent-color:var(--color-accent)}
+#progress::-webkit-progress-bar{background:var(--rule)}
+#progress::-webkit-progress-value{background:var(--color-accent)}
+#chapter h2{font-size:clamp(32px,3.4vw,60px);letter-spacing:-.055em}
+#chapter p{margin:16px 0}
+#tourData{margin:24px 0;font-variant-numeric:tabular-nums}
+#tourData .datum{padding:12px 0;border-top:1px solid var(--rule)}
+.datum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.datum span{font-size:14px;color:var(--color-muted)}
+.datum strong{font-weight:560;color:var(--color-ink)}
+#tourData .datum:last-child strong{color:var(--color-accent)}
+#tourNext{padding-inline:var(--space-3xl)}
+#tour .foot{margin-top:12px}
+.labTools{flex-wrap:wrap;gap:4px}
+#library{font-size:14px;padding:4px 0;background:none;border:none;color:var(--color-accent)}
+#lab #boundary{padding:0;border:0;background:none;display:block;text-align:left;line-height:1.5;color:var(--color-muted)}
+#lab #boundary:hover{color:var(--color-ink)}
+#delta{margin-top:12px;display:grid;gap:4px}
+#delta div{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(104px,auto);align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+#delta i,#samples i{height:5px;background:var(--color-accent);display:block}
+#delta b{text-align:right;font-weight:500;overflow-wrap:anywhere}
+#delta div:first-child{color:var(--color-muted)}
+#delta div:first-child i{background:var(--edge)}
+#samples button,#actions button{width:100%;border:0;border-radius:0;border-block-end:1px solid var(--rule);background:none;justify-content:flex-start;text-align:left;padding:12px 8px}
+#samples button{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-variant-numeric:tabular-nums}
+#samples button[aria-pressed=true],#samples button:hover,#actions button:hover{background:var(--surface);color:var(--color-accent)}
+#commands{width:min(94vw,520px)}
+#findCmd,#scenarioName{flex:1;min-width:0;width:100%;text-align:left}
+#saved{width:min(96vw,780px)}
+.storage,#loadFile,#samples,#actions{margin-block:16px}
+#loadFile{display:grid;gap:8px;font-size:14px;color:var(--color-muted)}
+#importCase{width:100%;font-size:13px;text-align:left}
+#savedRows>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-block-start:1px solid var(--rule);padding:8px 0}
+#savedRows label{display:flex;gap:8px;align-items:center;flex:1 1 168px;min-height:44px;overflow-wrap:anywhere}
+#savedRows input{width:18px;min-height:18px;flex:none;accent-color:var(--color-accent)}
+#savedRows button{font-size:13px;border:0;background:none;padding:4px 8px;color:var(--color-muted)}
+#savedRows button:hover{color:var(--color-accent)}
+#savedCompare{overflow:auto;max-width:100%;margin-top:16px}
+#savedCompare table{display:table;min-width:460px;table-layout:fixed;width:100%}
+#savedCompare :is(td,th){display:table-cell;overflow-wrap:anywhere;white-space:normal;width:auto}
+#savedCompare tr{display:table-row}
+#savedCompare tr:first-child{background:var(--surface)}
+@media(max-width:960px){
+ .touring .workspace{grid-template-rows:auto auto;align-content:start}
+ .touring .visual{grid-area:1 / 1;padding:0}
+ .touring #tour{grid-area:2 / 1}
+ .touring .visual :is(.caption,#steps,.explain){display:none}
+ .touring[data-screen=story] .stage{height:28svh;min-height:180px}
+ #tourData{margin:12px 0}
+ #tourData .datum{padding:4px 0}
+ #chapter p,#progress{margin:8px 0}
+ #chapter h2{font-size:28px}
+ .touring .workspace{padding-block:8px}
+}
+@media(max-width:680px){
+ #story #begin,#startTour{width:100%;margin:12px 0 0}
+ #startTour{min-height:44px}
+ #savedRows label{flex-basis:100%}
+ #savedRows button{padding:4px}
+ .mast #export span{display:none}
+ .mast #export{width:44px}
+ .mast .mastActions{gap:4px}
+ .mast .library svg{display:none}
+}
+
+#researchWalk .datum{padding:8px 0;border-bottom:1px solid var(--rule)}
+#researchWalk .datum:nth-child(3) strong{color:var(--color-accent)}
+.researchLinks{flex-wrap:wrap}
+@media(max-width:440px){
+ .mast #export span,.mast .library svg{display:none}
+ .mast .mastActions{gap:4px}
+ .mast #launcher{width:40px}
+}
+
+#anchor{position:absolute;inset:0;color:var(--color-accent);pointer-events:none}
+#anchor>svg{position:absolute;inset:0;filter:drop-shadow(0 1px 2px var(--color-paper))}
+#sceneNext{position:absolute;left:8px;top:8px;display:grid;gap:0;justify-items:start;pointer-events:auto;background:var(--color-paper);border-color:var(--edge);text-align:left}
+#sceneNext small{font-size:12px}
+#sceneNext:hover small{color:var(--color-accent)}
+@media(max-width:680px){#anchor{bottom:48px}}
+.touring #anchor{display:none}
+@media(max-width:960px){
+ .touring #flat{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;inset:0}
+ .touring #flat button{padding:4px;font-size:13px;gap:0}
+ .touring #flat small{font-size:11px}
+ .touring #flat button::before{display:none}
 }</style>
 <style>/* Shared navigation for the study and the geographic workspace. */
 .mast {
@@ -532,7 +631,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 <button id="compareTab" disabled data-screen-link="analysis">Strategi</button>
 
 <span id="navLine" aria-hidden="true"></span></nav>
-<div class="mastActions"><button class="library" id="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</button><button id="export" aria-label="Ekspor hasil" class="action" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Ekspor</span></button></div>
+<div class="mastActions"><button id="launcher" aria-label="Cari tindakan" aria-keyshortcuts="Control+k Meta+k" title="Cari tindakan (Ctrl atau ⌘ K)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m15 15 5 5"/></svg></button><button class="library" id="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</button><button id="export" aria-label="Ekspor hasil" class="action" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Ekspor</span></button></div>
 </header>
 <main>
 <div class="workspace" id="workspace">
@@ -541,11 +640,20 @@ details[open]>summary::after{transform:rotate(225deg)}
 <p>Limbah cair sawit (POME) bisa diolah menjadi biogas untuk menghasilkan listrik. Di Bangka, penjualan listrik pada 2018 hingga 2020 selalu di bawah target.</p>
 <p class="premise">Jika listrik di atas target tidak dibayar, kapan sebaiknya pembangkit berhenti membeli POME?</p>
 <button id="begin" class="primary" data-screen-link="lab">Coba simulasi <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="startTour" disabled><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-11 7Z"/></svg>Demo 90 detik</button>
 <p class="access">Tanpa akun. Hasil simulasi bisa diunduh.</p>
+</section>
+<section id="tour" hidden aria-labelledby="tourTitle">
+<div class="row"><span id="tourCount"></span><button id="tourExit" class="plain">Akhiri demo</button></div>
+<progress id="progress" max="5" value="1" aria-label="Langkah demo"></progress>
+<div id="chapter" aria-live="polite"><h2 id="tourTitle" tabindex="-1"></h2><p id="tourText"></p><div id="tourData"></div><p id="tourReason"></p></div>
+<div class="row"><button id="tourPrev">Kembali</button><button id="tourNext" class="primary">Lanjut</button></div>
+<p class="foot">Gunakan ← dan → untuk berpindah. Esc mengakhiri demo.</p>
 </section>
 <section class="visual" aria-label="Proses pengolahan POME">
 <div class="stage" id="stage">
 <canvas id="world" tabindex="0" aria-label="Model industri konseptual. Geser untuk memutar, gunakan panah kiri atau kanan, tombol tambah, kurang dan Home. Pilih tahap di bawah."></canvas>
+<div id="anchor" hidden><svg aria-hidden="true" width="100%" height="100%"><line id="leader" x1="80" y1="44" stroke="currentColor" stroke-width="1.5"/><circle id="pin" r="4" fill="currentColor"/></svg><button id="sceneNext"><span id="partName"></span><small id="nextPart"></small></button></div>
 <div id="readout" hidden><span id="allocation"></span><div class="gauge"><div id="portion"></div></div></div>
 <div id="flat" hidden></div>
 <div class="tools" id="tools" hidden>
@@ -571,17 +679,17 @@ details[open]>summary::after{transform:rotate(225deg)}
 <div class="experiment">
 <div class="row price"><label for="surplus_value_rp_kwh">Nilai listrik di atas target</label><div class="unit"><input id="surplus_value_rp_kwh" type="number" min="0" step="any" inputmode="decimal" aria-describedby="boundary"><span>Rp/kWh</span></div></div>
 <div class="track"><input type="range" id="price" aria-describedby="boundary" min="0" max="2000" value="0" step="1" aria-label="Nilai surplus dalam rupiah per kWh"><i id="mark" hidden></i></div>
-<p id="boundary"></p>
+<button id="boundary" aria-label="Lihat perhitungan ambang biaya"></button>
 <div class="trials" role="group" aria-label="Uji nilai listrik surplus dalam rupiah per kWh">
 <button id="zero">Rp0</button><button id="below" hidden></button><button id="above" hidden></button><button id="try">Rp1.575</button>
 </div>
-<p id="changed"></p>
+<div id="delta" hidden></div><p id="changed"></p>
 </div>
 <div id="feedback" role="status" aria-atomic="true">Menyiapkan simulasi…</div>
 <button hidden id="retry">Coba lagi</button>
 <div class="energy"><div class="row"><span id="delivered"></span><span id="gap"></span></div><div class="rail" aria-hidden="true"><i id="flow"></i><i id="internal"></i><b id="goal"></b></div><div class="row energyKey"><span id="own"></span><span id="extra"></span></div></div>
 <p id="limits"></p>
-<button id="edit">Parameter lanjutan</button>
+<div class="row labTools"><button id="edit">Parameter lanjutan</button><button id="library">Skenario saya</button></div>
 <p id="portable" hidden>Versi portabel · Hanya skenario dan nilai surplus yang bisa diubah.</p>
 <button class="primary" id="analyse" disabled data-screen-link="analysis">Bandingkan strategi</button>
 </aside>
@@ -621,6 +729,21 @@ details[open]>summary::after{transform:rotate(225deg)}
 </footer>
 <noscript>Aktifkan JavaScript untuk mencoba skenario.</noscript>
 </div>
+<dialog id="commands" aria-labelledby="cmdTitle"><div class="row"><h2 id="cmdTitle">Cari tindakan</h2><button data-close>Tutup</button></div>
+<input type="search" id="findCmd" aria-label="Cari tindakan" placeholder="Simulasi, riset, ekspor…" autocomplete="off"><div id="actions"></div></dialog>
+<dialog id="saved" aria-labelledby="savedTitle">
+<div class="row"><h2 id="savedTitle">Skenario saya</h2><button data-close>Tutup</button></div>
+<p>Disimpan di browser ini. Setiap skenario dihitung ulang saat dibuka.</p>
+<div class="row storage"><input id="scenarioName" aria-label="Nama skenario" maxlength="56" placeholder="Nama skenario"><button id="saveCase" class="primary">Simpan</button></div>
+<label id="loadFile">Impor parameter dari JSON BIOGRID<input id="importCase" type="file" accept="application/json,.json"></label>
+<p id="saveStatus" role="status"></p><div id="savedRows"></div>
+<button id="compareSaved" disabled>Bandingkan dua pilihan</button><div id="savedCompare" aria-live="polite"></div>
+</dialog>
+<dialog id="economics" aria-labelledby="costTitle">
+<div class="row"><h2 id="costTitle">Kapan surplus bernilai?</h2><button data-close>Tutup</button></div>
+<p id="equation"></p><div id="samples" aria-live="polite"></div>
+<p>Setiap baris memakai asumsi kapasitas dan biaya yang sama. Pilih harga untuk mencobanya. Ambang biaya saja tidak menjamin listrik tambahan bisa disalurkan.</p>
+</dialog>
 <dialog id="settings" aria-labelledby="setTitle">
 <div class="row"><h2 id="setTitle">Parameter skenario</h2><button data-close>Tutup</button></div>
 <p>Perubahan dihitung langsung. Satuan energi dan volume memakai periode satu tahun.</p>
@@ -634,10 +757,10 @@ details[open]>summary::after{transform:rotate(225deg)}
 <section id="past"><h3>Seberapa jauh penjualan listrik dari target?</h3>
 <p id="historicalGoal"></p><div id="history"></div>
 <p>Penjualan tercatat di bawah target selama tiga tahun. Angka ini tidak menjelaskan penyebab kekurangan listrik.</p>
-<button id="readSource">Telusuri perhitungan</button></section>
+<div class="row researchLinks"><button id="readSource">Telusuri perhitungan</button><button id="replay2019">Simulasikan ulang 2019</button></div></section>
 <section id="assumptions" hidden><label for="fieldChoice">Pilih parameter simulasi</label><select id="fieldChoice"></select><div id="register"></div></section>
 <section id="sources" hidden><h3>Publikasi acuan</h3><p id="citation"></p>
-<h3>Rekonstruksi neto</h3><p id="netBasis"></p><p id="costBasis"></p>
+<h3>Rekonstruksi neto</h3><div id="researchWalk"></div><p id="netBasis"></p><p id="costBasis"></p><button id="testBoundary">Uji ambang skenario aktif</button>
 
 <h3>Batas interpretasi</h3><p>Model satu aliran tidak memverifikasi donor, rute, mutu, izin, jam operasi maupun kontrak penjualan. Kapasitas kosong dianggap tidak mengikat. Tarif historis menjadi asumsi nilai hingga target. Nilai surplus dapat berbeda.</p>
 </section>
@@ -919,7 +1042,8 @@ const CAMERA_STEP_MS=380
 const COLOR_MS=360
 const ORBIT_MS=150000
 
-function viewport(canvas,inspect,failed){
+function viewport(canvas,inspect,failed,projectLabel){
+  const anchor=new T.Vector3()
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-8,8,5,-5,.1,80)
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
   const compact=matchMedia('(max-width: 680px)').matches
@@ -1017,6 +1141,10 @@ function viewport(canvas,inspect,failed){
       }
     }
     renderer.render(scene,camera)
+    if(selected&&projectLabel){
+      anchor.set(...centers[selected]).project(camera)
+      projectLabel((1+anchor.x)/2,(1-anchor.y)/2)
+    }
   }
   // One frame loop. A manual zoom can interrupt zoom without freezing the lid.
   const tracks=new Map()
@@ -1211,6 +1339,7 @@ function reveal(node,x=0){
   })
 }
 function navigate(next,write=true,focus=true){
+  if(tourActive)endTour()
   if(next==='analysis'&&!valid)next='lab'
   const backwards=screen==='analysis'
   const swap=next!==screen&&(next==='analysis'||screen==='analysis')
@@ -1248,15 +1377,32 @@ window.addEventListener('resize',positionMarker)
 document.fonts?.ready.then(positionMarker)
 function resultsReady(ready){
   valid=ready
-  for(const id of ['export','analyse','compareTab'])$(id).disabled=!ready
+  for(const id of ['export','analyse','compareTab','library','startTour','boundary'])$(id).disabled=!ready
 }
 function inspect(id,instant=false){
   selected=id;opened=false
   viewer?.focus(id,false,instant)
   inspectText()
 }
+function projectLabel(x,y){
+  const dot=$('pin'),line=$('leader')
+  const left=100*Math.max(0,Math.min(1,x))+'%',top=100*Math.max(0,Math.min(1,y))+'%'
+  dot.setAttribute('cx',left);dot.setAttribute('cy',top)
+  line.setAttribute('x2',left);line.setAttribute('y2',top)
+}
+function nextStage(){
+  const order=Object.keys(stages)
+  return order[order.indexOf(selected)+1]||''
+}
+$('sceneNext').onclick=()=>inspect(nextStage())
 function inspectText(){
+  const last=tourResult||latest()
   if(!last)return
+  $('anchor').hidden=!viewer||flat||!selected||tourActive
+  if(selected){
+    put('partName',stages[selected][0])
+    put('nextPart',nextStage()?'Lanjut ke '+stages[nextStage()][0]+' →':'Lihat seluruh proses')
+  }
   const d=last.results.D
   const extra={
     mill:'Basis sebelum batas mesin dan jaringan '+fmt(last.inputs.base_kwh)+' kWh/tahun.',
@@ -1301,8 +1447,8 @@ async function setupViewer(){
   try{
     if(location.search.includes('flat=1'))return fallback()
     const mod=await loadViewer()
-    viewer=mod.viewport($('world'),inspect,fallback)
-    if(last)viewer.update(last)
+    viewer=mod.viewport($('world'),inspect,fallback,projectLabel)
+    if(tourResult||last)viewer.update(tourResult||last)
     changeView(false)
     if(selected)viewer.focus(selected)
   }catch(e){console.warn('3D tidak tersedia',e);fallback()}
@@ -1356,7 +1502,7 @@ function controls(){
   $(priceKey).max=portable?2000:config.bounds[priceKey]
   $(priceKey).required=true
   $(priceKey).step=portable?'1':'any'
-  if(portable){$('edit').hidden=true;$('portable').hidden=false}
+  if(portable){$('library').hidden=true;$('edit').hidden=true;$('portable').hidden=false}
 }
 function setPreset(i,reset=false){
   clearChanges=reset
@@ -1412,16 +1558,7 @@ function calculate(delay=0){
     controller=new AbortController()
     const timeout=setTimeout(()=>{if(ticket===serial)controller.abort()},8000)
     try{
-      let r
-      if(portable){
-        const pair=portable.series[preset]
-        r={...pair[0],...pair[1][inputs[priceKey]],inputs}
-      }else{
-        const res=await fetch('/simulate',{method:'POST',body:JSON.stringify(inputs),
-          headers:{'Content-Type':'application/json'},signal:controller.signal})
-        if(!res.ok)throw Error('Periksa nilai parameter.')
-        r=await res.json()
-      }
+      const r=await evaluate(inputs,preset,controller.signal)
       if(ticket!==serial)return
       last=r
       lastLabel=label
@@ -1547,6 +1684,7 @@ function pairRow(name,before,after,unit,places=2){
 
 // A drag is one comparison even when multiple evaluations finish mid-gesture.
 function compareChange(base,r,label){
+  $('delta').hidden=true
   if(clearChanges||!base.result){
     $('changes').hidden=true
     put('changed','')
@@ -1568,6 +1706,16 @@ function compareChange(base,r,label){
     pairRow('Defisit',a.gap_kwh,b.gap_kwh,'kWh'),
     pairRow('Nilai bersih tambahan',a.increment_net_rp,b.increment_net_rp,'Rp',0))
   const delta=b.purchase_m3-a.purchase_m3
+  $('delta').hidden=!delta
+  if(delta){
+    const peak=Math.max(a.purchase_m3,b.purchase_m3)
+    $('delta').replaceChildren(...[a,b].map((item,i)=>{
+      const row=make('div',''),bar=make('i','')
+      bar.style.width=100*item.purchase_m3/peak+'%'
+      row.append(make('span',i?'Sekarang':'Sebelum'),bar,make('b',fmt(item.purchase_m3)+' m³'))
+      return row
+    }))
+  }
   const onlyPrice=keys.length===1&&keys[0]===priceKey
   const movement=delta?'Pembelian '+(delta>0?'naik':'turun')+' '+fmt(Math.abs(delta))+' m³/tahun.':'Volume pembelian tetap.'
   put('changed',onlyPrice?'Rp'+fmt(before.inputs[priceKey])+' → Rp'+fmt(r.inputs[priceKey])+'/kWh. '+movement:movement)
@@ -1594,6 +1742,7 @@ function offerTrials(threshold,active){
   const cost=threshold===null?'Biaya per kWh tidak terdefinisi karena rendemen nol.':
     'Biaya tambahan Rp'+fmt(threshold,4)+'/kWh.'
   put('boundary',cost+(canCross?' Coba Rp'+fmt(lower)+' lalu Rp'+fmt(upper)+'.':''))
+  $('boundary').textContent+=' Lihat hitungan ↗'
   $('price').setAttribute('aria-valuetext','Rp'+fmt(active)+' per kWh')
 }
 function render(r){
@@ -1648,6 +1797,12 @@ function evidence(r){
   const goal=config.defaults.target_kwh
   put('historicalGoal','Target historis '+fmt(goal)+' kWh per tahun · Tabel 5')
   $('history').replaceChildren(...config.history.map(([year,n])=>chartRow(String(year),fmt(n)+' kWh','Kurang '+fmt(goal-n)+' kWh',100*n/goal)))
+  $('researchWalk').replaceChildren(
+    datum('Produksi bruto',fmt(a.gross_kwh_year)+' kWh'),
+    datum('Dipakai sendiri',fmt(a.own_use_kwh_year)+' kWh'),
+    datum('Listrik neto',fmt(a.net_kwh_year)+' kWh'),
+    datum('Hasil per m³ POME',fmt(config.defaults.yield_kwh_m3,5)+' kWh'),
+    datum('Biaya acuan per m³','Rp'+fmt(config.defaults.cost_rp_m3,4)))
   put('netBasis','Tabel 3 memberi produksi bruto tahunan '+fmt(a.gross_kwh_year)+' kWh. Setelah konsumsi sendiri '+fmt(a.own_use_kwh_year)+' kWh, tersisa '+fmt(a.net_kwh_year)+' kWh. Target Tabel 5 sebesar '+fmt(config.defaults.target_kwh)+' kWh/tahun.')
   put('costBasis','Selisih neto dari '+fmt(a.net_kwh_year)+' ke '+fmt(b.net_kwh_year)+' kWh dibagi tambahan '+fmt(r.reference)+' m³ menghasilkan rendemen acuan. Selisih biaya operasi Tabel 8 dibagi volume yang sama menjadi proksi biaya, bukan harga pasar.')
   if(!$('fieldChoice').children.length){
@@ -1735,6 +1890,286 @@ async function importPair(){
     return -1
   }
 }
+// All scenarios share the Python request contract or its exported portable sweep.
+async function evaluate(inputs,index,signal){
+  if(portable){
+    const [common,series]=portable.series[index]
+    const point=series[inputs[priceKey]]
+    if(!point)throw Error('Di luar rentang portabel')
+    return {...common,...point,inputs}
+  }
+  const res=await fetch('/simulate',{method:'POST',body:JSON.stringify(inputs),
+    headers:{'Content-Type':'application/json'},signal:signal||window.AbortSignal?.timeout?.(8000)})
+  if(!res.ok)throw Error('Periksa nilai parameter.')
+  return res.json()
+}
+const latest=()=>last
+const actionable=(title,handler)=>{
+  const b=make('button',title)
+  b.onclick=handler
+  return b
+}
+function datum(label,value){
+  const row=make('div','')
+  row.className='datum'
+  row.append(make('span',label),make('strong',value))
+  return row
+}
+let tourActive=false,tourResult,tourIndex=0,tourCases,oldStage
+const chapters=[
+ ['Bangka belum mencapai target listrik','Limbah cair sawit (POME) dapat diolah menjadi biogas. Apakah membeli lebih banyak limbah selalu menguntungkan?','mill'],
+ ['Ubah limbah menjadi listrik','Di dalam digester, mikroba menguraikan POME tanpa oksigen. Biogasnya menggerakkan mesin pembangkit.','digester'],
+ ['Berhenti saat target tercapai','Jika surplus tidak dibayar, pembelian tambahan setelah target tercapai hanya menambah biaya.','supply'],
+ ['Beri nilai pada surplus','Sekarang listrik di atas target juga dibayar. Ini asumsi untuk percobaan.','grid'],
+ ['Apa yang membatasi produksi?','Nilai surplus tetap tinggi. Kali ini ruang pengolahan hanya separuh pasokan acuan.','digester']
+]
+function chapter(i){
+  if(!tourActive||!tourCases)return
+  const [title,copy,stage]=chapters[i]
+  tourIndex=i
+  tourResult=tourCases[[0,0,0,1,2][i]]
+  const {inputs,results:{D},target,threshold}=tourResult
+  put('tourCount','Bangka   /   '+(i+1)+' dari 5 · '+[15,15,20,25,15][i]+' detik')
+  $('progress').value=i+1
+  put('tourTitle',title);put('tourText',copy)
+  const values=$('tourData')
+  values.replaceChildren()
+  if(!i){
+    for(const [year,n] of config.history)values.append(datum('Penjualan '+year,fmt(n)+' kWh'))
+    values.append(datum('Target per tahun',fmt(config.defaults.target_kwh)+' kWh'))
+  }else if(i===1){
+    values.append(datum('Listrik internal neto',fmt(inputs.base_kwh)+' kWh'),datum('Hasil per m³ POME',fmt(inputs.yield_kwh_m3,3)+' kWh'))
+  }else{
+    values.append(datum('Nilai surplus','Rp'+fmt(inputs[priceKey])+'/kWh'),datum('Biaya per kWh','Rp'+fmt(threshold,4)),
+      datum('Pembelian per tahun',fmt(D.purchase_m3)+' m³'),datum('Listrik tersalur',fmt(D.sale_kwh)+' kWh'),
+      D.gap_kwh?datum('Kekurangan',fmt(D.gap_kwh)+' kWh'):datum('Surplus baru',fmt(D.increment_surplus_kwh)+' kWh'))
+  }
+  if(i===4)values.append(datum('Batas pengolahan',fmt(inputs.admissible_m3)+' m³'))
+  if(i===2)values.append(datum('Pembelian tetap',fmt(tourResult.results.B.purchase_m3)+' m³'))
+  put('tourReason',['Penjualan historis, Tabel 5. Langkah berikutnya memakai model tahunan.','Hasil per m³ merupakan rekonstruksi dari studi Bangka.',
+    'Strategi adaptif mencapai target dengan pembelian lebih sedikit daripada volume tetap.',
+    'Nilai surplus melampaui biaya per kWh. Model memanfaatkan seluruh pasokan acuan.',
+    'Target '+fmt(target)+' kWh tidak terjangkau. Ketersediaan dan kapasitas aktual masih perlu dikonfirmasi.'][i])
+  $('tourPrev').disabled=i===0
+  put('tourNext',i===4?'Lihat sumber':'Lanjut')
+  displayScene(tourResult);inspect(stage)
+  if(viewer&&!flat&&i===1){opened=true;viewer.focus(stage,true);inspectText()}
+  reveal($('chapter'))
+}
+function endTour(){
+  tourActive=false;tourResult=null;tourCases=null
+  document.body.classList.remove('touring')
+  $('tour').hidden=true
+  if(last){displayScene(last);inspect(oldStage)}
+  if(ownsFullscreen&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})
+  ownsFullscreen=false
+  $('startTour').focus()
+}
+async function beginTour(){
+  if(!valid||tourActive)return
+  if(screen!=='story')navigate('story')
+  oldStage=selected
+  tourActive=true
+  document.body.classList.add('touring')
+  $('tour').hidden=false
+  $('tourNext').disabled=$('tourPrev').disabled=true
+  $('tourExit').focus()
+  window.scrollTo?.(0,0)
+  put('tourTitle','Menyiapkan demo…')
+  for(const id of ['tourCount','tourText','tourData','tourReason'])put(id,'')
+  const job=++demoSerial
+  ownsFullscreen=!document.fullscreenElement
+  if(ownsFullscreen)document.documentElement.requestFullscreen?.().catch(()=>{})
+  try{
+    // Hold the surplus price constant when testing the processing limit.
+    const cases=await Promise.all([0,2,3].map(i=>{
+      const inputs={...config.defaults,...config.presets[i][2]}
+      if(i===3)inputs[priceKey]=config.presets[2][2][priceKey]
+      return evaluate(inputs,i)
+    }))
+    if(!tourActive||job!==demoSerial)return
+    tourCases=cases;$('tourNext').disabled=false;chapter(0)
+  }catch{if(tourActive&&job===demoSerial)put('tourTitle','Demo belum tersedia. Periksa koneksi ke simulator.')}
+}
+$('replay2019').onclick=()=>{
+  $('evidence').close();navigate('lab');setPreset(5)
+}
+$('testBoundary').onclick=()=>{
+  $('evidence').close();navigate('lab');$('boundary').click()
+}
+let demoSerial=0,ownsFullscreen=false
+$('startTour').onclick=beginTour
+$('tourExit').onclick=endTour
+$('tourPrev').onclick=()=>chapter(Math.max(0,tourIndex-1))
+$('tourNext').onclick=()=>{
+  if(tourIndex<4)chapter(tourIndex+1)
+  else{endTour();$('footStudy').click()}
+}
+
+let sampleSerial=0
+$('boundary').onclick=async()=>{
+  if(!valid)return
+  const job=++sampleSerial,{threshold:t,inputs:x}=last
+  open('economics')
+  put('equation',t===null?'Rendemen nol. Biaya tiap kWh tidak dapat dihitung.':
+    'Biaya termasuk peluang donor Rp'+fmt(last.joint_cost,4)+'/m³ dibagi '+fmt(x.yield_kwh_m3,5)+' kWh/m³ menghasilkan Rp'+fmt(t,4)+'/kWh.')
+  put('samples','Menghitung pilihan…')
+  const prices=[...new Set([0,Number(x[priceKey]),1575,...(t===null?[]:[Math.max(0,Math.ceil(t)-1),Math.floor(t)+1])])]
+    .filter(n=>n<=Number($(priceKey).max)).sort((a,b)=>a-b)
+  try{
+    const points=await Promise.all(prices.map(n=>evaluate({...x,[priceKey]:n},preset)))
+    if(job!==sampleSerial||!$('economics').open)return
+    const peak=Math.max(1,...points.map(r=>r.results.D.purchase_m3))
+    $('samples').replaceChildren(...points.map((r,i)=>{
+      const d=r.results.D
+      const b=actionable('',()=>{$('economics').close();price(prices[i])})
+      b.setAttribute('aria-pressed',String(x[priceKey]===prices[i]))
+      const bar=make('i','')
+      bar.style.width=100*d.purchase_m3/peak+'%'
+      b.append(datum('Rp'+fmt(prices[i],6)+'/kWh',fmt(d.purchase_m3)+' m³'),bar,
+        make('small','Nilai bersih tambahan Rp'+fmt(d.increment_net_rp,0)+'/tahun'))
+      return b
+    }))
+  }catch{if(job===sampleSerial)put('samples','Perhitungan gagal. Tutup lalu coba lagi.')}
+}
+
+// Store only local inputs. Always re-evaluate, including imported files.
+const storageKey='biogrid.scenarios.1'
+let saved=[],selectedCases=new Set(),saveSerial=0
+function checkedInputs(x){
+  if(!x||typeof x!=='object'||Object.keys(x).length!==Object.keys(fields).length||
+     !Object.keys(fields).every(k=>Number.isFinite(x[k])||(x[k]===null&&config.defaults[k]===null)))throw Error()
+  return x
+}
+function commitCases(items){
+  try{
+    if(items.length>40){put('saveStatus','Maksimal 40 skenario. Hapus satu untuk melanjutkan.');return}
+    window.localStorage.setItem(storageKey,JSON.stringify(items))
+    saved=items;selectedCases.clear();listCases()
+    put('saveStatus','Perubahan tersimpan di browser ini.')
+  }catch{put('saveStatus','Penyimpanan browser tidak tersedia. Gunakan ekspor JSON.')}
+}
+function listCases(){
+  saveSerial++
+  $('savedCompare').replaceChildren()
+  $('compareSaved').disabled=selectedCases.size!==2
+  const rows=$('savedRows')
+  rows.replaceChildren()
+  saved.forEach(({name,inputs},i)=>{
+    const item=make('div',''),label=make('label',''),box=make('input','')
+    box.type='checkbox';box.checked=selectedCases.has(i)
+    box.onchange=()=>{
+      if(box.checked)selectedCases.add(i);else selectedCases.delete(i)
+      for(const el of rows.querySelectorAll('input'))el.disabled=selectedCases.size===2&&!el.checked
+      saveSerial++;$('savedCompare').replaceChildren();$('compareSaved').disabled=selectedCases.size!==2
+    }
+    label.append(box,make('strong',name))
+    item.append(label,actionable('Buka',async()=>{
+      const job=++saveSerial
+      try{
+        await evaluate(checkedInputs(inputs))
+        if(job!==saveSerial||!$('saved').open)return
+        $('saved').close()
+        const index=7+(connectOrigin?1:0)
+        config.presets[index]=[name,'Asumsi tersimpan di perangkat ini.',inputs]
+        if(!$('personal')){
+          const option=make('option','');option.id='personal';option.value=index;$('preset').append(option)
+        }
+        put('personal',name);setPreset(index)
+      }catch{put('saveStatus','Parameter tidak dapat dihitung.')}
+    }),actionable('Salin',()=>commitCases([...saved,{name:(name.slice(0,47)+' salinan'),inputs}])),
+    actionable('Ubah nama',()=>{
+      const next=window.prompt('Nama skenario',name)?.trim().slice(0,56)
+      if(next)commitCases(saved.map((s,j)=>i===j?{...s,name:next}:s))
+    }),actionable('Hapus',()=>{if(window.confirm('Hapus '+name+'?'))commitCases(saved.filter((_,j)=>j!==i))}))
+    rows.append(item)
+  })
+}
+$('library').onclick=()=>{
+  if(!valid||portable)return
+  open('saved')
+  $('saveCase').disabled=$('importCase').disabled=false
+  $('scenarioName').value=lastLabel.slice(0,56)
+  selectedCases.clear()
+  try{
+    const items=JSON.parse(window.localStorage.getItem(storageKey)||'[]')
+    if(!Array.isArray(items)||items.length>40)throw Error()
+    saved=items.map(s=>({name:String(s.name).slice(0,56),inputs:checkedInputs(s.inputs)}))
+    put('saveStatus',saved.length?'Centang dua skenario untuk membandingkan hasil.':'Belum ada skenario tersimpan.')
+    listCases()
+  }catch{put('saveStatus','Penyimpanan lokal tidak dapat dibaca.');$('saveCase').disabled=true;$('importCase').disabled=true}
+}
+$('saveCase').onclick=()=>{
+  const name=$('scenarioName').value.trim().slice(0,56)
+  if(!name){put('saveStatus','Beri nama skenario.');return}
+  commitCases([...saved,{name,inputs:last.inputs}])
+}
+$('importCase').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  const job=++saveSerial
+  try{
+    if(file.size>100000)throw Error()
+    const doc=JSON.parse(await file.text())
+    if(doc.model!=='BIOGRID'||doc.version!==config.version||typeof doc.scenario!=='string')throw Error()
+    const inputs=checkedInputs(doc.inputs)
+    await evaluate(inputs)
+    if(job===saveSerial&&$('saved').open)commitCases([...saved,{name:doc.scenario.slice(0,56),inputs}])
+  }catch{put('saveStatus','Pilih ekspor JSON BIOGRID versi model ini, maksimal 100 KB, dengan parameter valid.')}
+}
+$('compareSaved').onclick=async()=>{
+  const pair=[...selectedCases].map(i=>saved[i]),job=++saveSerial
+  put('savedCompare','Menghitung dua skenario…')
+  try{
+    const [a,b]=await Promise.all(pair.map(s=>evaluate(s.inputs)))
+    if(job!==saveSerial)return
+    const table=make('table','')
+    function add(...cells){
+      const tr=make('tr','')
+      tr.append(...cells.map((text,k)=>make(!k||!table.children.length?'th':'td',text)))
+      table.append(tr)
+    }
+    add('Adaptif per tahun',...pair.map(s=>s.name))
+    for(const [key,[title,unit]] of Object.entries(fields)){
+      if(a.inputs[key]!==b.inputs[key])add(title+' ('+unit+')',fmt(a.inputs[key],6),fmt(b.inputs[key],6))
+    }
+    for(const j of [0,1,2,5,6])add(headers[j],...[a,b].map(r=>fmt(r.results.D[columns[j]],j>4?0:2)))
+    $('savedCompare').replaceChildren(table)
+  }catch{if(job===saveSerial)put('savedCompare','Periksa koneksi dan parameter.')}
+}
+
+function commands(){
+  const list=[['Kasus Bangka','storyTab'],['Mulai simulasi','simTab'],['Demo 90 detik','startTour'],
+    ['Bandingkan strategi','compareTab'],['Buka riset','info'],['Ekspor hasil','export'],['Skenario saya','library'],
+    ['Atur ulang simulasi','reset'],['Jelajahi Connect','connectLink']]
+  const query=$('findCmd').value.toLowerCase().trim()
+  const items=list.filter(([name,id])=>config&&$(id)&&!$(id).disabled&&!$(id).hidden&&name.toLowerCase().includes(query))
+  $('actions').replaceChildren(...items.map(([name,id])=>actionable(name,()=>{
+    $('commands').close()
+    if(['library','reset'].includes(id))navigate('lab')
+    if(id==='export'&&screen==='story')navigate('lab')
+    $(id).click()
+  })))
+  if(!items.length)put('actions','Tidak ada tindakan yang cocok.')
+}
+$('launcher').onclick=()=>{
+  $('findCmd').value='';commands();open('commands');$('findCmd').focus()
+}
+$('findCmd').oninput=commands
+$('findCmd').onkeydown=e=>{if(e.key==='Enter')$('actions').querySelector('button')?.click()}
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
+  if(tourActive){
+    if(e.key==='Escape')endTour()
+    if(!tourCases||e.target===$('world'))return
+    if(e.key==='ArrowRight')$('tourNext').click()
+    if(e.key==='ArrowLeft')$('tourPrev').click()
+  }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();$('launcher').click()
+  }
+})
+
 async function init(){
   try{
     config=portable?.config||await (await fetch('/config')).json()

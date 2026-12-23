@@ -238,3 +238,11 @@ html,body{overflow-x:clip}
  main.inspecting #atlas{min-height:140px}
  main.inspecting #map .leaflet-control-scale{display:none}
 }
+
+#expandMap{position:absolute;top:16px;left:72px;z-index:1;background:var(--color-paper);font-size:13px}
+@media(min-width:801px){
+ main.wide{grid-template-columns:minmax(0,1fr)}
+ main.wide aside{display:none}
+}
+@media(max-width:800px){#expandMap{display:none}}
+@media(max-width:1150px){main.inspecting #expandMap{display:none}}
