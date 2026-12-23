@@ -361,3 +361,8 @@ details[open]>summary::after{transform:rotate(225deg)}
  #lab #preset{margin-top:4px}
  #lab .energy{margin-top:8px}
 }
+#connectLink{justify-content:center;min-height:44px}
+@media(max-width:680px){
+ nav:has(#connectLink){gap:4px;overflow-x:auto}
+ nav:has(#connectLink)>:is(a,button){white-space:nowrap;font-size:clamp(11px,3.4vw,13px);flex-shrink:0}
+}

@@ -1,0 +1,399 @@
+{
+  "sources": {
+    "I": [
+      "IFFCO · ERCO 2023",
+      "https://iffco.com/wp-content/uploads/2025/02/Emirates-Refining-Co-Ltd-ERCO.pdf"
+    ],
+    "E": [
+      "Evonik · Mill List 2024",
+      "https://www.evonik.com/content/dam/evonik/documents/Mill%20List%202024%20%281%29.pdf.coredownload.pdf#page=12"
+    ],
+    "K": [
+      "Kao · semester I 2025",
+      "https://www.kao.com/content/dam/sites/kao/www-kao-com/global/en/sustainability/pdf/progress-2025-001.pdf"
+    ],
+    "M": [
+      "M.P. Evans · lokasi pabrik",
+      "https://www.mpevans.co.uk/plantations/operational-excellence/mills"
+    ],
+    "B": [
+      "M.P. Evans · pembangkitan",
+      "https://www.mpevans.co.uk/sustainability/environment/biogas-generation"
+    ],
+    "P": [
+      "Pemprov Babel · 14 Mei 2018",
+      "https://babelprov.go.id/siaran_pers/peresmian-pltbg-sungai-terlung-masyarakat-berharap-berdampak-terhadap-peningkatan-ekonomi"
+    ],
+    "PZ": [
+      "PZ Cussons · April 2024, daftar pabrik",
+      "https://www.pzcussons.com/wp-content/uploads/2024/04/PZC-Palm-Oil-Supplier-Mill-List-April-2024-vf.pdf#page=8"
+    ],
+    "W": [
+      "Wilmar · Daftar ketertelusuran, hlm. 2",
+      "https://www.wilmar-international.com/docs/default-source/default-document-library/sustainability/supply-chain/180426_MNA-PG_L2.pdf#page=2"
+    ],
+    "ES": [
+      "ESDM · Daftar PLTBg POME, entri 21",
+      "https://ebtke.esdm.go.id/api/storage/2025/elibrary/file/xlYZhs1MO6_11022025023103.pdf#page=75"
+    ],
+    "KL": [
+      "KLHK · Peserta PROPER 2023–2024, hlm. 96",
+      "https://proper.kemenlh.go.id/propercms/uploads/magazine/docs/sk/magazineSK_140_Penetapan_Peserta_PROPER_2023-2024_Adendum_II_%28Salinan%29-1.pdf#page=96"
+    ],
+    "MD": [
+      "Bank Mandiri · Laporan Keberlanjutan 2024, hlm. 153",
+      "https://www.bankmandiri.co.id/documents/38265486/271063758/SR%2BMandiri%2B2024_ID%2BLowres.pdf/615a77e5-2a64-7157-3bc3-891e5110bf48?t=1741000066101#page=153"
+    ],
+    "FE": [
+      "Ferrero · Juli 2024–Juni 2025, hlm. 17",
+      "https://www.ferrero.com/int/sites/ferrero_int/files/2026-05/20260506-mill-list-july-2024-june-2025.pdf#page=17"
+    ]
+  },
+  "sites": [
+    {
+      "id": "BG01",
+      "name": "Tengkalat",
+      "company": "Gunung Pelawan Lestari, grup M.P. Evans",
+      "roles": [
+        "mill",
+        "plant"
+      ],
+      "area": "Bangka",
+      "coordinates": [
+        105.988442,
+        -1.621789
+      ],
+      "uml": "PO1000006652",
+      "identity": "operator",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "M",
+      "sources": [
+        "M",
+        "B",
+        "I",
+        "K"
+      ],
+      "contact": "enquiries@mpevans.co.uk",
+      "contactSource": "M",
+      "observed": null,
+      "checked": "2026-12-23",
+      "note": "Titik kompleks dari operator. Daftar industri berbeda sekitar 205 m. Biogas internal terdokumentasi. Lokasi digester dan penerimaan dari luar belum terverifikasi."
+    },
+    {
+      "id": "BG02",
+      "name": "Fenyen Agro Lestari",
+      "company": "Fenyen Agro Lestari",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka",
+      "coordinates": [
+        105.976557,
+        -1.808549
+      ],
+      "uml": "PO1000014237",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "I",
+      "sources": [
+        "I",
+        "K"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2023",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG03",
+      "name": "Palmindo Mitra Lestari",
+      "company": "Palmindo Mitra Lestari",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka",
+      "coordinates": [
+        105.89459,
+        -1.98953
+      ],
+      "uml": "PO1000007535",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "I",
+      "sources": [
+        "I"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2023",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG04",
+      "name": "Gemilang Cahaya Mentari",
+      "company": "Gemilang Cahaya Mentari",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka",
+      "coordinates": [
+        105.789389,
+        -1.950306
+      ],
+      "uml": "PO1000008197",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "I",
+      "sources": [
+        "I"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2023",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG05",
+      "name": "Putra Bangka Mandiri Mill",
+      "company": "Putra Bangka Mandiri",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka",
+      "coordinates": [
+        106.00452,
+        -2.16607
+      ],
+      "uml": "PO1000004527",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "E",
+      "sources": [
+        "E",
+        "PZ",
+        "W"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG06",
+      "name": "Bukit Perak",
+      "company": "Bumi Permai Lestari",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka Barat",
+      "coordinates": [
+        105.5509,
+        -1.82015
+      ],
+      "uml": "PO1000001761",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "E",
+      "sources": [
+        "E",
+        "PZ"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG07",
+      "name": "Sawindo Kencana",
+      "company": "Sawindo Kencana",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka Barat",
+      "coordinates": [
+        105.64793,
+        -2.076
+      ],
+      "uml": "PO1000004516",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "E",
+      "sources": [
+        "E",
+        "PZ"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG08",
+      "name": "Maskapai Perkebunan Leidong West",
+      "company": "Maskapai Perkebunan Leidong West",
+      "roles": [
+        "mill"
+      ],
+      "area": "Bangka Barat",
+      "coordinates": [
+        105.476389,
+        -1.901389
+      ],
+      "uml": "PO1000001372",
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "FE",
+      "sources": [
+        "E",
+        "PZ",
+        "FE"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Posisi pabrik dari daftar industri. Akses truk dan status operasi belum diperiksa."
+    },
+    {
+      "id": "BG09",
+      "name": "PLTBg Sungai Terlung",
+      "company": "PT Bangka Biogas",
+      "roles": [
+        "plant"
+      ],
+      "area": "Bangka",
+      "coordinates": null,
+      "uml": null,
+      "identity": "government",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": "2 MW listrik · 2018",
+      "coordinateSource": null,
+      "sources": [
+        "P",
+        "MD"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2018-05-14",
+      "checked": "2026-12-23",
+      "note": "Pemprov menyebut PT Bangka Biogas dan 2 MW pada 2018. Bank Mandiri menyebut PT Bangka Biogas Synergy dan 2,2 MW di Kabupaten Bangka pada 2024. Kesamaan tapak dan dasar selisih perlu dikonfirmasi.",
+      "address": "Cengkong Abang, Mendobarat, Kabupaten Bangka"
+    },
+    {
+      "id": "BG10",
+      "name": "Mutiara Alam Lestari",
+      "company": "Mutiara Alam Lestari",
+      "area": "Bangka Tengah",
+      "roles": [
+        "mill"
+      ],
+      "coordinates": [
+        106.364317,
+        -2.492167
+      ],
+      "uml": null,
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "PZ",
+      "sources": [
+        "PZ",
+        "W"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Titik PKS di Arung Dalam, Koba. Titik ini tidak dipakai untuk pembangkit Mutiara Sumber Energi."
+    },
+    {
+      "id": "BG11",
+      "name": "Mayang",
+      "company": "Gunung Sawit Bina Lestari",
+      "area": "Bangka Barat",
+      "roles": [
+        "mill"
+      ],
+      "coordinates": [
+        105.324017,
+        -2.073717
+      ],
+      "uml": null,
+      "identity": "directory",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": null,
+      "coordinateSource": "PZ",
+      "sources": [
+        "PZ"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "2024",
+      "checked": "2026-12-23",
+      "note": "Titik perkiraan PKS dari daftar ketertelusuran. Proposal pembangkit tidak menetapkan operasi."
+    },
+    {
+      "id": "BG12",
+      "name": "Mutiara Sumber Energi",
+      "company": "PT Mutiara Sumber Energi",
+      "area": "Bangka Tengah",
+      "roles": [
+        "plant"
+      ],
+      "coordinates": null,
+      "uml": null,
+      "identity": "government",
+      "availability": null,
+      "quality": null,
+      "spare_m3": null,
+      "capacity": "2,4 MW · daftar historis ESDM",
+      "coordinateSource": null,
+      "sources": [
+        "ES",
+        "KL"
+      ],
+      "contact": null,
+      "contactSource": null,
+      "observed": "COD 2021",
+      "checked": "2026-12-23",
+      "note": "Posisi pembangkit, status operasi terkini, dan penerimaan POME dari luar belum diverifikasi."
+    }
+  ]
+}

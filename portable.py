@@ -27,6 +27,7 @@ def build():
     css = '\n'.join((web/name).read_text() for name in ['tokens.css','base.css','style.css'])
     css = '\n'.join(line for line in css.splitlines() if not line.startswith('@import'))
     css = css.replace('vendor/Inter.woff2','data:font/woff2;base64,'+base64.b64encode((web/'vendor/Inter.woff2').read_bytes()).decode())
+    body = body.replace('<a id="connectLink" href="/connect">Connect</a>', '')
     icon = 'logo_biogrid_pome_20261223_lime.svg'
     body = body.replace(icon, 'data:image/svg+xml;base64,'+base64.b64encode((web/icon).read_bytes()).decode())
     body = body.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
@@ -48,7 +49,6 @@ window.biogridEmbeddedCases=JSON.parse(await unpack('CASES'))
 """.replace('THREE_SOURCE',three).replace('MODEL_SOURCE',model.replace('export ', '')).replace('CASES',payload)
     body=body.replace('<script type="module" src="app.js"></script>', '<script type="module">'+script+code+'</script>')
     notices='\n'.join(p.read_text() for p in sorted((web/'vendor').glob('*.LICENSE')))
-    (ROOT/'public').mkdir(exist_ok=True)
     (ROOT/'public/index.html').write_text(body+'\n<!--\n'+notices+'\n-->\n')
 
 

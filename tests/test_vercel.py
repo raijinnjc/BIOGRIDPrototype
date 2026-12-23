@@ -44,3 +44,11 @@ class VercelContract(unittest.TestCase):
     def test_invalid(self):
         invoke('/simulate', {'bad': 1}, '400 Bad Request')
         invoke('/simulate', {'bad': 'z' * 5000}, '400 Bad Request')
+
+    def test_connect_pair(self):
+        from test_connect_contract import PLAN
+        from connect import evaluate_pair
+        self.assertEqual(invoke('/pair', PLAN), json.loads(json.dumps(evaluate_pair(PLAN))))
+        invoke('/pair', {}, '400 Bad Request')
+        route = next(r for r in CONFIG['rewrites'] if r['source']=='/connect')
+        self.assertTrue((ROOT / CONFIG['outputDirectory'] / route['destination'].lstrip('/')).is_file())

@@ -528,7 +528,7 @@ function download(type){
   if(!valid)return
   const assumed={...config.defaults,...config.presets[preset][2]}
   const scenario=config.presets[preset][0]+(Object.keys(assumed).some(k=>last.inputs[k]!==assumed[k])?' (diubah)':'')
-  const doc={scenario,preset,model:'BIOGRID',...last,evidence:register(last),
+  const doc={scenario,preset,originalConnectPlan:preset===7?connectOrigin:undefined,model:'BIOGRID',...last,evidence:register(last),
     assumptions:['Satu aliran setara per tahun','Null pada batas berarti tidak mengikat','Kapasitas dan tarif surplus hipotetis'],
     baseline:config.baseline}
   const csv=[['version','scenario','strategy',...columns,'status'],...Object.entries(last.results).map(([k,row])=>
@@ -555,13 +555,38 @@ $('price').onpointerdown=()=>{editStart={result:last,label:lastLabel}}
 $('price').onpointerup=$('price').onpointercancel=$('price').onblur=()=>{editStart=null}
 $('price').oninput=e=>price(e.target.value)
 $('retry').onclick=()=>config?calculate():location.reload()
+// A local handoff is recomputed by the same server before it becomes a preset.
+let connectOrigin
+async function importPair(){
+  if(portable||!location.search.includes('pair=1'))return 0
+  try{
+    const plan=JSON.parse(sessionStorage.getItem('bg-plan'))
+    const response=await fetch('/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(plan)})
+    if(!response.ok)throw Error()
+    const {scenario}=await response.json()
+    const {sites}=await (await fetch('/facilities.json')).json()
+    const title=id=>sites.find(s=>s.id===id).name
+    connectOrigin=plan
+    config.presets.push(['Connect · '+title(plan.supplier)+' → '+title(plan.receiver),
+      'Hipotesis satu pasangan. Biaya rata-rata pada volume rencana, bukan tarif terverifikasi.',scenario.inputs])
+    return config.presets.length-1
+  }catch{
+    return -1
+  }
+}
 async function init(){
   try{
     config=portable?.config||await (await fetch('/config')).json()
+    const initial=await importPair()
     controls()
     if(requested!=='analysis')navigate(requested,false,false)
-    setPreset(0)
+    setPreset(Math.max(0,initial))
+    if(initial<0){
+      const warning=make('p','Skenario Connect tidak tersedia di tab ini. Menampilkan acuan Bangka.')
+      $('preset').before(warning)
+    }
     setupViewer()
+    if(location.search.includes("riset=1"))$("info").click()
   }catch(e){
     navigate('lab',false,false)
     $('feedback').classList.add('problem')

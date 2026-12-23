@@ -6,6 +6,7 @@
   --color-accent:#c6ee80;--color-accent-ink:#172011;--color-focus:#defeae;
   --panel:#19201e;--rule:#39433f;--edge:#697770;--surface:#222c28;
   --amber:#ffc577;--backdrop:#050908bc;--scene:#1e2a28;--soft:#3c514b;--shadow:#04090880;
+  --sea:#101d22;--island:#a2b9ab;--veil:rgba(5,9,8,.32);
   --text-md:16px;--container:1592px;--gutter:44px;--space-3xl:32px;
   --ease-out:cubic-bezier(.2,.82,.22,1);--dur-micro:110ms;--dur-short:180ms;
 }
