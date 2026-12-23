@@ -14,6 +14,7 @@ const roles={mill:'PKS',plant:'Biogas'}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const mobile=()=>matchMedia('(max-width:800px)').matches
 const main=document.querySelector('main')
+main.classList.add('js')
 const checked=new Set(),calculations=new Map()
 let sites=[],sources,defaults,mode='mill',origin,current,rows=[],map,markers,edges,province,request,detailTrigger
 const byId=id=>sites.find(s=>s.id===id)
@@ -38,16 +39,18 @@ function toggle(id,target){
   el.hidden=!el.hidden
   $(id).setAttribute('aria-expanded',String(!el.hidden))
 }
-function animate(el){
-  if(!el.animate||reduced())return
-  el.getAnimations().forEach(a=>a.cancel())
-  el.animate([{transform:mobile()?'translateY(18px)':'translateX(16px)',opacity:.55},{transform:'none',opacity:1}],
-    {duration:230,easing:'cubic-bezier(.23,1,.32,1)'})
+// CSS transitions retarget from the current visual state, including on dismissal.
+function dismiss(){
+  if($('detail').open)$('detail').close()
+  current=null
+  request?.abort();request=null
+  main.classList.remove('inspecting')
+  if(map){map.stop();map.invalidateSize({pan:false})}
 }
 function list(show){
   main.classList.toggle('list',show)
   $('listToggle').setAttribute('aria-expanded',String(show))
-  if(show)animate($('results'))
+  if(show){dismiss();refreshSelection()}
 }
 function fit(){
   if(!map)return
@@ -57,33 +60,163 @@ function fit(){
     paddingTopLeft:[48,68],paddingBottomRight:[44,mobile()?128:80],maxZoom:11,animate:false
   })
 }
-function marker(s,start=false){
+const pins=new Map()
+const glyph={
+  mill:'M3 20V10l6-4v5l6-4v5h2l1-9h2l1 17H3Zm4-5v2m4-2v2m4-2v2',
+  plant:'M13 2 4 14h7l-1 8 10-13h-8l1-7Z'
+}
+function marker(s,start){
   const type=start?originType():mode
   const title=s.name+' · '+kind(s)+(start?' · Pilihan awal':'')
-  const mark=L.marker(coords(s),{title,keyboard:true,icon:L.divIcon({
-    className:'pin '+type+(start?' home':checked.has(s.id)||current?.id===s.id?' focus':''),
-    html:'',iconSize:[38,38]})})
+  const mark=L.marker(coords(s),{title,keyboard:true,autoPanOnFocus:false,icon:L.divIcon({
+    className:'pin '+type+(start?' home':''),
+    html:'<span class="siteIcon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyph[type]+'"/></svg></span>',iconSize:[44,44]})})
   mark.on('add',()=>{
     const icon=mark.getElement()
-    icon?.setAttribute('aria-label',title)
-    if(icon)icon.dataset.site=s.id
+    if(icon){icon.setAttribute('aria-label',title);icon.dataset.site=s.id;stylePin(s.id,mark)}
   })
-  mark.bindTooltip(node('span',title),{direction:'top',offset:[0,-12]})
+  mark.bindTooltip(node('span',title),{direction:'top',offset:[0,-19]})
   mark.on('click',()=>openProfile(s,start))
   return mark
 }
+function stylePin(id,mark){
+  const icon=mark.getElement()
+  if(!icon)return
+  const active=current?.id===id
+  icon.classList.toggle('focus',active)
+  icon.classList.toggle('picked',checked.has(id))
+  icon.setAttribute('aria-pressed',String(active))
+  mark.setZIndexOffset(active?1500:id===origin.id?800:0)
+}
 function paint(){
   if(!map||!origin)return
-  markers.clearLayers();edges.clearLayers()
   const visible=rows.filter(s=>s.coordinates)
-  const pins=visible.map(s=>marker(s))
-  if(origin.coordinates)pins.unshift(marker(origin,true))
-  markers.addLayers?markers.addLayers(pins):pins.forEach(p=>markers.addLayer(p))
-  if(origin.coordinates&&$('lines').checked){
-    for(const s of visible.filter(s=>checked.has(s.id)||s.id===current?.id)){
-      L.polyline([coords(origin),coords(s)],{color:'#c9ef8c',dashArray:'5 7',weight:2,interactive:false}).addTo(edges)
+  const targets=origin.coordinates?[origin,...visible]:visible
+  const ids=new Set(targets.map(s=>s.id))
+  for(const [id,mark] of pins){
+    if(!ids.has(id)||mark.isOrigin!==(origin.id===id)){
+      markers.removeLayer(mark);pins.delete(id)
     }
   }
+  for(const s of targets){
+    if(!pins.has(s.id)){
+      const mark=marker(s,s.id===origin.id)
+      mark.isOrigin=s.id===origin.id
+      pins.set(s.id,mark);markers.addLayer(mark)
+    }
+    stylePin(s.id,pins.get(s.id))
+  }
+  map.fire('directorychange')
+  edges.clearLayers()
+  if(origin.coordinates&&$('lines').checked){
+    for(const s of visible.filter(s=>checked.has(s.id)||s.id===current?.id)){
+      const active=current?.id===s.id
+      const path=[coords(origin),coords(s)]
+      L.polyline(path,{color:'#101314',weight:5,opacity:.6,interactive:false}).addTo(edges)
+      L.polyline(path,{color:active?'#fffbe6':'#c9ef8c',dashArray:'5 7',weight:2.5,interactive:false}).addTo(edges)
+    }
+  }
+  const radius=Number($('radius').value)
+  const hasLink=edges.getLayers().length>0
+  if(origin.coordinates&&radius>0&&radius<=300){
+    L.circle(coords(origin),{radius:radius*1000,weight:1.5,color:'#d8f6ab',fillOpacity:.055,interactive:false}).addTo(edges)
+  }
+  $('guide').textContent=hasLink?'Garis putus-putus menunjukkan jarak lurus.':current&&!current.coordinates?'Lokasi ini belum memiliki koordinat.':'Pilih lokasi di peta atau daftar untuk menguji biaya.'
+}
+function focusSite(s){
+  if(!map)return
+  map.stop()
+  map.invalidateSize({pan:false})
+  if(!s.coordinates)return
+  const phone=mobile(),wide=matchMedia('(min-width:1151px)').matches
+  const zoom=map.getZoom()
+  const pos=map.project(coords(s),zoom)
+  const offset=phone?[0,12]:[wide?200:0,0]
+  const center=map.unproject(pos.add(offset),zoom)
+  const mark=pins.get(s.id)
+  if(mark&&markers.getVisibleParent&&markers.getVisibleParent(mark)!==mark){
+    const z=Math.min(12,zoom+2)
+    const target=map.unproject(map.project(coords(s),z).add(offset),z)
+    map.flyTo(target,z,{animate:!reduced(),duration:.46})
+  }else map.panTo(center,{animate:!reduced(),duration:.38,easeLinearity:.32})
+}
+// Reference labels only. Geographic sources in docs/connect/ATLAS.md.
+const towns=[
+  ['Pangkalpinang',-2.133,106.117],['Sungailiat',-1.85575,106.117611],
+  ['Mentok',-2,105.083],['Belinyu',-1.633,105.767],['Toboali',-2.99972,106.46556]
+]
+function setupAtlas(){
+  const townLayer=L.layerGroup()
+  for(const [name] of towns)option('locate',name,name)
+  $('locate').onchange=()=>{
+    const place=towns.find(([name])=>name===$('locate').value)
+    if(!place)return
+    dismiss()
+    $('places').checked=true
+    townLayer.addTo(map)
+    $('locate').value=''
+    toggle('layers','options')
+    map.stop().flyTo(place.slice(1),10,{animate:!reduced(),duration:.5})
+    $('layers').focus({preventScroll:true})
+  }
+  for(const [name,y,x] of towns){
+    L.marker([y,x],{icon:L.divIcon({className:'town',html:name,iconSize:[110,18],iconAnchor:[0,9]}),
+      interactive:false,keyboard:false,zIndexOffset:-3000}).addTo(townLayer)
+  }
+  townLayer.addTo(map)
+  function layoutLabels(){
+    const points=markers.getLayers().map(pin=>map.latLngToLayerPoint(pin.getLatLng()))
+    const occupied=[]
+    townLayer.eachLayer(place=>{
+      const label=place.getElement()
+      if(!label)return
+      const {x,y}=map.latLngToLayerPoint(place.getLatLng())
+      const blocked=points.some(p=>Math.abs(y-p.y)<31&&x-p.x<25&&x-p.x>-115)
+        ||occupied.some(p=>Math.abs(y-p.y)<19&&Math.abs(x-p.x)<100)
+      label.hidden=blocked
+      if(!blocked)occupied.push({x,y})
+    })
+  }
+  map.on('zoomend moveend directorychange',layoutLabels)
+  layoutLabels()
+  $('places').onchange=()=>{
+    if($('places').checked){townLayer.addTo(map);layoutLabels()}
+    else townLayer.remove()
+  }
+  const credit='<a href="https://maps.eox.at/">EOX::Maps</a> · <a href="https://s2maps.eu/">Sentinel-2 cloudless</a> by <a href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>'
+  let layer,timeout,notice
+  const button=$('satellite')
+  function imagery(enabled,failed=false){
+    clearTimeout(timeout);clearTimeout(notice)
+    if(layer){layer.off('load tileerror tileload');layer.remove();layer=null}
+    $('map').classList.remove('satView')
+    button.setAttribute('aria-pressed',String(enabled))
+    button.textContent=enabled?'Memuat…':'Satelit'
+    button.setAttribute('aria-label',enabled?'Kembali ke peta lokal':'Tampilkan citra satelit 2024')
+    $('basemap').textContent=enabled?'Sentinel-2 · 2024':'Natural Earth · lokal'
+    $('imagery').textContent=enabled?'Mosaik tahunan. Detail tapak dan jalan perlu verifikasi.':'Garis pantai dan nama kota tersedia tanpa koneksi.'
+    $('status').textContent=failed?'Satelit tidak tersedia. Peta lokal aktif.':''
+    if(failed)notice=setTimeout(()=>{$('status').textContent=''},4200)
+    if(!enabled)return
+    const tiles=L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',{
+      attribution:credit,maxNativeZoom:14,maxZoom:15,noWrap:true,updateWhenIdle:true,keepBuffer:1
+    })
+    layer=tiles
+    let loaded=0
+    const fail=()=>{if(tiles===layer)imagery(false,true)}
+    timeout=setTimeout(fail,9500)
+    tiles.on('tileload',()=>loaded++)
+    tiles.on('tileerror',()=>setTimeout(fail,0))
+    tiles.on('load',()=>{
+      if(layer!==tiles||!loaded)return
+      clearTimeout(timeout)
+      $('map').classList.add('satView')
+      button.textContent='Satelit 2024'
+    })
+    tiles.addTo(map)
+  }
+  button.onclick=()=>imagery(!layer)
+  imagery(navigator.onLine===true)
 }
 async function json(path,options={}){
   const r=await fetch(path,options)
@@ -104,40 +237,42 @@ async function geography(){
     }):L.layerGroup()).addTo(map)
     new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('map'))
     paint();fit()
+    setupAtlas()
     const [land,admin]=await Promise.allSettled([json('/bangka.geojson'),json('/province.geojson')])
     const attribution='<a href="https://www.naturalearthdata.com/">Natural Earth 1:10m</a>'
     if(land.status==='fulfilled'){
-      L.geoJSON(land.value,{attribution,interactive:false,style:{color:'#608179',weight:1.2,fillColor:'#243c36',fillOpacity:1}}).addTo(map).bringToBack()
+      L.geoJSON(land.value,{attribution,interactive:false,style:{className:'landmass',color:'#608179',weight:1.2,fillColor:'#243c36',fillOpacity:1}}).addTo(map).bringToBack()
       $('status').textContent=''
     }else $('status').textContent='Daratan gagal dimuat. Titik dan daftar tetap tersedia.'
     if(admin.status==='fulfilled'){
-      province=L.geoJSON(admin.value,{attribution,interactive:false,style:{color:'#8cae9a',weight:1.5,fillColor:'#496753',fillOpacity:.25}})
+      province=L.geoJSON(admin.value,{attribution,interactive:false,style:{color:'#8cae9a',weight:1.5,fillColor:'#496753',fillOpacity:.04}})
       if($('prov').checked)province.addTo(map)
     }else{
       $('prov').disabled=true;$('prov').checked=false
       $('status').textContent+=' Batas provinsi tidak tersedia.'
     }
     edges.eachLayer(l=>l.bringToFront())
-    const name=L.marker([-2.29,106.08],{icon:L.divIcon({className:'island',html:'BANGKA',iconSize:[96,20]}),interactive:false,keyboard:false,zIndexOffset:-2000})
-    const label=()=>map.getZoom()<=9?name.addTo(map):name.remove()
-    label();map.on('zoomend',label)
+    map.on('click',()=>{
+      if(!$('options').hidden)toggle('layers','options')
+      if($('detail').open&&$('cost').hidden)dismiss()
+    })
   }catch{
     map?.remove();map=null
     $('status').textContent='Peta tidak tersedia. Jelajahi fasilitas melalui daftar.'
-    $('mapTools').hidden=true
+    $('mapTools').hidden=true;$('legend').hidden=true
     if(mobile())list(true)
   }
 }
 function refreshSelection(){
   $('compare').disabled=!checked.size
-  $('compare').textContent='Bandingkan ('+checked.size+')'
+  $('compare').textContent=checked.size?'Bandingkan ('+checked.size+')':'Bandingkan'
   for(const box of document.querySelectorAll('.result input')){
     box.checked=checked.has(box.value)
     box.disabled=checked.size>=3&&!box.checked
   }
   for(const item of document.querySelectorAll('.result'))item.classList.toggle('active',item.dataset.site===current?.id)
   if(current){
-    $('pick').textContent=checked.has(current.id)?'Hapus pilihan':'Pilih untuk dibandingkan'
+    $('pick').textContent=checked.has(current.id)?'Hapus pilihan':'Bandingkan'
     $('pick').disabled=checked.size>=3&&!checked.has(current.id)
   }
   paint()
@@ -158,7 +293,7 @@ function render(){
   close.onclick=()=>{list(false);$('listToggle').focus()}
   $('results').replaceChildren(close)
   const points=rows.filter(r=>r.coordinates).length
-  $('count').textContent=valid?rows.length+' kandidat · '+points+' bertitik':'Radius 0–20.000 km'
+  $('count').textContent=valid?rows.length+' kandidat · '+points+' di peta':'Radius 0–20.000 km'
   $('listToggle').textContent='Daftar ('+rows.length+')'
   if(!origin.coordinates)$('results').append(node('p','Titik asal belum tersedia. Jarak dan radius belum bisa dihitung.'))
   if(!rows.length)$('results').append(node('p','Tidak ada kandidat yang sesuai. Coba hapus filter.'))
@@ -171,7 +306,7 @@ function render(){
     const item=node('div',undefined,'result');item.dataset.site=s.id
     const b=node('button'),line=node('span',undefined,'row')
     line.append(node('strong',s.name),node('span',s.km==null?'—':km(s.km),'km'))
-    b.append(line,node('small',kind(s)+' · '+s.area),node('small',status[s.identity]+' · '+(s.coordinates?'Titik tersedia':'Tanpa titik')),node('small','POME belum dikonfirmasi · '+(calculations.has(key(s))?'Skenario tersedia':'Perlu asumsi')))
+    b.append(line,node('small',kind(s)+' · '+s.area+(s.coordinates?'':' · Tanpa titik')),node('small',status[s.identity]+' · '+(calculations.has(key(s))?'Sudah diuji':'Belum dikonfirmasi'),'proof'))
     b.onclick=()=>openProfile(s)
     const label=node('label'),c=node('input')
     c.type='checkbox';c.value=s.id;c.setAttribute('aria-label','Bandingkan '+s.name)
@@ -186,11 +321,13 @@ function clearFilters(){
   render()
 }
 function start(){
+  dismiss()
   origin=byId($('origin').value);checked.clear();current=null
   $('radius').disabled=!origin.coordinates
   clearFilters();fit()
 }
 function changeMode(value){
+  if(mode===value&&origin)return
   mode=value
   for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
   $('originLabel').textContent=mode==='mill'?'Pembangkit pilihan':'Pabrik sawit pilihan'
@@ -203,19 +340,28 @@ function changeMode(value){
   start()
 }
 function openProfile(s,source=false){
-  if(!$('detail').open)detailTrigger={element:document.activeElement,id:s.id}
+  if(current?.id===s.id&&$('detail').open){focusSite(s);return}
+  request?.abort();request=null
+  detailTrigger={element:document.activeElement,id:s.id}
+  main.classList.add('inspecting')
+  if(!$('options').hidden)toggle('layers','options')
+  if(!$('filters').hidden)toggle('filter','filters')
   current=s;list(false);refreshSelection()
-  if(map&&s.coordinates){
-    map.stop()
-    const [y,x]=coords(s)
-    const point=map.project([y,x],map.getZoom())
-    const offset=mobile()?[0,0]:[Math.min(map.getSize().x*.2,190),0]
-    map.panTo(map.unproject(point.add(offset)),{animate:!reduced(),duration:.3})
-  }
+  $('evidence').open=source
+  $('capacity').open=false
+  $('economy').open=false
+  $('company').textContent=s.company+' · '+s.area
+  const [from,to]=mode==='mill'?[s,origin]:[origin,s]
+  $('journey').hidden=source
+  $('journey').replaceChildren(node('strong',km(distance(origin.coordinates,s.coordinates))),
+    node('small',s.coordinates&&origin.coordinates?'Garis lurus · rute jalan belum diketahui':'Koordinat salah satu lokasi belum tersedia'),
+    node('span',from.name+' → '+to.name))
+  $('assurance').textContent=source?'Lokasi awal pencarian.':'Ketersediaan POME dan penerimaan belum dikonfirmasi.'
+  focusSite(s)
   $('title').textContent=s.name
   $('panelName').textContent=source?'Fasilitas awal':'Profil kandidat'
   const content=$('profile')
-  content.replaceChildren(node('p',s.company+' · '+kind(s)),info([
+  content.replaceChildren(info([
     ['Bukti identitas',status[s.identity]],['Wilayah',s.address||s.area],['ID UML dilaporkan',s.uml],
     ['Lintang, bujur',s.coordinates?[...s.coordinates].reverse().join(', '):unknown],
     ['Jarak lurus',source?'Titik awal':km(distance(origin.coordinates,s.coordinates))],
@@ -232,8 +378,20 @@ function openProfile(s,source=false){
   $('pick').parentNode.hidden=source
   $('cost').hidden=true;$('outcome').replaceChildren();$('send').hidden=true
   if(!source&&calculations.has(key(s)))showResult(calculations.get(key(s)))
-  if(!$('detail').open)$('detail').showModal()
-  $('detail').scrollTop=0;animate($('detail'))
+  const detail=$('detail')
+  if(!detail.open)detail.show()
+  else if(!reduced()&&$('summary').animate){
+    // Keep the shell and close control still as the selected site changes.
+    const summary=$('summary')
+    const style=summary.getAnimations().length?getComputedStyle(summary):null
+    const start=style?{opacity:style.opacity,transform:style.transform}:{opacity:.72,transform:'translateY(3px)'}
+    summary.getAnimations().forEach(animation=>animation.cancel())
+    summary.animate([start,{opacity:1,transform:'none'}],
+      {duration:155,easing:'cubic-bezier(.2,.82,.22,1)'})
+  }
+  detail.scrollTop=0
+  detail.querySelector('[data-close]').focus({preventScroll:true})
+  if(!mobile())document.querySelector('.result.active')?.scrollIntoView({block:'nearest'})
 }
 const optionalInputs=new Set(['trip','km_rate','base_kwh','target_kwh','target_value_rp_kwh','surplus_value_rp_kwh'])
 const economyFields=new Set(['base_kwh','target_kwh','target_value_rp_kwh','surplus_value_rp_kwh'])
@@ -257,18 +415,36 @@ for(const [id,[title,example]] of Object.entries(inputs)){
   input.max=id==='yield'?10000:1000000000
   input.required=example!==null&&!optionalInputs.has(id)
   input.placeholder=input.required?'Wajib':economyFields.has(id)?'Acuan historis Bangka':'Opsional'
-  label.append(input);$(economyFields.has(id)?'economyFields':'fields').append(label)
+  label.append(input)
+  if(economyFields.has(id))$('economyFields').append(label)
+  else if(['machine','delivery','process'].includes(id))$('capFields').append(label)
+  else $('fields').append(label)
+}
+for(const [title,fields,help] of [
+  ['Volume dan harga',['volume','purchase'],'Berapa banyak yang tersedia dan berapa harga per m³?'],
+  ['Pengangkutan',['payload','hours','trip','km_rate','km'],'Pilih biaya pulang-pergi per rit atau tarif per km dengan jarak jalan satu arah.'],
+  ['Pengolahan dan listrik',['handling','testing','processing','donor','yield'],'Biaya peluang adalah nilai yang dilepas pemasok jika POME dikirim.']
+]){
+  const heading=node('h4',title)
+  $('fields').append(heading,node('small',help))
+  for(const field of fields)$('fields').append($('p-'+field).parentNode)
 }
 function fill(plan){
   for(const [id,[,v]] of Object.entries(inputs))$('p-'+id).value=(plan?plan[id]:v)??''
+  $('capacity').open=['machine','process','delivery'].some(id=>$('p-'+id).value!=='')
   $('consent').checked=false
 }
 function invalidate(){
   request?.abort();request=null
-  if(current)calculations.delete(key(current))
+  if(current){
+    calculations.delete(key(current))
+    const proof=document.querySelector('.result.active .proof')
+    if(proof)proof.textContent=status[current.identity]+' · Belum dikonfirmasi'
+  }
   $('outcome').replaceChildren();$('send').hidden=true
 }
 function openPlan(){
+  $('evidence').open=false
   if($('cost').hidden){
     fill(calculations.get(key(current))?.plan||{})
     $('cost').hidden=false
@@ -319,6 +495,8 @@ $('cost').onsubmit=async e=>{
     if(request!==job)return
     calculations.set(key(current),r)
     showResult(r)
+    const proof=document.querySelector('.result.active .proof')
+    if(proof)proof.textContent=status[current.identity]+' · Sudah diuji'
     $('outcome').scrollIntoView({block:'start'})
   }catch{
     if(request===job)$('outcome').textContent='Gagal menghitung. Periksa nilai biaya, batas dan koneksi ke server lalu coba lagi.'
@@ -363,7 +541,7 @@ function compare(){
     table.append(tr)
   }
   $('matrix').replaceChildren(table)
-  $('comparison').showModal();animate($('comparison'))
+  $('comparison').showModal()
 }
 $('probe').onclick=async()=>{
   $('probe').disabled=true
@@ -395,21 +573,26 @@ $('probe').onclick=async()=>{
     }catch{return type+' · tidak terbaca'}
     finally{clearTimeout(timer)}
   }))
-  $('service').textContent=results.join('\n\n')+'. Citra belum diaktifkan. Cakupan dan izin masih perlu diuji.'
+  $('service').textContent=results.join('\n\n')+'. Citra PIKSEL belum diaktifkan. Cakupan dan izin masih perlu diuji.'
   $('probe').disabled=false
 }
-$('listToggle').onclick=()=>list(!main.classList.contains('list'))
-$('filter').onclick=()=>{list(false);toggle('filter','filters')}
-$('layers').onclick=()=>toggle('layers','options')
-$('fit').onclick=fit
+$('listToggle').onclick=()=>{
+  list(!main.classList.contains('list'))
+  if(main.classList.contains('list'))$('results').querySelector('button')?.focus({preventScroll:true})
+}
+$('filter').onclick=()=>{dismiss();list(false);toggle('filter','filters')}
+$('layers').onclick=()=>{dismiss();toggle('layers','options')}
+$('fit').onclick=()=>{dismiss();fit()}
 $('lines').onchange=paint
 $('prov').onchange=()=>{if(province)$('prov').checked?province.addTo(map):province.remove()}
 $('compare').onclick=compare
 $('pick').onclick=()=>choose(current.id)
 $('plan').onclick=openPlan
 $('detail').onclose=()=>{
-  request?.abort();request=null
-  render()
+  if($('detail').open)return
+  dismiss()
+  refreshSelection()
+  if(document.activeElement&&document.activeElement!==document.body&&!$('detail').contains(document.activeElement))return
   const {element,id}=detailTrigger||{}
   const fallback=mobile() ? $('listToggle') : document.querySelector('.result[data-site="'+id+'"] button')
   if(element?.isConnected&&element.getClientRects().length)element.focus({preventScroll:true})
@@ -421,7 +604,8 @@ for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{
   if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()
 }
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return
+  if(e.key!=='Escape'||$('comparison').open)return
+  if($('detail').open){dismiss();return}
   list(false)
   if(!$('options').hidden)toggle('layers','options')
   if(!$('filters').hidden)toggle('filter','filters')
@@ -435,9 +619,9 @@ async function init(){
     $('origin').onchange=start
     $('inspectOrigin').onclick=()=>openProfile(origin,true)
     $('inspectOrigin').disabled=false
-    $('reset').onclick=()=>{current=null;clearFilters();fit()}
+    $('reset').onclick=()=>{dismiss();clearFilters();fit()}
     for(const k of ['query','region','radius','identity','sort','profileType'])$(k).oninput=()=>{
-      current=null;render()
+      dismiss();render()
       if(mobile()&&k==='query')list(true)
     }
     changeMode(mode)
