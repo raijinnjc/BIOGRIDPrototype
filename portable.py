@@ -29,6 +29,8 @@ def build():
     css = css.replace('vendor/Inter.woff2','data:font/woff2;base64,'+base64.b64encode((web/'vendor/Inter.woff2').read_bytes()).decode())
     body = body.replace('<a id="connectLink" href="/connect">Connect</a>', '')
     icon = 'logo_biogrid_pome_20261223_lime.svg'
+    body = body.replace('<link rel="stylesheet" href="shell.css">','<style>'+(web/'shell.css').read_text()+'</style>')
+    body = body.replace('<script defer src="vendor/motion.js"></script>', '<script>'+(web/'vendor/motion.js').read_text()+'</script>')
     body = body.replace(icon, 'data:image/svg+xml;base64,'+base64.b64encode((web/icon).read_bytes()).decode())
     body = body.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
     model = '\n'.join(line for name in ['model.mjs','view.mjs'] for line in (web/name).read_text().splitlines() if not line.startswith('import '))

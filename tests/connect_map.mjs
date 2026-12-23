@@ -52,6 +52,9 @@ const count=()=>document.querySelectorAll('.result').length
 assert(count()>=7,$('count').textContent)
 if(context.L){
  assert(run('!!map'),$('status').textContent)
+ $('dataGuide').click();assert(!$('options').hidden)
+ $('layers').click();assert($('options').hidden)
+ assert.match($('registrySize').textContent,/12 fasilitas · 10 titik/)
  assert.equal(run('markers.getLayers().length'),count()+1)
  assert.equal($('status').textContent,'')
 

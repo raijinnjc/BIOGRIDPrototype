@@ -1,0 +1,80 @@
+/* Shared navigation for the study and the geographic workspace. */
+.mast {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(24px,4vw,64px);
+  height:68px;
+  min-height:68px;
+  border-bottom:1px solid var(--rule);
+}
+.mast .brand,.mast .mastActions,.mast .library,.mast .action,.modelEnd button,.mapEnd button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+}
+.mast .brand {width:auto;height:44px;color:var(--color-ink)}
+.brand strong {letter-spacing:-.055em;font-size:20px;font-weight:720}
+.mast nav {display:flex;align-items:stretch;gap:clamp(16px,2.2vw,36px);height:100%;position:relative;overflow:visible}
+.mast nav :is(a,button),.mast .library,.modelEnd button,.mapEnd button {
+  border:0;background:none;padding:0;color:var(--color-muted);font-size:14px;min-height:44px;
+  font-weight:500;line-height:1.3;text-decoration:none;white-space:nowrap;transition:color var(--dur-short) ease-out;
+}
+.mast nav :is(a,button) {display:flex;align-items:center;position:relative;border-radius:0}
+.mast nav [aria-current=page] {color:var(--color-accent);box-shadow:none}
+.mast nav a[aria-current=page]::after {content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--color-accent)}
+.mast .mastActions {gap:20px}
+.mast .library svg {color:var(--color-muted)}
+.mast .action,.mast #export {font-size:14px;min-height:40px;padding:8px 16px;border:1px solid var(--edge);border-radius:8px;background:transparent}
+.mast .action:disabled {border-color:var(--rule);color:var(--color-muted)}
+.mast #compare:enabled {background:var(--color-accent);color:var(--color-accent-ink);border-color:transparent}
+.mast :is(button,a):focus-visible,.modelEnd button:focus-visible {outline:2px solid var(--color-focus);outline-offset:-2px;box-shadow:none}
+.modelEnd {
+  display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:24px clamp(24px,5vw,80px);padding:var(--space-3xl) 0 12px;border-top:1px solid var(--rule);
+}
+.modelEnd .origin {display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.origin strong {font-size:20px;letter-spacing:-.04em;color:var(--color-ink);font-weight:540}
+.modelEnd p {font-size:14px;line-height:1.55;max-width:58ch}
+.modelEnd #footStudy,.mapEnd button {color:var(--color-accent)}
+.modelEnd .edition,.mapEnd {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);gap:12px}
+.edition {grid-column:1/-1;padding-top:8px}
+.edition button,.mapEnd button {font-size:13px}
+.mapEnd {padding:4px 20px;font-size:12px;color:var(--color-muted)}
+.modelEnd svg,.mapEnd svg {transition:transform var(--dur-short) var(--ease-out)}
+@media (hover:hover) and (pointer:fine) {
+  .mast nav :is(a,button):hover:not(:disabled),.mast .library:hover,.modelEnd button:hover,.mapEnd button:hover {color:var(--color-ink);text-decoration:none}
+  .mast #export:hover:not(:disabled){background:var(--surface)}
+  #footStudy:hover svg,.mapEnd button:hover svg {transform:translateX(3px)}
+  #toTop:hover svg {transform:translateY(-3px)}
+}
+@media (max-width:960px) {
+  .mast {gap:20px}
+  .mast nav {gap:16px}
+  .mast .mastActions {gap:12px}
+  .mast .action,.mast #export {padding:8px 12px}
+}
+@media (max-width:800px) {
+  .mast {grid-template-columns:minmax(0,1fr) auto;grid-template-rows:52px 44px;gap:0;height:96px;padding-top:0}
+  .mast nav,.mast nav:has(#connectLink) {grid-area:2/1/3/-1;width:100%;justify-content:space-between;gap:4px;overflow:visible}
+  .mast nav :is(a,button),.mast nav:has(#connectLink)>:is(a,button) {font-size:clamp(12px,3.55vw,14px)}
+  .mast .brand {justify-self:start;gap:4px}
+  .mast .brand strong {font-size:17px}
+  .mast .brand img {width:28px;height:28px}
+  .mast .mastActions {grid-area:1/2}
+  .mast .action,.mast #export {font-size:13px;padding:8px;min-height:40px}
+  .mast .library {gap:4px;font-size:13px}
+  .mapEnd {display:none}
+  .modelEnd {grid-template-columns:minmax(0,1fr) auto;gap:16px;padding-top:24px}
+  .modelEnd p {grid-column:1/-1;grid-row:2}
+  .modelEnd .origin strong {font-size:17px}
+  .modelEnd #footStudy {font-size:13px}
+}
+@media(max-width:360px) {
+  .mast .mastActions {gap:8px}
+  .mast .library svg {display:none}
+  .mast #export span {display:none}
+  .mast #export {min-width:44px}
+}

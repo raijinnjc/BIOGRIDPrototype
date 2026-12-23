@@ -7,19 +7,19 @@
 <title>BIOGRID | Simulasi listrik biogas Bangka</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="logo_biogrid_pome_20261223_lime.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<script defer src="vendor/motion.js"></script>
 </head>
 <body data-screen="story">
 <div class="container">
-<header>
-<a class="brand" href="#kasus" data-screen-link="story" aria-label="BIOGRID — Kasus Bangka" title="BIOGRID"><img src="logo_biogrid_pome_20261223_lime.svg" width="40" height="40" alt=""></a>
-<nav aria-label="Navigasi utama">
-<button id="storyTab" data-screen-link="story" aria-current="page">Kasus Bangka</button>
+<header class="mast">
+<a class="brand" href="#kasus" data-screen-link="story" aria-label="BIOGRID, kasus Bangka"><img src="logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
+<nav aria-label="Navigasi utama"><button id="storyTab" data-screen-link="story" aria-current="page">Kasus Bangka</button>
 <button id="simTab" data-screen-link="lab">Simulasi</button>
 <button id="compareTab" disabled data-screen-link="analysis">Strategi</button>
 <a id="connectLink" href="/connect">Connect</a>
-<button id="info">Riset</button><span id="navLine" aria-hidden="true"></span>
-</nav>
-<button id="export" disabled>Ekspor hasil <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+<span id="navLine" aria-hidden="true"></span></nav>
+<div class="mastActions"><button class="library" id="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</button><button id="export" aria-label="Ekspor hasil" class="action" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Ekspor</span></button></div>
 </header>
 <main>
 <div class="workspace" id="workspace">
@@ -100,7 +100,12 @@
 </section>
 </section>
 </main>
-<footer>Model penelitian <span id="version"></span>. Jaringan pasokan, kapasitas aktual dan manfaat komersial belum terverifikasi.</footer>
+<footer class="modelEnd">
+<div class="origin"><strong>Studi Bangka</strong><span>2018 hingga 2020</span></div>
+<p>Hasil simulasi bergantung pada asumsi. Pasokan, kapasitas aktual dan manfaat komersial belum terverifikasi.</p>
+<button id="footStudy"><span>Sumber dan metode</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<div class="edition"><span id="version"></span><button id="toTop">Kembali ke atas <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button></div>
+</footer>
 <noscript>Aktifkan JavaScript untuk mencoba skenario.</noscript>
 </div>
 <dialog id="settings" aria-labelledby="setTitle">

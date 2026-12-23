@@ -34,7 +34,7 @@ Gunakan isi folder ini sebagai akar repositori baru. Periksa berkas sebelum meng
 
 ### Vercel untuk simulator lengkap
 
-1. Ekstrak BIOGRID-Connect-Satelit.zip. Unggah isinya ke repositori Git privat. Pastikan vercel.json, app.py, api/, engine/ dan web/ berada pada tingkat yang sama.
+1. Ekstrak BIOGRID-Motion.zip. Unggah isinya ke repositori Git privat. Pastikan vercel.json, app.py, api/, engine/ dan web/ berada pada tingkat yang sama.
 2. Di Vercel pilih Root Directory yang berisi vercel.json. Gunakan ./ jika berkas tersebut langsung berada di akar repositori. Pilih Framework Preset **Other**, matikan override Build Command dan Output Directory. vercel.json memilih web sebagai keluaran statis. Jangan arahkan Root Directory ke web atau public.
 3. Deploy commit terbaru ke Production. Periksa URL unik deployment terlebih dahulu. Halaman / harus terbuka dan /config harus mengembalikan JSON. Coba Rp421 lalu Rp422 dan periksa volume 38.854,47 lalu 62.388 m³/tahun. Uji juga domain produksi.
 4. Bila hanya alamat produksi yang 404, cek penetapan domain dan deployment Production. Jika keduanya gagal, cek commit yang dipakai dan daftar file di Build Output. Fungsi Python api/config.py, api/simulate.py dan api/pair.py menangani permintaan melalui WSGI. Procfile hanya untuk hosting WSGI terpisah.
@@ -85,3 +85,5 @@ Periksa ulang ekspor JSON dengan `python3 -B replay.py skenario.json`. Untuk mem
 ## Sumber dan lisensi
 
 Lihat [arsitektur](docs/ARCHITECTURE.md) dan [data sumber Bangka](engine/inputs.json) dari [Sodri & Septriana, 2022](https://doi.org/10.3390/en15197265). Lisensi [Three.js](web/vendor/three.LICENSE) dan [Inter](web/vendor/inter.LICENSE) disertakan. Matplotlib hanya diperlukan untuk membuat ulang grafik riset opsional, di luar aplikasi.
+
+[Navigasi dan Motion](docs/NAVIGATION.md)
