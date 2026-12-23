@@ -24,6 +24,7 @@ def run():
         worker.start()
         try:
             subprocess.run(command, cwd=ROOT, env=env, check=True)
+            subprocess.run(['node', 'tests/connect_browser.cjs'], cwd=ROOT, env=env, check=True)
         finally:
             server.shutdown()
             worker.join()

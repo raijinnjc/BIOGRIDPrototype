@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Telusuri lokasi pabrik sawit dan pembangkit biogas di Pulau Bangka dan uji skenario pengiriman POME.">
+<title>Connect · BIOGRID</title>
+<link rel="icon" href="/logo_biogrid_pome_20261223_lime.svg">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/connect.css">
+<script defer src="/vendor/leaflet.js"></script>
+<script defer src="/vendor/markercluster.js"></script>
+<script type="module" src="/connect.mjs"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="/" aria-label="BIOGRID, kembali ke kasus Bangka"><img src="/logo_biogrid_pome_20261223_lime.svg" alt="" width="36" height="36"></a>
+<nav aria-label="Navigasi utama"><a href="/">Kasus Bangka</a><a href="/#sim">Simulasi</a><a href="/#strategi">Strategi</a><a href="/connect" aria-current="page">Connect</a><a href="/?riset=1">Riset</a></nav>
+<button id="compare" disabled>Bandingkan (0)</button>
+</header>
+<main>
+<aside id="directory" aria-label="Direktori fasilitas">
+<div class="searchbox">
+<h1>Jelajahi Bangka</h1>
+<p class="lead">Cari peluang pemanfaatan limbah cair sawit (POME). Pasokan dan penerimaan belum dikonfirmasi.</p>
+<div id="modes" role="group" aria-label="Jenis fasilitas yang dicari">
+<button data-mode="mill" aria-pressed="true">Cari pemasok</button><button data-mode="plant" aria-pressed="false">Cari penerima</button>
+</div>
+<label id="originLabel" for="origin">Pembangkit pilihan</label><div class="searchline originline"><select id="origin"></select><button id="inspectOrigin" disabled>Detail asal</button></div>
+<div class="searchline"><input id="query" type="search" placeholder="Cari fasilitas atau perusahaan" aria-label="Cari fasilitas atau perusahaan"><button id="filter" aria-controls="filters" aria-expanded="false">Filter</button></div>
+<div id="filters" hidden>
+<label>Wilayah<select id="region"><option value="">Semua wilayah</option></select></label>
+<label>Radius lurus (km)<input id="radius" type="number" min="0" max="20000" step="any" placeholder="Tanpa batas"></label>
+<label>Bukti identitas<select id="identity"><option value="">Semua sumber</option><option value="operator">Operator</option><option value="government">Pemerintah</option><option value="directory">Daftar industri</option></select></label>
+<label>Jenis fasilitas<select id="profileType"><option value="">Semua jenis</option><option value="single">Satu fungsi</option><option value="both">PKS dan biogas</option></select></label>
+<label>Urutan<select id="sort"><option value="near">Jarak terdekat</option><option value="name">Nama A ke Z</option></select></label>
+</div>
+<div class="row"><span id="count" role="status">Memuat direktori…</span><button class="text" id="reset">Hapus filter</button></div>
+</div>
+<div id="results" tabindex="-1"></div>
+</aside>
+<section id="atlas" aria-label="Peta fasilitas Pulau Bangka">
+<div id="map" aria-label="Peta interaktif. Gunakan tombol panah serta plus dan minus."></div>
+<div id="mapTools"><button id="fit">Lihat semua</button><button id="layers" aria-expanded="false" aria-controls="options">Lapisan</button></div>
+<div id="options" hidden>
+<label><input type="checkbox" id="prov" checked> Provinsi Bangka Belitung</label>
+<label><input type="checkbox" id="lines" checked> Garis kandidat</label>
+<button id="probe">Periksa layanan PIKSEL</button>
+<p id="service" role="status">Citra dan jalan belum terverifikasi. Peta lokal tetap aktif.</p>
+<a href="https://piksel.big.go.id/en/docs/services/web-services/" target="_blank" rel="noopener">Dokumentasi BIG ↗</a>
+</div>
+<div id="legend"><span class="mill">PKS</span><span class="plant">Biogas</span><span class="home">Pilihan awal</span><small>Garis putus-putus menunjukkan jarak lurus, bukan rute jalan.</small></div>
+<p id="status" role="status">Menyiapkan peta lokal…</p>
+<button id="listToggle" aria-expanded="false" aria-controls="results">Daftar fasilitas</button>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="title"><div class="top"><strong id="panelName">Profil fasilitas</strong><button data-close>Tutup</button></div>
+<h2 id="title"></h2><div id="profile"></div>
+<div class="row actions"><button id="pick">Bandingkan</button><button class="primary" id="plan">Uji pasangan</button></div>
+<form id="cost" hidden>
+<h3>Rencana pengiriman</h3>
+<p>Isi asumsi untuk satu pasangan. Angka contoh hanya untuk belajar. Semua biaya dalam rupiah.</p>
+<button type="button" id="example">Isi contoh hipotetis</button>
+<div id="fields"></div>
+<details id="economy"><summary>Asumsi pembangkit</summary><div id="economyFields"></div></details>
+<p id="basis"></p>
+<label class="confirm"><input type="checkbox" required id="consent"><span>Saya mengasumsikan mutu sesuai, pasokan dan penerimaan tersedia untuk skenario ini. Batas kosong dianggap cukup. Nilai pembangkit kosong mengikuti acuan historis Bangka.</span></label>
+<button class="primary" type="submit">Hitung skenario</button>
+</form>
+<div id="outcome" role="status"></div>
+<button id="send" class="primary" hidden>Buka di simulator</button>
+</dialog>
+<dialog id="comparison" aria-labelledby="compareTitle"><div class="top"><h2 id="compareTitle">Bandingkan kandidat</h2><button data-close>Tutup</button></div>
+<p id="context"></p><div id="matrix"></div>
+<p>Tiap kolom adalah satu simulasi independen. Bandingkan biaya per kWh hanya untuk skenario yang setara. Tidak ada peringkat kelayakan atau optimasi gabungan.</p>
+</dialog>
+</body></html>

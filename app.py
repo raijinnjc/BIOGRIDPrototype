@@ -4,10 +4,11 @@ from wsgiref.simple_server import make_server
 from scenarios import ROOT, FIELD, CONFIG, simulate
 
 WEB = ROOT/'web'
-TYPES = {'.svg':'image/svg+xml','.html':'text/html','.css':'text/css','.js':'text/javascript',
+TYPES = {'.json':'application/json','.geojson':'application/geo+json','.svg':'image/svg+xml','.html':'text/html','.css':'text/css','.js':'text/javascript',
          '.mjs':'text/javascript','.woff2':'font/woff2','.LICENSE':'text/plain'}
 FILES = {'/'+p.relative_to(WEB).as_posix():p for p in WEB.rglob('*') if p.suffix in TYPES}
 FILES['/'] = WEB/'index.html'
+FILES['/connect'] = FILES['/connect/'] = WEB/'connect.html'
 
 
 def encode(value):
@@ -18,11 +19,16 @@ def application(env, start):
     status, mime = '200 OK', 'application/json'
     route = env['REQUEST_METHOD'], env['PATH_INFO']
     try:
-        if route == ('POST','/simulate'):
+        if route in [('POST','/simulate'), ('POST','/pair')]:
             length = int(env.get('CONTENT_LENGTH') or 0)
             if not 0 < length <= 4096 or env.get('CONTENT_TYPE') != mime:
                 raise ValueError
-            body = encode(simulate(json.loads(env['wsgi.input'].read(length))))
+            payload = json.loads(env['wsgi.input'].read(length))
+            if route[1] == '/pair':
+                from connect import evaluate_pair
+                body = encode(evaluate_pair(payload))
+            else:
+                body = encode(simulate(payload))
         elif route == ('GET','/config'):
             body = encode(CONFIG)
         elif route[0]=='GET' and route[1] in FILES:

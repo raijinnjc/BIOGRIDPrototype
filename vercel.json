@@ -3,10 +3,26 @@
   "framework": null,
   "outputDirectory": "web",
   "functions": {
-    "api/*.py": { "includeFiles": "{app.py,scenarios.py,engine/biogrid.py,engine/inputs.json}" }
+    "api/*.py": {
+      "includeFiles": "{app.py,scenarios.py,connect.py,web/facilities.json,engine/biogrid.py,engine/inputs.json}"
+    }
   },
   "rewrites": [
-    { "source": "/config", "destination": "/api/config" },
-    { "source": "/simulate", "destination": "/api/simulate" }
+    {
+      "source": "/config",
+      "destination": "/api/config"
+    },
+    {
+      "source": "/simulate",
+      "destination": "/api/simulate"
+    },
+    {
+      "source": "/connect",
+      "destination": "/connect.html"
+    },
+    {
+      "source": "/pair",
+      "destination": "/api/pair"
+    }
   ]
 }
