@@ -22,11 +22,11 @@ Buka http://127.0.0.1:8765/ pada perangkat yang sama. Tekan Control+C di Termina
 
 ## Git dan deploy
 
-Gunakan isi folder ini sebagai akar repositori baru. Periksa berkas sebelum mengunggah, termasuk .gitignore. Repositori privat disarankan karena kode dan parameter riset ada di sini. Akses situs diatur terpisah dari akses repositori. Siapa pun yang dapat membuka versi statis dapat menyalin data demo di dalamnya.
+Gunakan akar repositori ini untuk deploy. Pastikan berkas sebelum mengunggah, termasuk .gitignore. Repositori privat disarankan karena kode dan parameter riset ada di sini. Akses situs diatur terpisah dari akses repositori. Siapa pun yang dapat membuka versi statis dapat menyalin data demo di dalamnya.
 
 ### Vercel untuk simulator lengkap
 
-1. Ekstrak BIOGRID-Vercel.zip. Unggah isinya ke repositori Git privat. Pastikan vercel.json, app.py, api/, engine/ dan web/ berada pada tingkat yang sama.
+1. Pastikan vercel.json, app.py, api/, engine/ dan web/ berada di akar repositori.
 2. Di Vercel pilih Root Directory yang berisi vercel.json. Gunakan ./ jika berkas tersebut langsung berada di akar repositori. Pilih Framework Preset **Other**, matikan override Build Command dan Output Directory. vercel.json memilih web sebagai keluaran statis. Jangan arahkan Root Directory ke web atau public.
 3. Deploy commit terbaru ke Production. Periksa URL unik deployment terlebih dahulu. Halaman / harus terbuka dan /config harus mengembalikan JSON. Coba Rp421 lalu Rp422 dan periksa volume 38.854,47 lalu 62.388 m³/tahun. Uji juga domain produksi.
 4. Bila hanya alamat produksi yang 404, cek penetapan domain dan deployment Production. Jika keduanya gagal, cek commit yang dipakai dan daftar file di Build Output. Fungsi Python api/config.py dan api/simulate.py menangani permintaan melalui WSGI. Procfile hanya untuk hosting WSGI terpisah.
