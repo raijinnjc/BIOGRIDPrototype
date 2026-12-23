@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "web",
+  "functions": {
+    "api/*.py": { "includeFiles": "{app.py,scenarios.py,engine/biogrid.py,engine/inputs.json}" }
+  },
+  "rewrites": [
+    { "source": "/config", "destination": "/api/config" },
+    { "source": "/simulate", "destination": "/api/simulate" }
+  ]
+}

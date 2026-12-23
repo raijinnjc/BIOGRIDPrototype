@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;src:url("vendor/Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --font-body:Inter,Arial,sans-serif;--font-display:var(--font-body);
+  --color-paper:#101314;--color-ink:#f3f1e7;--color-muted:#b4bfba;
+  --color-accent:#c6ee80;--color-accent-ink:#172011;--color-focus:#defeae;
+  --panel:#19201e;--rule:#39433f;--edge:#697770;--surface:#222c28;
+  --amber:#ffc577;--backdrop:#050908bc;--scene:#1e2a28;--soft:#3c514b;--shadow:#04090880;
+  --text-md:16px;--container:1592px;--gutter:44px;--space-3xl:32px;
+  --ease-out:cubic-bezier(.2,.82,.22,1);--dur-micro:110ms;--dur-short:180ms;
+}

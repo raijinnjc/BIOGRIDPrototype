@@ -1,0 +1,39 @@
+{
+  "source": "Sodri & Septriana (2022), https://doi.org/10.3390/en15197265",
+  "months_per_year": 12,
+  "table3": {
+    "bau": {"pome_m3_month": 9801, "biogas_m3_month": 325292, "methane_fraction": 0.55, "biogas_energy_mj_month": 6387108, "gross_kwh_month": 696163, "own_use_kwh_month": 34808},
+    "sufficient": {"pome_m3_month": 15000, "biogas_m3_month": 497834, "methane_fraction": 0.55, "biogas_energy_mj_month": 9774973, "gross_kwh_month": 1058955, "own_use_kwh_month": 52948}
+  },
+  "table5": {
+    "period_label": "2018–2020, rows labelled Year 1–3 in table",
+    "target_kwh_year": 10512000,
+    "tariff_rp_kwh": 1575,
+    "capital_rp": 63500000000,
+    "history": [
+      {"label": "2018", "sales_kwh": 7787941, "opex_rp": 3115176560, "penalty_rp": 3178588639, "revenue_rp": 12266007705, "cashflow_rp": 5072242506},
+      {"label": "2019", "sales_kwh": 4971184, "opex_rp": 1988473440, "penalty_rp": 4126945833, "revenue_rp": 7829614170, "cashflow_rp": 814194897},
+      {"label": "2020", "sales_kwh": 9518090, "opex_rp": 3807236000, "penalty_rp": 1417398840, "revenue_rp": 14990991750, "cashflow_rp": 8866356910}
+    ]
+  },
+  "table6": {"discount_rate": 0.07, "npv_rp": -1281136274, "irr": 0.0675, "payback_years": 10.8},
+  "table7": {"pome_generated_m3_year": 138952, "nameplate_kw": 2000, "electricity_generated_kwh_year": 8353956, "opex_rp_year": 4241582250, "electricity_sales_rp_year": 11695537875},
+  "table8": {
+    "bau": {"pome_m3_year": 117612, "labelled_sales_kwh_year": 8353956, "opex_rp_year": 4241582250, "penalty_rp_year": 2701144020, "npv_rp": -1281136274},
+    "sufficient": {"pome_m3_year": 180000, "labelled_sales_kwh_year": 12707464, "opex_rp_year": 5983609639, "penalty_rp_year": 0, "npv_rp": 61009171687}
+  },
+  "literature": {
+    "methane_yield_nm3_per_kg_cod_removed": [0.221, 0.250],
+    "source": "Mohd Yusof et al. (2023), four Malaysian mills, https://doi.org/10.1016/j.clwas.2023.100101",
+    "use": "Context only. Not transferred into Bangka parameters."
+  },
+  "scenario": {
+    "yield_factors": [0.50, 0.75, 1.00, 1.25],
+    "surplus_values_rp_kwh": [0, 200, 400, 600, 1575],
+    "cost_multipliers": [0.5, 1.0, 1.5, 2.0],
+    "cap_fractions_of_target": [0.0, 0.8, 0.95, 1.0, 1.2],
+    "volume_cap_fractions_of_reference": [0.0, 0.5, 1.0],
+    "donor_net_opportunity_multipliers": [0.0, 0.5, 1.0, 3.0],
+    "central_grid_machine_cap_kwh": null
+  }
+}
