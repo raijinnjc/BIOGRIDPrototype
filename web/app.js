@@ -41,19 +41,48 @@ function route(){
   return Object.keys(routes).find(key=>routes[key]===location.hash)||'story'
 }
 let screen='story',requested=route()
-function positionMarker(){
+const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let indicator,travel
+function positionMarker(animate=false){
   const tab=document.querySelector('nav [aria-current="page"]')
-  if(tab?.offsetWidth)$('navLine').style.transform='translateX('+tab.offsetLeft+'px) scaleX('+tab.offsetWidth+')'
+  if(!tab?.offsetWidth)return
+  const end={left:tab.offsetLeft,width:tab.offsetWidth},start=indicator
+  travel?.stop()
+  const draw=t=>{
+    const left=end.left+(start.left-end.left)*(1-t)
+    const width=end.width+(start.width-end.width)*(1-t)
+    indicator={left,width}
+    $('navLine').style.transform='translateX('+left+'px) scaleX('+width+')'
+  }
+  if(!start){
+    indicator=end
+    $('navLine').style.transform='translateX('+end.left+'px) scaleX('+end.width+')'
+  }else if(animate===true&&window.Motion&&!reduceMotion()){
+    travel=window.Motion.animate(0,1,{type:'spring',stiffness:520,damping:39,mass:.72,onUpdate:draw})
+  }else draw(1)
 }
 const motion=new WeakMap()
 function reveal(node,x=0){
-  if(!node.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
   const old=motion.get(node)
-  const start=old?.playState==='running'?window.getComputedStyle(node):null
-  const from=start?{opacity:start.opacity,transform:start.transform}:{opacity:x?0:.55,transform:'translate('+x+'px,'+(x?0:5)+'px)'}
-  old?.cancel()
-  motion.set(node,node.animate([from,{opacity:1,transform:'none'}],
-    {duration:x?340:220,easing:'cubic-bezier(.23,1,.32,1)'}))
+  if(!window.Motion||reduceMotion()){
+    old?.stop()
+    node.style.removeProperty('opacity')
+    node.style.removeProperty('transform')
+    return
+  }
+  const start=old?window.getComputedStyle(node):null
+  const opacity=start?Number(start.opacity):x ? .25 : .68
+  const transform=start?start.transform:'translate('+x+'px,'+(x?0:4)+'px)'
+  old?.stop()
+  const active=window.Motion.animate(node,{opacity:[opacity,1],transform:[transform,'translate(0px,0px)']},
+    {duration:x ? .28 : .18,ease:[.2,.82,.22,1]})
+  motion.set(node,active)
+  active.then(()=>{
+    if(motion.get(node)!==active)return
+    motion.delete(node)
+    node.style.removeProperty('opacity')
+    node.style.removeProperty('transform')
+  })
 }
 function navigate(next,write=true,focus=true){
   if(next==='analysis'&&!valid)next='lab'
@@ -69,7 +98,8 @@ function navigate(next,write=true,focus=true){
     else b.removeAttribute('aria-current')
   }
   if(write&&location.hash!==routes[next])location.hash=routes[next]
-  positionMarker()
+  positionMarker(focus)
+  $('footStudy').querySelector('span').textContent=next==='lab'?'Periksa asumsi':'Sumber dan metode'
   inspectText()
   viewer?.syncOrbit()
   if(swap){
@@ -542,6 +572,11 @@ function download(type){
 function open(id){$(id).showModal();viewer?.syncOrbit()}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close()
 $('info').onclick=()=>{open('evidence');study('past')}
+$('footStudy').onclick=()=>{open('evidence');study(screen==='lab'?'assumptions':'sources')}
+$('toTop').onclick=()=>{
+  document.querySelector('nav [aria-current="page"]')?.focus({preventScroll:true})
+  window.scrollTo({top:0,behavior:reduceMotion()?'instant':'smooth'})
+}
 $('basis').onclick=()=>{open('evidence');study('assumptions')}
 $('edit').onclick=()=>open('settings')
 $('export').onclick=()=>open('downloads')

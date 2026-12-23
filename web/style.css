@@ -14,9 +14,9 @@ header{min-height:76px;border-bottom:1px solid var(--rule)}
 .quantity b,tbody tr:last-child{color:var(--color-accent)}
 nav{position:relative;gap:28px}
 nav button[aria-current=page]{color:var(--color-ink)}
-#navLine{height:2px;width:1px;position:absolute;bottom:0;left:0;transform-origin:left;background:var(--color-accent);transition:transform 310ms var(--ease-out)}
+#navLine{height:2px;width:1px;position:absolute;bottom:0;left:0;transform-origin:left;background:var(--color-accent);pointer-events:none}
 #export{background:none;border-color:var(--rule);font-size:14px}
-[data-screen=story] #export{visibility:hidden}
+[data-screen=story] #export{display:none}
 a{text-decoration:none}
 button,select,input{color:inherit;border:1px solid var(--edge);background:var(--color-paper);border-radius:6px;min-height:44px;padding:8px 12px;font-size:15px;min-width:0;max-width:100%}
 button,select,summary,input[type=range]{cursor:pointer}
@@ -29,7 +29,8 @@ input:disabled{color:var(--color-muted);background:var(--surface);cursor:not-all
 input[aria-invalid=true]{border-color:var(--amber)}
 .primary{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
 @media(hover:hover){
-  button:hover:not(:disabled),select:hover,input:hover{border-color:var(--color-focus)}
+  button:hover:not(:disabled),input:hover{border-color:var(--color-focus)}
+  select:hover{border-color:var(--color-muted)}
   nav :is(a,button):hover,.plain:hover,.ends button:hover,.caption button:hover,summary:hover{color:var(--color-ink);text-decoration:underline;text-underline-offset:4px}
   .primary:hover{background:var(--color-focus)}
   .trials button:hover,#edit:hover{background:var(--surface)}
@@ -90,7 +91,7 @@ button.limited{color:var(--amber);text-decoration:underline;text-underline-offse
 #feedback:not(.problem){position:absolute;clip-path:inset(50%);height:1px;min-height:0;width:1px;overflow:hidden;padding:0}
 #feedback.problem{color:var(--amber)}
 aside label{font-weight:550}
-select{width:100%;font-weight:550;padding-right:24px}
+select{width:100%;font-weight:500}
 #note,#boundary,#feedback,#limits,.foot,small,footer{font-size:13px;color:var(--color-muted)}
 #note,#boundary{margin:8px 0 16px;min-height:3.1em}
 .price{flex-wrap:wrap}
@@ -277,7 +278,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 #changed:empty{display:none}
 /* Annual measurements are directly labelled, with no interpolation. */
 #compare .metricChoice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--color-muted);font-size:14px;margin:20px 0 8px}
-#metric{width:min(100%,320px);margin:0}
+#metric{width:min(100%,288px);margin:0;color:var(--color-ink)}
 #ranking,.chartRow{font-variant-numeric:tabular-nums}
 .chartRow{padding:12px 0;border-bottom:1px solid var(--rule)}
 .chartRow strong{font-weight:550}

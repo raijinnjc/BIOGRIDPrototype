@@ -259,7 +259,7 @@ async function geography(){
   }catch{
     map?.remove();map=null
     $('status').textContent='Peta tidak tersedia. Jelajahi fasilitas melalui daftar.'
-    $('mapTools').hidden=true;$('legend').hidden=true
+    $('mapTools').hidden=true;$('dataGuide').hidden=true;$('legend').hidden=true
     if(mobile())list(true)
   }
 }
@@ -339,6 +339,7 @@ function changeMode(value){
   $('origin').value=choices[0].id
   start()
 }
+let summaryMotion
 function openProfile(s,source=false){
   if(current?.id===s.id&&$('detail').open){focusSite(s);return}
   request?.abort();request=null
@@ -380,14 +381,16 @@ function openProfile(s,source=false){
   if(!source&&calculations.has(key(s)))showResult(calculations.get(key(s)))
   const detail=$('detail')
   if(!detail.open)detail.show()
-  else if(!reduced()&&$('summary').animate){
+  else if(!reduced()&&window.Motion){
     // Keep the shell and close control still as the selected site changes.
     const summary=$('summary')
-    const style=summary.getAnimations().length?getComputedStyle(summary):null
-    const start=style?{opacity:style.opacity,transform:style.transform}:{opacity:.72,transform:'translateY(3px)'}
-    summary.getAnimations().forEach(animation=>animation.cancel())
-    summary.animate([start,{opacity:1,transform:'none'}],
-      {duration:155,easing:'cubic-bezier(.2,.82,.22,1)'})
+    const style=summaryMotion?getComputedStyle(summary):null
+    const from=style?{opacity:Number(style.opacity),transform:style.transform}:{opacity:.72,transform:'translateY(3px)'}
+    summaryMotion?.stop()
+    const active=window.Motion.animate(summary,{opacity:[from.opacity,1],transform:[from.transform,'translateY(0px)']},
+      {duration:.16,ease:[.2,.82,.22,1]})
+    summaryMotion=active
+    active.then(()=>{if(summaryMotion===active)summaryMotion=null})
   }
   detail.scrollTop=0
   detail.querySelector('[data-close]').focus({preventScroll:true})
@@ -581,6 +584,11 @@ $('listToggle').onclick=()=>{
   if(main.classList.contains('list'))$('results').querySelector('button')?.focus({preventScroll:true})
 }
 $('filter').onclick=()=>{dismiss();list(false);toggle('filter','filters')}
+$('dataGuide').onclick=()=>{
+  dismiss()
+  if($('options').hidden)toggle('layers','options')
+  $('basemap').focus({preventScroll:true})
+}
 $('layers').onclick=()=>{dismiss();toggle('layers','options')}
 $('fit').onclick=()=>{dismiss();fit()}
 $('lines').onchange=paint
@@ -614,6 +622,7 @@ async function init(){
   try{
     const registry=await json('/facilities.json')
     sites=registry.sites;sources=registry.sources
+    $('registrySize').textContent=sites.length+' fasilitas · '+sites.filter(site=>site.coordinates).length+' titik'
     for(const area of new Set(sites.map(s=>s.area)))option('region',area,area)
     for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>changeMode(b.dataset.mode)
     $('origin').onchange=start

@@ -26,7 +26,20 @@ const url=process.env.BIOGRID_URL||pathToFileURL('public/index.html').href
       await page.waitForSelector('#tools:visible')
       await page.waitForSelector('#begin:visible')
       assert.equal(await page.getAttribute('body','data-screen'),'story')
+      assert.equal(await page.evaluate(()=>typeof window.Motion?.animate),'function')
+      assert(await page.locator('#export').isHidden())
+      assert(await page.evaluate(()=>{
+        const items=[...document.querySelectorAll('.mast .brand,.mast nav :is(a,button),.mast .mastActions')]
+          .map(el=>el.getBoundingClientRect())
+        return items.every((r,i)=>r.left>=0&&r.right<=innerWidth&&items.slice(i+1).every(s=>
+          r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1))
+      }))
       await shot('awal')
+      await page.click('#footStudy')
+      assert(await page.locator('#sources').isVisible())
+      await page.click('#evidence [data-close]')
+      await page.click('#toTop')
+      await page.waitForFunction(()=>window.scrollY<2)
       const model=page.locator('#world')
       // Compare camera frames directly. Page pixels can change with font rendering.
       const frame=()=>model.evaluate(canvas=>{
@@ -80,6 +93,17 @@ const url=process.env.BIOGRID_URL||pathToFileURL('public/index.html').href
       await check('31.194')
       await page.click('#analyse')
       await page.waitForSelector('#analysis:visible')
+      await page.selectOption('#metric','1')
+      const metric=page.locator('#metric')
+      await metric.focus()
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      const style=await metric.evaluate(el=>{
+        const css=getComputedStyle(el)
+        return [el===document.activeElement,css.appearance,css.outlineOffset,css.paddingRight,css.backgroundImage.includes('svg')]
+      })
+      assert.deepEqual(style,[true,'none','-2px','44px',true])
+      await shot('select-focus')
       await page.selectOption('#metric','2')
       assert.match(await page.innerText('#ranking'),/Tidak layak/)
       await shot('grafik')

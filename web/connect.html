@@ -10,12 +10,14 @@
 <script defer src="/vendor/leaflet.js"></script>
 <script defer src="/vendor/markercluster.js"></script>
 <script type="module" src="/connect.mjs"></script>
+<link rel="stylesheet" href="/shell.css">
+<script defer src="/vendor/motion.js"></script>
 </head>
 <body>
-<header>
-<a class="logo" href="/" aria-label="BIOGRID, kembali ke kasus Bangka"><img src="/logo_biogrid_pome_20261223_lime.svg" alt="" width="36" height="36"></a>
-<nav aria-label="Navigasi utama"><a href="/">Kasus Bangka</a><a href="/#sim">Simulasi</a><a href="/#strategi">Strategi</a><a href="/connect" aria-current="page">Connect</a><a href="/?riset=1">Riset</a></nav>
-<button id="compare" disabled>Bandingkan (0)</button>
+<header class="mast">
+<a class="brand" href="/" aria-label="BIOGRID, kasus Bangka"><img src="/logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
+<nav aria-label="Navigasi utama"><a href="/">Kasus Bangka</a><a href="/#sim">Simulasi</a><a href="/#strategi">Strategi</a><a href="/connect" aria-current="page">Connect</a></nav>
+<div class="mastActions"><a class="library" href="/?riset=1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</a><button id="compare" class="action" disabled>Bandingkan</button></div>
 </header>
 <main>
 <aside id="directory" aria-label="Direktori fasilitas">
@@ -37,12 +39,13 @@
 <div class="row"><span id="count" role="status">Memuat direktori…</span><button class="text" id="reset">Hapus filter</button></div>
 </div>
 <div id="results" tabindex="-1"></div>
+<footer class="mapEnd"><span id="registrySize">Direktori Bangka</span><button id="dataGuide">Dasar peta <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></footer>
 </aside>
 <section id="atlas" aria-label="Peta fasilitas Pulau Bangka">
 <div id="map" aria-label="Peta interaktif. Gunakan tombol panah serta plus dan minus."></div>
 <div id="mapTools"><button id="fit" title="Tampilkan seluruh lokasi" aria-label="Tampilkan seluruh lokasi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/></svg></button><button id="satellite" aria-pressed="false">Satelit</button><button id="layers" aria-expanded="false" aria-controls="options">Lapisan</button></div>
 <div id="options" hidden>
-<strong id="basemap">Peta lokal</strong><p id="imagery" role="status"></p>
+<strong tabindex="-1" id="basemap">Peta lokal</strong><p id="imagery" role="status"></p>
 <label for="locate">Lihat sekitar kota</label><select id="locate"><option value="">Pilih kota</option></select>
 <label><input type="checkbox" id="places" checked> Nama kota</label>
 <label><input type="checkbox" id="prov"> Provinsi Bangka Belitung</label>
