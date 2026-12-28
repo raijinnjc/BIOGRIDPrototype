@@ -17,13 +17,14 @@ const store=new Map()
 window.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}
 const errors=[]
 const requests=[]
-let holdNext=false,failNext=false,release
+let holdNext=false,failNext=false,apiUnavailable=false,release
 function request(url,options={}){
   const body=options.body||''
   requests.push(url)
+  if(apiUnavailable && url==='/simulate')return Promise.resolve({ok:false,status:503})
   if(failNext){
     failNext=false
-    return Promise.resolve({ok:false})
+    return Promise.resolve({ok:false,status:400})
   }
   const script=`from app import application
 from io import BytesIO
@@ -182,6 +183,16 @@ if(!isFile){
   assert.equal(purchase(),'38.854,47')
   assert.equal($('export').disabled,false)
   assert($('retry').hidden)
+  apiUnavailable=true
+  $('price').oninput({target:{value:707}});await sleep(380)
+  assert.equal(purchase(),'62.388')
+  assert.match($('feedback').textContent,/Hasil preset tersimpan/)
+  $('target_kwh').value='10000000';$('target_kwh').oninput();await sleep(320)
+  assert.match(errors.pop(),/HTTP 503/)
+  assert($('export').disabled)
+  assert.match($('feedback').textContent,/Layanan hitung belum tersedia/)
+  apiUnavailable=false
+  $('reset').click();await sleep(180)
   $('edit').click();assert($('settings').open)
   for(const k of Object.keys((await (await request('/config')).json()).defaults)){
     $(k).value='0';$(k).oninput()

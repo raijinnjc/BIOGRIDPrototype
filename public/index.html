@@ -1377,7 +1377,7 @@ window.addEventListener('resize',positionMarker)
 document.fonts?.ready.then(positionMarker)
 function resultsReady(ready){
   valid=ready
-  for(const id of ['export','analyse','compareTab','library','startTour','boundary'])$(id).disabled=!ready
+  for(const id of ['export','analyse','compareTab','library','boundary'])$(id).disabled=!ready
 }
 function inspect(id,instant=false){
   selected=id;opened=false
@@ -1570,13 +1570,13 @@ function calculate(delay=0){
       put('analysisWhy',$('why').textContent+' '+$('limits').textContent)
       resultsReady(true)
       if(requested==='analysis'&&screen!=='analysis')navigate('analysis',false,false)
-      message(label+' / '+fmt(r.results.D.purchase_m3)+' m³ per tahun. '+(r.results.D.status==='target_met'?'Target tercapai.':'Defisit '+fmt(r.results.D.gap_kwh)+' kWh.'))
+      message((r.source_mode==='preset_snapshot'?'Hasil preset tersimpan. ':'')+label+' / '+fmt(r.results.D.purchase_m3)+' m³ per tahun. '+(r.results.D.status==='target_met'?'Target tercapai.':'Defisit '+fmt(r.results.D.gap_kwh)+' kWh.'))
       put('validation','D membeli '+fmt(r.results.D.purchase_m3)+' m³/tahun. Defisit '+fmt(r.results.D.gap_kwh)+' kWh/tahun.')
     }catch(e){
       if(ticket!==serial)return
       $('feedback').classList.add('problem')
       if(!last)navigate('lab',false,false)
-      message('Perhitungan gagal. Periksa server lokal.'+(last?' Hasil sebelumnya tetap ditampilkan.':''))
+      message((e.message==='Periksa nilai parameter.'?e.message:'Layanan hitung belum tersedia. Coba lagi atau pilih preset untuk memakai hasil tersimpan.')+(last?' Hasil sebelumnya tetap ditampilkan.':''))
       $('retry').hidden=false
       console.error(e)
     }finally{clearTimeout(timeout)}
@@ -1890,18 +1890,50 @@ async function importPair(){
     return -1
   }
 }
-// All scenarios share the Python request contract or its exported portable sweep.
+// Both result paths use the canonical Python engine. Snapshots cover exact presets only.
+let snapshotRequest
+function loadSnapshots(){
+  if(portable)return Promise.resolve(portable)
+  if(!snapshotRequest)snapshotRequest=(async()=>{
+    const res=await fetch('/preset-results.json',{signal:window.AbortSignal?.timeout?.(8000)})
+    if(!res.ok)throw Error('Hasil preset belum tersedia.')
+    const bytes=Uint8Array.from(atob(await res.json()),c=>c.charCodeAt(0))
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return new Response(stream).json()
+  })().catch(error=>{snapshotRequest=null;throw error})
+  return snapshotRequest
+}
+async function presetResult(inputs,index){
+  const price=inputs[priceKey]
+  if(!Number.isInteger(price)||price<0||price>2000)return null
+  const snapshots=await loadSnapshots().catch(()=>null)
+  if(!snapshots||snapshots.config.version!==config.version)return null
+  const [common,series]=snapshots.series[index]||[]
+  const point=series?.[price]
+  if(!point||Object.keys(inputs).some(key=>key!==priceKey&&inputs[key]!==common.inputs[key]))return null
+  return {...common,...point,inputs,...(!portable&&{source_mode:'preset_snapshot'})}
+}
 async function evaluate(inputs,index,signal){
   if(portable){
-    const [common,series]=portable.series[index]
-    const point=series[inputs[priceKey]]
-    if(!point)throw Error('Di luar rentang portabel')
-    return {...common,...point,inputs}
+    const result=await presetResult(inputs,index)
+    if(!result)throw Error('Di luar rentang portabel')
+    return result
   }
-  const res=await fetch('/simulate',{method:'POST',body:JSON.stringify(inputs),
-    headers:{'Content-Type':'application/json'},signal:signal||window.AbortSignal?.timeout?.(8000)})
-  if(!res.ok)throw Error('Periksa nilai parameter.')
-  return res.json()
+  const timeout=window.AbortSignal?.timeout?.(5000)
+  const requestSignal=signal&&timeout&&window.AbortSignal?.any
+    ? window.AbortSignal.any([signal,timeout]) : signal||timeout
+  let res
+  try{
+    res=await fetch('/simulate',{method:'POST',body:JSON.stringify(inputs),
+      headers:{'Content-Type':'application/json'},signal:requestSignal})
+    if(res.ok)return await res.json()
+  }catch(error){
+    if(signal?.aborted)throw error
+  }
+  if(res?.status===400||res?.status===422)throw Error('Periksa nilai parameter.')
+  const saved=await presetResult(inputs,index)
+  if(saved)return saved
+  throw Error('Layanan hitung belum tersedia. HTTP '+(res?.status||'tanpa respons'))
 }
 const latest=()=>last
 const actionable=(title,handler)=>{
@@ -1966,7 +1998,7 @@ function endTour(){
   $('startTour').focus()
 }
 async function beginTour(){
-  if(!valid||tourActive)return
+  if(!config||tourActive)return
   if(screen!=='story')navigate('story')
   oldStage=selected
   tourActive=true
@@ -1982,10 +2014,10 @@ async function beginTour(){
   if(ownsFullscreen)document.documentElement.requestFullscreen?.().catch(()=>{})
   try{
     // Hold the surplus price constant when testing the processing limit.
-    const cases=await Promise.all([0,2,3].map(i=>{
+    const cases=await Promise.all([0,2,3].map(async i=>{
       const inputs={...config.defaults,...config.presets[i][2]}
       if(i===3)inputs[priceKey]=config.presets[2][2][priceKey]
-      return evaluate(inputs,i)
+      return await presetResult(inputs,i)||evaluate(inputs,i)
     }))
     if(!tourActive||job!==demoSerial)return
     tourCases=cases;$('tourNext').disabled=false;chapter(0)
@@ -2172,9 +2204,19 @@ document.addEventListener('keydown',e=>{
 
 async function init(){
   try{
-    config=portable?.config||await (await fetch('/config')).json()
+    if(portable)config=portable.config
+    else{
+      try{
+        const response=await fetch('/config',{signal:window.AbortSignal?.timeout?.(5000)})
+        if(!response.ok)throw Error('Konfigurasi model belum tersedia.')
+        config=await response.json()
+      }catch{
+        config=(await loadSnapshots()).config
+      }
+    }
     const initial=await importPair()
     controls()
+    $('startTour').disabled=false
     if(requested!=='analysis')navigate(requested,false,false)
     setPreset(Math.max(0,initial))
     if(initial<0){
@@ -2186,7 +2228,7 @@ async function init(){
   }catch(e){
     navigate('lab',false,false)
     $('feedback').classList.add('problem')
-    message('Model belum dimuat. Jalankan python3 app.py lalu buka http://127.0.0.1:8765.')
+    message('Model belum dimuat. Coba muat ulang halaman.')
     $('retry').hidden=false
     console.error(e)
   }

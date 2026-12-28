@@ -11,7 +11,10 @@ html=(ROOT/'public/index.html').read_text()
 def unpack(name):
     return gzip.decompress(base64.b64decode(re.search(name+r"\('([^']+)'\)",html)[1]))
 assert unpack('new Blob\\(\\[await unpack')==(ROOT/'web/vendor/three.mjs').read_bytes()
-payload=json.loads(unpack('JSON.parse\\(await unpack'))
+raw=unpack('JSON.parse\\(await unpack')
+published=json.loads((ROOT/'web/preset-results.json').read_text())
+assert gzip.decompress(base64.b64decode(published))==raw
+payload=json.loads(raw)
 for (_,_,override),(base,cases) in zip(PRESETS,payload['series']):
     assert len(cases)==2001
     for i,entry in enumerate(cases):

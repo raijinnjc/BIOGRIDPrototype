@@ -11,7 +11,7 @@ def packed(raw):
     return base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode()
 
 
-def build():
+def build_cases():
     series = []
     for _, _, override in PRESETS:
         inputs = {**DEFAULT, **override}
@@ -21,7 +21,12 @@ def build():
             current = simulate({**inputs, FIELD:price})
             rows.append({k:v for k,v in current.items() if k!='inputs' and v!=base[k]})
         series.append((base,rows))
-    payload = packed(encode(dict(config=CONFIG,series=series)))
+    return packed(encode(dict(config=CONFIG,series=series)))
+
+
+def build():
+    payload = build_cases()
+    (web/'preset-results.json').write_bytes(encode(payload))
     three = packed((web/'vendor/three.mjs').read_bytes())
     body = (web/'index.html').read_text()
     css = '\n'.join((web/name).read_text() for name in ['tokens.css','base.css','style.css'])

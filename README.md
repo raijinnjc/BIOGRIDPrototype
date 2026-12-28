@@ -43,6 +43,8 @@ Gunakan isi folder ini sebagai akar repositori baru. Periksa berkas sebelum meng
 3. Deploy commit terbaru ke Production. Periksa URL unik deployment terlebih dahulu. Halaman / harus terbuka dan /config harus mengembalikan JSON. Coba Rp421 lalu Rp422 dan periksa volume 38.854,47 lalu 62.388 m³/tahun. Uji juga domain produksi.
 4. Bila hanya alamat produksi yang 404, cek penetapan domain dan deployment Production. Jika keduanya gagal, cek commit yang dipakai dan daftar file di Build Output. Fungsi Python api/config.py, api/simulate.py dan api/pair.py menangani permintaan melalui WSGI. Procfile hanya untuk hosting WSGI terpisah.
 
+Jika fungsi hitung sementara gagal, situs tetap menyediakan hasil engine Python untuk preset yang sama persis dengan nilai surplus bulat Rp0–2.000/kWh. Demo 90 detik memakai hasil tersimpan itu langsung. Perubahan parameter khusus memerlukan fungsi Python aktif. Jalankan `python3 -B portable.py` untuk memperbarui `web/preset-results.json` bersama file portabel setelah perubahan model atau preset.
+
 Referensi [Vercel Python](https://vercel.com/docs/functions/runtimes/python/api-directory) dan [diagnosis 404](https://vercel.com/docs/errors/not_found).
 
 ### Aplikasi lengkap di layanan Python WSGI
