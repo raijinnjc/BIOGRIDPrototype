@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batas pengalihan POME · BIOGRID</title>
+<meta name="description" content="Jelajahi kapan jadwal, tambahan rit, dan hak tagih mengubah nilai pengalihan POME.">
+<link rel="icon" href="/logo_biogrid_pome_20261223_lime.svg">
+<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/shell.css"><link rel="stylesheet" href="/analytical.css">
+<script type="module" src="/analytical.mjs"></script>
+</head>
+<body>
+<header class="mast">
+<a class="brand" href="/" aria-label="BIOGRID, kembali ke Riau"><img src="/logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
+<nav aria-label="Navigasi utama"><a href="/bangka.html">Kasus Bangka</a><a href="/#sim">Simulasi</a><a href="/#strategi">Strategi</a><a href="/connect">Connect</a><a href="/analytical" id="analyticalLink" aria-current="page">Batas POME</a></nav>
+<div class="mastActions"><a class="library" href="/?riset=1">Riset</a></div>
+</header>
+<main>
+<section class="intro" aria-labelledby="title">
+<h1 id="title">Batas pengalihan POME</h1>
+<p class="intro-copy">Lihat bagaimana jadwal, jumlah rit, dan penagihan listrik mengubah nilai pengalihan POME.</p>
+<div class="context"><strong id="evidence-kind">Arsip eksperimen · skenario hipotetis</strong><span id="context-line">Kasus anonim R05 · jendela ilustratif</span></div>
+</section>
+<form id="form" novalidate>
+<div class="controls" aria-label="Skenario aktif">
+<label>Jendela pengiriman <select id="dispatch"></select></label>
+<label>Lot diajukan (m³)<input id="lot" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Ruang tagih utama (kWh)<input id="billing" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Harga tawaran (Rp/m³)<input id="offer" type="number" min="0" step="any" inputmode="decimal" placeholder="Belum diketahui"></label>
+</div>
+<div class="actions">
+<button class="action-button" type="submit" id="compute">Hitung</button>
+<button type="button" id="reset-case">Muat kasus anonim R05</button>
+<button type="button" id="export-case" disabled>Ekspor skenario</button>
+<label class="file-button" for="import-case">Impor JSON</label><input id="import-case" class="file" type="file" accept=".json,application/json">
+</div>
+<details id="settings"><summary>Parameter, konteks dan bukti</summary>
+<p id="profile-context"></p>
+<div class="settings-controls">
+<label>Status izin<select id="clearance"><option value="UNKNOWN">Belum diketahui</option><option value="ASSUMED_FOR_SCENARIO">Diasumsikan untuk eksperimen</option><option value="VERIFIED_ALLOWED" disabled>Izin terverifikasi dari berkas</option><option value="VERIFIED_BLOCKED" disabled>Larangan terverifikasi dari berkas</option></select></label>
+<label class="check"><input id="consent" type="checkbox">Izinkan perhitungan hipotetis pada asumsi ini</label>
+</div>
+<div id="fields" class="parameters"></div>
+<details><summary>Sumber, asumsi dan status tiap parameter</summary><ul id="assumptions"></ul><dl id="provenance"></dl></details>
+</details>
+</form>
+<p id="status" role="status" aria-live="polite">Memuat skenario…</p>
+<article id="analysis" aria-busy="true">
+<section class="research-section" aria-labelledby="time-title">
+<div class="section-head"><h2 id="time-title">Kapan pasokan dan kapasitas bertemu?</h2><p>Geser contoh jadwal dengan total lot dan pasokan yang sama.</p></div>
+<div class="actions" id="example-timing">
+<button type="button" id="aligned">Jadwal selaras</button><button type="button" id="misaligned">Pasokan datang belakangan</button>
+</div>
+<div id="time-output">
+<div id="timeline"></div>
+<p id="compatible"></p>
+<div class="energy-flow" id="energy-flow"></div>
+</div>
+</section>
+<section class="research-section" aria-labelledby="frontier-title">
+<div class="section-head"><h2 id="frontier-title">Di mana tambahan rit mengubah hasil?</h2><p id="frontier-context">Grid volume untuk satu jendela dengan input lain tetap.</p></div>
+<div id="frontier-stock">
+<div id="frontier-plot"></div>
+<p id="frontier-alt"></p>
+<details><summary>Tabel hasil grid volume</summary><div id="frontier-table" class="scrolltable" tabindex="0" role="region" aria-label="Tabel hasil grid volume"></div></details>
+</div>
+</section>
+<section class="research-section" aria-labelledby="offer-title">
+<div class="section-head"><h2 id="offer-title">Siapa memperoleh manfaat dari tawaran?</h2><p>Ubah harga tawaran pada lot yang sama, lalu bandingkan manfaat masing-masing pihak.</p></div>
+<div id="negotiation"></div>
+</section>
+</article>
+<footer><p>Studi historis Bangka menjelaskan selisih penjualan 2018–2020. Penyebab dominan defisit belum diketahui. Angka pada kasus anonim menguji mekanisme pengalihan secara hipotetis.</p><a href="/bangka.html">Kembali ke kasus Bangka</a></footer>
+</main>
+</body>
+</html>

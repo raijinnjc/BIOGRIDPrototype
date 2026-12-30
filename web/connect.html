@@ -1,8 +1,10 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="riau-shell">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Telusuri lokasi pabrik sawit dan pembangkit biogas di Pulau Bangka dan uji skenario pengiriman POME.">
+<meta charset="utf-8">
+<style>html{background:#101314;color-scheme:dark}@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="preload" href="/vendor/Inter.woff2" as="font" type="font/woff2" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Telusuri lokasi pabrik sawit dan pembangkit biogas di Riau dan uji skenario pengiriman POME.">
 <title>Connect · BIOGRID</title>
 <link rel="icon" href="/logo_biogrid_pome_20261223_lime.svg">
 <link rel="stylesheet" href="/vendor/leaflet.css">
@@ -15,15 +17,30 @@
 </head>
 <body>
 <header class="mast">
-<a class="brand" href="/" aria-label="BIOGRID, kasus Bangka"><img src="/logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
-<nav aria-label="Navigasi utama"><a href="/">Kasus Bangka</a><a href="/#sim">Simulasi</a><a href="/#strategi">Strategi</a><a href="/connect" aria-current="page">Connect</a></nav>
-<div class="mastActions"><a class="library" href="/?riset=1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Riset</a><button id="compare" class="action" disabled>Bandingkan</button></div>
+<a class="brand" href="/" aria-label="BIOGRID, studi kasus"><img src="/logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
+<nav aria-label="Navigasi utama"><a href="/#kasus">Studi Kasus</a><a href="/allocation.html#sim">Simulator</a><a href="/connect" aria-current="page">Connect</a><a href="/allocation.html#strategi">Strategi</a><a class="library" href="/allocation.html#riset">Riset</a><span id="railCursor" aria-hidden="true"></span></nav>
+<div class="mastActions"><a class="guideLink" href="/allocation.html#esai"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v12l9-6Z"/></svg>Demo<span>5 langkah</span></a><button id="compare" class="action" disabled>Bandingkan</button></div>
 </header>
+<script src="/initial-tab.js"></script>
 <main>
 <aside id="directory" aria-label="Direktori fasilitas">
 <div class="searchbox">
-<h1>Cari mitra di Bangka</h1>
-<p class="lead">Pilih lokasi di peta untuk menguji biaya kirim limbah cair sawit (POME). Belum ada mitra terkonfirmasi.</p>
+<div class="district">
+<h1>Direktori fasilitas</h1>
+<button type="button" id="dataChoice" aria-controls="directories" aria-expanded="false" aria-label="Pilih direktori">
+<span id="directoryName">Riau</span><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="directories" hidden role="group" aria-label="Direktori fasilitas">
+<a href="/connect">Riau</a><a href="/connect?dataset=archive">Arsip Riau R07</a><a href="/connect?dataset=bangka">Bangka historis</a>
+</div>
+</div>
+<p class="lead">Pasokan belum terverifikasi.</p>
+<div class="datasetBar" hidden>
+<button id="showAll" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"><path d="m2 4 5-2 6 2 5-2v14l-5 2-6-2-5 2Zm5-2v14m6-12v14"/></svg><span>Semua PKS</span></button>
+<a href="/allocation.html#jejaring">4 pasangan &lt; 25 km</a>
+</div>
+<div id="clusters" role="group" aria-label="Fokus peta" hidden>
+<button data-zone="SI">Sei Intan</button><button data-zone="SB">Sei Buatan</button>
+</div>
 <div id="modes" role="group" aria-label="Jenis fasilitas yang dicari">
 <button data-mode="mill" aria-pressed="true">Cari pemasok</button><button data-mode="plant" aria-pressed="false">Cari penerima</button>
 </div>
@@ -39,16 +56,16 @@
 <div class="row"><span id="count" role="status">Memuat direktori…</span><button class="text" id="reset">Hapus filter</button></div>
 </div>
 <div id="results" tabindex="-1"></div>
-<footer class="mapEnd"><span id="registrySize">Direktori Bangka</span><button id="dataGuide">Dasar peta <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></footer>
+<footer class="mapEnd"><span id="registrySize">Direktori Riau</span><button id="dataGuide">Dasar peta <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></footer>
 </aside>
-<section id="atlas" aria-label="Peta fasilitas Pulau Bangka">
+<section id="atlas" aria-label="Peta fasilitas Riau">
 <div id="map" aria-label="Peta interaktif. Gunakan tombol panah serta plus dan minus."></div>
 <button id="expandMap" aria-controls="directory" aria-expanded="true">Sembunyikan daftar</button><div id="mapTools"><button id="fit" title="Tampilkan seluruh lokasi" aria-label="Tampilkan seluruh lokasi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="3"/></svg></button><button id="satellite" aria-pressed="false">Satelit</button><button id="layers" aria-expanded="false" aria-controls="options">Lapisan</button></div>
 <div id="options" hidden>
 <strong tabindex="-1" id="basemap">Peta lokal</strong><p id="imagery" role="status"></p>
 <label for="locate">Lihat sekitar kota</label><select id="locate"><option value="">Pilih kota</option></select>
 <label><input type="checkbox" id="places" checked> Nama kota</label>
-<label><input type="checkbox" id="prov"> Provinsi Bangka Belitung</label>
+<label><input type="checkbox" id="prov"> Batas Riau</label>
 <label><input type="checkbox" id="lines" checked> Garis kandidat</label>
 <button id="probe">Periksa layanan PIKSEL</button>
 <p id="service" role="status">PIKSEL dan rute jalan belum terverifikasi.</p>
@@ -61,7 +78,7 @@
 </main>
 <dialog id="detail" aria-labelledby="title"><div class="top"><strong id="panelName">Profil fasilitas</strong><button data-close>Tutup</button></div>
 <div id="summary"><h2 id="title"></h2><p id="company"></p><div id="journey"></div><p id="assurance"></p></div>
-<div class="row actions"><button id="pick">Bandingkan</button><button class="primary" id="plan">Uji biaya kirim</button></div>
+<div class="row actions"><button id="analyticalPair" type="button">Buka batas POME</button><button id="pick">Bandingkan</button><button class="primary" id="plan">Uji biaya kirim</button></div>
 <details id="evidence"><summary>Lokasi, kapasitas dan sumber</summary><div id="profile"></div></details>
 <form id="cost" hidden>
 <h3>Rencana pengiriman</h3>
@@ -75,7 +92,7 @@
 <button class="primary" type="submit">Hitung skenario</button>
 </form>
 <div id="outcome" role="status"></div>
-<button id="send" class="primary" hidden>Buka di simulator</button>
+<button id="send" class="primary" hidden>Buka simulator tahunan</button>
 </dialog>
 <dialog id="comparison" aria-labelledby="compareTitle"><div class="top"><h2 id="compareTitle">Bandingkan kandidat</h2><button data-close>Tutup</button></div>
 <p id="context"></p><div id="matrix"></div>

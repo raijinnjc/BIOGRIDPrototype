@@ -35,6 +35,11 @@ def evaluate_pair(plan):
         raise ValueError('Pilih biaya per rit atau tarif per km dengan jarak satu arah.')
     transport = flat_trip if rate is None else 2 * plan['km'] * rate
     trip_unit = transport + plan['handling'] + plan['testing']
+    # The analytical handoff uses original trip units and keeps tariff × distance in decimal.
+    transport_decimal = Decimal(str(flat_trip)) if rate is None else (
+        2 * Decimal(str(plan['km'])) * Decimal(str(rate))
+    )
+    trip_decimal = transport_decimal + Decimal(str(plan['handling'])) + Decimal(str(plan['testing']))
 
     def trip_count(volume):
         # Avoid an extra trip when the entered decimal volumes divide exactly.
@@ -71,7 +76,7 @@ def evaluate_pair(plan):
     receiver_net = d['increment_value_rp'] - receiver_cost
     supplier_net = transfer - volume * plan['donor']
     return dict(plan=plan, trips=trips, logistics_rp=logistics, delivered_rp_m3=delivered,
-                additional_kwh=extra, transport_per_trip_rp=transport, cost_per_kwh=receiver_cost/extra if extra > 0 else None,
+                additional_kwh=extra, transport_per_trip_rp=transport, fixed_trip_cost_rp=format(trip_decimal, 'f'), cost_per_kwh=receiver_cost/extra if extra > 0 else None,
                 at_model_volume=dict(trips=chosen_trips, logistics_rp=chosen_logistics,
                                      receiver_net_rp=receiver_net, supplier_net_rp=supplier_net,
                                      joint_net_rp=receiver_net + supplier_net),

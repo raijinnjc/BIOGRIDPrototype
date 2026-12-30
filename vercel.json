@@ -4,7 +4,7 @@
   "outputDirectory": "web",
   "functions": {
     "api/*.py": {
-      "includeFiles": "{app.py,scenarios.py,connect.py,web/facilities.json,engine/biogrid.py,engine/inputs.json}"
+      "includeFiles": "{essay.py,riau.py,web/riau.json,app.py,analytical.py,scenarios.py,connect.py,web/facilities.json,engine/biogrid.py,engine/inputs.json}"
     }
   },
   "rewrites": [
@@ -23,6 +23,22 @@
     {
       "source": "/pair",
       "destination": "/api/pair"
+    },
+    {
+      "source": "/analytical",
+      "destination": "/analytical.html"
+    },
+    {
+      "source": "/evaluate-route",
+      "destination": "/api/evaluate_route"
+    },
+    {
+      "source": "/allocate",
+      "destination": "/api/allocation"
+    },
+    {
+      "source": "/essay",
+      "destination": "/api/essay"
     }
   ]
 }

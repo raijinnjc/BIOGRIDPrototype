@@ -78,3 +78,90 @@
   .mast #export span {display:none}
   .mast #export {min-width:44px}
 }
+
+@media (max-width:420px) {
+  .mast nav:has(#analyticalLink) > :is(a,button) {font-size:clamp(10px,3.2vw,13px)}
+}
+
+/* Keep the navigation at the same pixel across all Riau workspaces. */
+.riau-shell .mast {
+  width:100%;max-width:var(--container);margin-inline:auto;
+  padding-inline:var(--gutter);letter-spacing:normal;line-height:1.5;
+}
+.riau-shell .container .mast{padding-inline:0}
+.riau-shell .mast .brand{font-size:16px}
+.riau-shell .mast nav:has(#railCursor) a[aria-current]::after{display:none}
+#railCursor{position:absolute;inset:auto auto 0 0;width:1px;height:2px;transform-origin:left;background:var(--color-accent);pointer-events:none}
+.riau-shell .mast .library[aria-current]{color:var(--color-accent)}
+@media(prefers-reduced-motion:no-preference){
+  .riau-shell .mast{view-transition-name:mast}
+  .riau-shell::view-transition{pointer-events:none}
+  .riau-shell::view-transition-group(*){animation-duration:520ms;animation-timing-function:cubic-bezier(.22,.78,.24,1)}
+  .riau-shell::view-transition-old(root){animation:depart 180ms ease-out both}
+  .riau-shell::view-transition-new(root){animation:arrive 480ms 100ms cubic-bezier(.22,.78,.24,1) both}
+  /* Keep the destination mast at its final geometry across different page wrappers. */
+  .riau-shell::view-transition-group(mast){animation:none}
+  .riau-shell :is(#navLine,#railCursor):not([hidden]){view-transition-name:active-tab}
+  .riau-shell::view-transition-group(active-tab){animation-duration:440ms}
+  .riau-shell::view-transition-old(mast){animation:none;opacity:0}
+  .riau-shell::view-transition-new(mast){animation:none}
+}
+@keyframes depart{to{opacity:0;transform:translateY(-4px)}}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:800px){
+  .riau-shell::view-transition-new(root){animation-name:arrive-mobile}
+  .riau-shell::view-transition-old(root){animation-name:depart-mobile}
+}
+@keyframes arrive-mobile{from{opacity:0;transform:translateX(12px)}}
+@keyframes depart-mobile{to{opacity:0;transform:translateX(-6px)}}
+
+/* Keep the links on the same center line regardless of page-specific actions. */
+@media screen {
+  html.riau-shell{scroll-padding-top:88px}
+  .riau-shell .mast{
+    position:sticky;top:0;z-index:10;isolation:isolate;
+    grid-template-columns:1fr auto 1fr;gap:24px;background:var(--color-paper);
+  }
+  .riau-shell .mast::before{
+    content:"";position:absolute;inset:0 calc(50% - 50vw) -1px;z-index:-1;
+    background:var(--color-paper);border-bottom:1px solid var(--rule);pointer-events:none;
+  }
+  .riau-shell .mast .brand{justify-self:start}
+  .riau-shell .mast .mastActions{justify-self:end;gap:12px}
+  .riau-shell .mast .library{min-width:0}
+  .riau-shell .mast .guideLink{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:40px;padding:8px 12px;border-radius:6px;white-space:nowrap;
+    text-decoration:none;font-size:14px;font-weight:550;background:var(--panel);
+    border:1px solid var(--rule);color:var(--color-accent);
+    transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)
+  }
+  .riau-shell .guideLink svg{margin-right:4px}
+  .riau-shell .mast .guideLink:hover,.riau-shell .mast .guideLink[aria-current]{background:var(--soft)}
+  .riau-shell .mast .guideLink:active{transform:scale(.97)}
+  .riau-shell .mast #launcher{order:-1}
+  .riau-shell .mast nav :is(a,button){line-height:1.4;letter-spacing:normal}
+}
+@media(max-width:1140px){
+  .riau-shell .mast .guideLink span{display:none}
+  .riau-shell .mast{gap:16px}
+  .riau-shell .mast nav{gap:16px}
+  .riau-shell .mast .mastActions{gap:8px}
+}
+@media(min-width:801px) and (max-width:960px){
+  .riau-shell .mast{grid-template-columns:146px auto 1fr}
+  .riau-shell .mast nav :is(a,button){font-size:13px}
+  .riau-shell .mast .guideLink{padding:8px}
+}
+@media(max-width:800px){
+  html.riau-shell{scroll-padding-top:108px}
+  .riau-shell .mast{grid-template-columns:minmax(0,1fr) auto;gap:0}
+  .riau-shell .mast nav,.riau-shell .mast nav:has(#connectLink){gap:4px}
+  .riau-shell .mast nav :is(a,button),.riau-shell .mast nav:has(#connectLink)>:is(a,button){font-size:clamp(11px,3.4vw,14px)}
+  .riau-shell .mast .guideLink{font-size:13px;padding:8px;min-height:36px}
+  .riau-shell .mast #compare{min-width:0;padding:4px 8px;font-size:12px}
+}
+@media(max-width:380px){
+  .riau-shell .mast .guideLink svg{display:none}
+  .riau-shell .mast .mastActions{gap:4px}
+}
