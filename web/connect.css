@@ -1,6 +1,6 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: custom
  * paper: graphite · accent: lime · display: Inter · body: Inter
- * nav: top bar · signature: Bangka coastline · states: loading full offline constrained */
+ * nav: top bar · signature: Riau candidate clusters · states: loading full offline constrained */
 @import url('/tokens.css');
 @import url('/base.css');
 body{background:var(--color-paper);color:var(--color-ink);font:14px/1.48 var(--font-body);font-variant-numeric:tabular-nums;--lime:var(--color-accent);--muted:var(--color-muted)}
@@ -19,7 +19,7 @@ p,small,label,#count,dt{color:var(--muted);overflow-wrap:anywhere}
 p{margin:8px 0 16px}
 small,label,#count,dt{font-size:13px}
 button,input,select{padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:inherit;min-width:0;min-height:44px;font:inherit}
-input,select{width:100%;color:var(--color-ink)}
+input,select{width:100%;color:var(--color-ink);border-color:var(--edge)}
 label{display:block}label select,label input{margin-top:4px;font-size:14px}
 input::placeholder{color:var(--muted)}
 button{cursor:pointer;font-weight:540;transition:background-color 150ms ease-out,transform 160ms var(--ease-out),color 150ms ease-out}
@@ -43,10 +43,10 @@ button.primary,#compare:enabled{background:var(--lime);color:var(--color-accent-
 #results{overflow:auto;overscroll-behavior:contain;flex:1}
 .result{transition:background-color var(--dur-short),box-shadow var(--dur-short);display:flex;border-bottom:1px solid var(--rule);padding:0 16px;align-items:center}
 .result.active{box-shadow:inset 3px 0 var(--lime);background:var(--surface)}
-.result button{border:0;min-height:96px;background:transparent;padding:16px 8px;text-align:left;flex:1}
+.result button{border:0;min-height:48px;background:transparent;padding:4px 8px;text-align:left;flex:1}
 .result .proof{font-size:12px;color:var(--muted)}
 .result strong{font-size:15px;font-weight:560}
-.result small{display:block;margin-top:4px}
+.result small{display:block;margin:0;line-height:1.38}
 .result .km{font-size:13px;color:var(--lime);white-space:nowrap}
 input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--lime);margin:0;min-height:0;cursor:pointer}
 .result label{padding:12px;display:grid;place-items:center;min-height:44px}
@@ -68,8 +68,8 @@ input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--lime);m
 #map .landmass{transition:opacity 240ms var(--ease-out)}
 #map.satView .landmass{opacity:0}
 #satellite{min-width:108px}
-#map .town{color:white;text-shadow:0 1px 3px var(--color-paper),0 0 5px var(--color-paper);font:550 13px/18px var(--font-body);pointer-events:none}
-.town::before{content:"";display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;border:1px solid var(--rule);background:white;margin-right:4px}
+#map .town{color:var(--color-ink);text-shadow:0 1px 3px var(--color-paper),0 0 5px var(--color-paper);font:550 13px/18px var(--font-body);pointer-events:none}
+.town::before{content:"";display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;border:1px solid var(--rule);background:var(--color-ink);margin-right:4px}
 #legend span::before{content:"";display:inline-block;background:var(--lime);border-radius:2px;width:10px;height:10px;margin-right:8px}
 #legend .plant::before{background:var(--amber)}
 .pin,.cluster{display:grid;place-items:center}
@@ -91,7 +91,7 @@ dialog{background:var(--panel);border:1px solid var(--rule);color:inherit;paddin
 dialog::backdrop{background:var(--backdrop)}
 #detail{position:fixed;inset:144px 16px auto auto;width:380px;max-height:calc(100dvh - 224px);margin:0;box-shadow:0 12px 42px var(--shadow);z-index:6;overflow:auto}
 #detail:not([open]),#comparison:not([open]),#options[hidden],#filters[hidden]{opacity:0;transform:translateY(7px)}
-#detail,#comparison,#options,#filters{transition:opacity 150ms ease-out,transform 230ms var(--ease-out),display 230ms allow-discrete,overlay 230ms allow-discrete}
+#detail,#comparison,#options,#filters{transition:opacity 180ms ease-out,transform 280ms var(--ease-out),display 280ms allow-discrete,overlay 280ms allow-discrete}
 #detail:not([open]){transform:translateX(16px)}
 #detail[open],#comparison[open],#options:not([hidden]),#filters:not([hidden]){opacity:1;transform:none}
 #detail:not([open]),#comparison:not([open]){pointer-events:none}
@@ -112,7 +112,8 @@ dialog::backdrop{background:var(--backdrop)}
  main.inspecting aside{visibility:hidden}
  main.inspecting #mapTools{display:none}
 }
-.top{padding:12px 0;position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--rule);margin-bottom:20px;z-index:1}
+dialog[open] .top{position:sticky;top:0}
+.top{padding:12px 0;background:var(--panel);border-bottom:1px solid var(--rule);margin-bottom:20px;z-index:1}
 .top strong{color:var(--muted);font-weight:500}
 dl{margin:16px 0}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding:8px 0}
@@ -246,3 +247,53 @@ html,body{overflow-x:clip}
 }
 @media(max-width:800px){#expandMap{display:none}}
 @media(max-width:1150px){main.inspecting #expandMap{display:none}}
+#detail{scroll-padding-top:88px}
+#directory.allSites :is(#modes,#originLabel,.searchline,#filters,#reset){display:none}
+.district,.datasetBar,#dataChoice,#showAll,#directories a,#clusters{display:flex;align-items:center;gap:8px}
+.district,.datasetBar,#directories a{justify-content:space-between}
+.district h1{margin:0;font-size:24px}
+#dataChoice,#showAll{font-size:13px;white-space:nowrap;padding:8px 12px;min-height:44px}
+#dataChoice{background:transparent;border-color:transparent;color:var(--muted)}
+#dataChoice:is(:hover,[aria-expanded=true]),#showAll:hover{background:var(--surface);color:var(--color-ink)}
+#dataChoice svg{transition:transform 220ms var(--ease-out)}
+#dataChoice[aria-expanded=true] svg{transform:rotate(180deg)}
+#dataChoice:focus-visible,#directories a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+#directories{position:fixed;z-index:1001;background:var(--panel);padding:4px;border:1px solid var(--rule);border-radius:8px;width:212px;transform-origin:top right}
+#directories:not([hidden]){animation:directoryIn 200ms var(--ease-out)}
+@keyframes directoryIn{from{transform:translateY(-4px) scale(.98);opacity:0}}
+#directories a{min-height:44px;border-radius:4px;padding:8px 12px;color:var(--color-ink);text-decoration:none;white-space:nowrap}
+#directories a:hover{background:var(--surface)}
+#directories a[aria-current]{color:var(--lime)}
+#directories a[aria-current]::after{content:'';width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+.datasetBar{margin:8px 0 16px}
+.datasetBar a{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.datasetBar a:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-right:4px}
+.datasetBar a:hover{color:var(--lime)}
+#directory .lead{margin:0;font-size:13px}
+#clusters{margin:8px 0}
+@media(max-width:800px){
+ .district h1{font-size:19px}
+ .datasetBar{margin:0 0 8px}
+ #showAll{padding:4px 8px}
+}
+#clusters button{flex:1;font-size:14px}
+.allSites #count{padding:4px 0 12px}
+#map:not(.closeRange) .overviewName{display:none}
+#map .overviewName{border:none;font-size:12px;padding:4px 8px}
+@media(max-width:800px){
+ #clusters{margin:4px 0}
+ .allSites #count{padding:4px 0 8px}
+}
+
+.allSites .result button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:4px 0}
+.allSites .result small{max-width:54%;text-align:right;margin:0;line-height:1.35}
+.leaflet-control-attribution a{white-space:nowrap}
+#map .leaflet-control-attribution a{display:inline-block}
+@media(min-width:801px){
+ .allSites #count{display:none}
+ .allSites .searchbox{padding-top:16px}
+ .allSites .lead{margin-bottom:8px}
+}
+@media(max-width:800px){
+ main.inspecting #status{top:8px;left:56px;right:8px;transform:none;font-size:12px;text-align:center}
+}

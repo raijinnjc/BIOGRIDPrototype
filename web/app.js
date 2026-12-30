@@ -29,6 +29,7 @@ const names=['Internal','Tetap','Target','Adaptif']
 const strategyNames=['Tanpa pembelian','Volume tetap','Kejar target','Adaptif']
 const columns=['purchase_m3','sale_kwh','gap_kwh','increment_surplus_kwh','unused_energy_equivalent_kwh','joint_increment_cost_rp','increment_net_rp']
 const headers=['Beli (m³)','Tersalur (kWh)','Defisit (kWh)','Surplus baru (kWh)','Tak terpakai (kWh)','Biaya (Rp)','Nilai bersih (Rp)','Status']
+const riauHome=document.body.hasAttribute('data-riau')
 const portable=window.biogridEmbeddedCases
 let clearChanges=true,lastLabel,editStart,config,last,viewer,selected='',opened=false,flat=false,serial=0,timer,controller,preset=0,valid=false
 const bindings=list=>list.map(id=>labels[id]).join(', ')
@@ -85,6 +86,10 @@ function reveal(node,x=0){
   })
 }
 function navigate(next,write=true,focus=true){
+  if(riauHome && next!=='story'){
+    location.assign('/allocation.html'+routes[next])
+    return
+  }
   if(tourActive)endTour()
   if(next==='analysis'&&!valid)next='lab'
   const backwards=screen==='analysis'
@@ -143,11 +148,18 @@ function nextStage(){
 $('sceneNext').onclick=()=>inspect(nextStage())
 function inspectText(){
   const last=tourResult||latest()
-  if(!last)return
+  if(!last&&!riauHome)return
   $('anchor').hidden=!viewer||flat||!selected||tourActive
   if(selected){
     put('partName',stages[selected][0])
     put('nextPart',nextStage()?'Lanjut ke '+stages[nextStage()][0]+' →':'Lihat seluruh proses')
+  }
+  if(riauHome){
+    put('inspection',selected?stages[selected][1]:'Pilih tahap untuk menjelajahi proses. Model listrik ilustratif. Lubuk Dalam memakai panas boiler.')
+    $('cut').hidden=!viewer||flat||selected!=='digester'
+    put('cut',opened?'Tutup kubah':'Buka kubah')
+    for(const b of document.querySelectorAll('[data-stage]'))b.setAttribute('aria-pressed',String(b.dataset.stage===selected))
+    return
   }
   const d=last.results.D
   const extra={
@@ -918,11 +930,11 @@ $('compareSaved').onclick=async()=>{
 }
 
 function commands(){
-  const list=[['Kasus Bangka','storyTab'],['Mulai simulasi','simTab'],['Demo 90 detik','startTour'],
+  const list=[[riauHome?'Studi kasus':'Kasus Bangka','storyTab'],['Mulai simulasi','simTab'],[riauHome?'Pelajari studi kasus':'Demo 90 detik','startTour'],
     ['Bandingkan strategi','compareTab'],['Buka riset','info'],['Ekspor hasil','export'],['Skenario saya','library'],
     ['Atur ulang simulasi','reset'],['Jelajahi Connect','connectLink']]
   const query=$('findCmd').value.toLowerCase().trim()
-  const items=list.filter(([name,id])=>config&&$(id)&&!$(id).disabled&&!$(id).hidden&&name.toLowerCase().includes(query))
+  const items=list.filter(([name,id])=>((riauHome&&!['library','reset','export'].includes(id))||config)&&$(id)&&!$(id).disabled&&!$(id).hidden&&name.toLowerCase().includes(query))
   $('actions').replaceChildren(...items.map(([name,id])=>actionable(name,()=>{
     $('commands').close()
     if(['library','reset'].includes(id))navigate('lab')
@@ -949,6 +961,26 @@ document.addEventListener('keydown',e=>{
 })
 
 async function init(){
+  if(riauHome){
+    if(location.search.includes('pair=1'))return location.replace('/bangka.html?pair=1#sim')
+    if(location.search.includes('riset=1'))return location.replace('/allocation.html#riset')
+    if(requested!=='story')return location.replace('/allocation.html'+routes[requested])
+    $('export').hidden=true
+    $('startTour').disabled=false
+    $('startTour').onclick=$('info').onclick=$('footStudy').onclick=()=>location.assign('/allocation.html#riset')
+    for(const id of ['storyTab','simTab','compareTab','begin']){
+      $(id).onclick=()=>navigate($(id).dataset.screenLink)
+    }
+    for(const [id,[name]] of Object.entries(stages)){
+      const b=make('button',name)
+      b.dataset.stage=id
+      b.onclick=()=>inspect(id)
+      $('flat').append(b)
+    }
+    positionMarker()
+    await setupViewer()
+    return
+  }
   try{
     if(portable)config=portable.config
     else{

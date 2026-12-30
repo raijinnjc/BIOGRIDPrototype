@@ -1,0 +1,83 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const base=process.env.BIOGRID_URL||'http://127.0.0.1:8765'
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+ for(const width of [1440,360,768,390,1280]){
+  const page=await browser.newPage({viewport:{width,height:width===360?800:width===390?844:width===768?1024:900}})
+  page.setDefaultTimeout(7500)
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.route('https://**/*',r=>r.abort())
+  const shot=async name=>{
+   await page.waitForTimeout(600)
+   if([360,1440].includes(width))await page.screenshot({path:'docs/screens/refinement/'+name+width+'.png'})
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name)
+  }
+  await page.goto(base+'/allocation.html#riset')
+  await page.waitForSelector('#tryCase')
+  await shot('study')
+  await page.click('#tryCase')
+  await page.waitForSelector('.balance')
+  await shot('sim')
+  await page.evaluate(()=>{
+    window.rolls=[]
+    const animate=Element.prototype.animate
+    Element.prototype.animate=function(k,o){
+     const a=animate.call(this,k,o)
+     if(this.matches('.rollTrack'))rolls.push([this.dataset.was,this.textContent,o.duration])
+     return a
+    }
+  })
+  await page.locator('.experiment button').last().click()
+  assert.match(await page.textContent('.experiment .reading'),/206.500/)
+  assert.equal(await page.evaluate(()=>rolls.length),1)
+  await page.locator('.experiment button').first().click()
+  await page.waitForTimeout(400)
+  assert.equal(await page.locator('.rollTrack').count(),0)
+  await page.evaluate(()=>location.hash="panas")
+  await page.waitForSelector('#reading h2')
+  await page.click('[data-road="20"]')
+  await page.waitForFunction(()=>document.querySelector('#reading h2').textContent.includes('27.482'))
+  assert.deepEqual(await page.evaluate(()=>rolls.at(-1)),['Rp47.443','−Rp27.482',285])
+  await page.locator('[data-road="15"][data-heat="600"]').focus()
+  await page.keyboard.press('Enter')
+  await page.waitForFunction(()=>document.querySelector('#reading h2').textContent.includes('47.443'))
+  assert.equal(await page.evaluate(()=>rolls.length),3)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.click('[data-road="20"]')
+  await page.waitForFunction(()=>document.querySelector('#reading h2').textContent.includes('27.482'))
+  assert.equal(await page.evaluate(()=>rolls.length),3)
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.goto(base+'/connect')
+  await page.waitForSelector('#results .result',{state:'attached'})
+  const modes=page.locator('#modes')
+  const start=await modes.boundingBox()
+  await page.click('#dataChoice')
+  await shot('directory')
+  assert.deepEqual(await modes.boundingBox(),start)
+  const bounds=await page.locator('#directories').boundingBox()
+  assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width)
+  await page.keyboard.press('Escape')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'dataChoice')
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await page.locator('#directories a:first-child').evaluate(el=>el===document.activeElement))
+  await page.click('h1')
+  assert.ok(await page.locator('#directories').isHidden())
+  await page.click('#dataChoice')
+  await page.click('#directories a[href*="archive"]')
+  await page.waitForSelector('#results .result',{state:'attached'})
+  assert.equal(await page.textContent('#directoryName'),'Arsip R07')
+  await page.click('#dataChoice')
+  await page.click('#directories a[href*="bangka"]')
+  await page.waitForSelector('#results .result',{state:'attached'})
+  assert.equal(await page.textContent('#directoryName'),'Bangka')
+  if(width<=800)await page.click('#listToggle')
+  await page.locator('#results .result').first().waitFor({state:'visible'})
+  assert.deepEqual(errors,[])
+  console.log('PASS',width)
+  await page.close()
+ }
+ }finally{await browser.close()}
+})()

@@ -28,7 +28,7 @@ class VercelContract(unittest.TestCase):
         static = ROOT / CONFIG['outputDirectory']
         self.assertEqual(static, ROOT / 'web')
         for name in ('index.html', 'style.css', 'app.js', 'model.mjs', 'view.mjs',
-                     'vendor/three.mjs', 'vendor/Inter.woff2'):
+                     'vendor/three.mjs', 'vendor/Inter.woff2', 'initial-tab.js', 'roll.mjs', 'essay.mjs', 'riau.json', 'r07-fields.json'):
             self.assertTrue((static / name).is_file(), name)
         self.assertNotIn('biogridEmbeddedCases=', (static / 'index.html').read_text())
 

@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url'
 const {parseHTML}=await import(process.env.DOM_MODULE||'linkedom')
 const isFile=process.argv.includes('--file')
 
-const html=readFileSync(isFile?'public/index.html':'web/index.html','utf8')
+const html=readFileSync(isFile?'public/index.html':'web/bangka.html','utf8')
 const {document,window}=parseHTML(html)
 window.portable=document.getElementById("portable")
 

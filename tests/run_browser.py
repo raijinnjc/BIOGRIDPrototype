@@ -18,7 +18,7 @@ def run():
     print('Uji demo portabel', flush=True)
     subprocess.run(command, cwd=ROOT, env=env, check=True)
     with make_server('127.0.0.1', 0, application) as server:
-        env['BIOGRID_URL'] = f'http://127.0.0.1:{server.server_port}/'
+        env['BIOGRID_URL'] = f'http://127.0.0.1:{server.server_port}/bangka.html'
         print('Uji aplikasi lokal', flush=True)
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()

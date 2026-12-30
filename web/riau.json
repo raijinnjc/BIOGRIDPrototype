@@ -1,0 +1,1139 @@
+{
+  "version": "R07.1",
+  "sources": {
+    "R01": [
+      "PTPN IV Regional III. Dokumen Rancangan Aksi Mitigasi (DRAM): Pemanfaatan Limbah Pabrik Kelapa Sawit (POME) untuk Biogas Co-Firing. Versi yang dirujuk dalam LCAM: 4. PDF SRN. PDF hal. 7–8: IRR, asumsi TBS dan kapasitas awal; hal. 1–2: konfigurasi.",
+      "https://asset.srnmenlh.id/srn-menlhk/files/2c7430e7-c4b3-4a9b-b774-b19b4b08b6b3.pdf"
+    ],
+    "R02": [
+      "PTPN IV Regional III (27 Desember 2024). Laporan Capaian Aksi Mitigasi (LCAM) v3.0. Pemantauan 19 November 2021–18 November 2024. PDF SRN. Hal. 16 (hambatan dan tindakan), 17 (pemantauan flow).",
+      "https://asset.srnmenlh.id/srn-menlhk/programs/4b89839b-74f1-4738-a479-15c69bbf0e01/lcam/2024/6d18f7a5-0458-4852-8af6-e400172ab12a.pdf"
+    ],
+    "R03": [
+      "PT Sucofindo ICS (2024). Laporan Validasi DRAM Pemanfaatan Limbah Pabrik Kelapa Sawit (POME) untuk Biogas Co-Firing. PDF SRN. Lihat ringkasan, kewajaran FS dan asumsi. Laporan verifikasi LCAM juga tersedia pada PDF SRN; cakupan sertifikasi GRK bukan audit diagnosis mismatch.",
+      "https://asset.srnmenlh.id/srn-menlhk/files/c856aff3-a4d2-4f23-8ce6-fc5ac71c28e4.pdf"
+    ],
+    "R04": [
+      "PTPN Carbon Hub. Catatan proyek Lubuk Dalam dan volume mitigasi historis sesuai diskusi sebelumnya; periksa status registri/issuance terbaru jika mengutip. Jangan menafsirkan jumlah unit sebagai kas penjualan.",
+      "https://ptpncarbonhub.kpbn.co.id/id"
+    ],
+    "R05": [
+      "Sodri, A., & Septriana, F. E. (2022). Biogas Power Generation from Palm Oil Mill Effluent (POME): Techno-Economic and Environmental Impact Evaluation. Energies, 15(19), 7265. DOI. Basis data Bangka 2018–2020 dan skenario kecukupan, bukan data Riau. ",
+      "https://doi.org/10.3390/en15197265"
+    ],
+    "R06": [
+      "BSI (24 September 2024). RSPO P&C Public Summary Report: PT Ivo Mas Tunggal – Ujung Tanjung Palm Oil Mill, Annual Surveillance Assessment 2_1. PDF. Hal. 4 koordinat; lampiran PalmGHG 2023 dan tabel akhir pengelolaan POME, hal. PDF 260.",
+      "https://www.bsigroup.com/siteassets/pdf/en/about-us/rspo/rspo-pc-public-summary-report-pt-ivo-utpom-asa-2-1.pdf"
+    ],
+    "R07": [
+      "Khumaidah, N. (2016, sesuai metadata repositori). Model Transportasi POME (Palm Oil Mill Effluent): Studi Kasus Pabrik Pengolahan Kelapa Sawit–PLTBg, Riau. Institut Teknologi Sepuluh Nopember. Repositori dan paper dengan Ardhi dan Nur, Tabel 1 dan bagian Supply and Demand. Sebutan 2017 di brainstorming lama dikoreksi mengikuti metadata repositori; periksa versi publikasi paper jika berbeda.",
+      "https://repository.its.ac.id/71157/"
+    ],
+    "R08": [
+      "Politeknik LPP. Laporan Kerja Praktek II — Proses Produksi dan Peralatan Utilitas di Pabrik Kelapa Sawit PT Perkebunan Nusantara IV Regional III PKS Sei Buatan. Repositori. Kapasitas olah 60 ton TBS/jam; bukan tonase aktual.",
+      "https://repository.polteklpp.ac.id/id/eprint/6991/"
+    ],
+    "R09": [
+      "Agusta Aryanto, R. F., Effendi, A., & Herman (2024). Effect of Various Distances from Land Application (LA) Channels on Soil Physical and Chemical Properties in PTPN V Sei Buatan Oil Palm Plantation. JUATIKA, 6(1), 128–140. DOI. Observasi Januari–Maret 2021, bukan pengukuran 2026.",
+      "https://doi.org/10.36378/juatika.v6i1.3380"
+    ],
+    "R10": [
+      "Putri, P. D. L. A. (2024). Prarancangan Pabrik Biomethane dari POME dengan Kapasitas 60.000 Ton/Tahun. UGM. Abstrak repositori. Rancangan sumber Sei Buatan, rencana 2028, evaluasi ekonomi kurang menarik.",
+      "https://etd.repository.ugm.ac.id/penelitian/detail/241772"
+    ],
+    "R11": [
+      "ANTARA Riau (November 2026). BRIN dan PTPN IV kembangkan Biogas dari Limbah Sawit di Sei Pagar. Enam instalasi, fungsi Sei Pagar, riwayat Tandun dan Terantam; keterangan perusahaan/BRIN. Lihat pula rilis PTPN IV, November 2026 jika tersedia.",
+      "https://riau.antaranews.com/berita/457987/brin-dan-ptpn-iv-kembangkan-biogas-dari-limbah-sawit-di-sei-pagar"
+    ],
+    "R12": [
+      "ANTARA Riau (September 2026). Hari Ozon Sedunia, enam PTBg PTPN IV Regional III tekan emisi 88.608 ton CO₂e per tahun. Klaim portofolio perusahaan, bukan pengukuran baru tim.",
+      "https://riau.antaranews.com/berita/453983/hari-ozon-sedunia-enam-ptbg-ptpn-iv-regional-iii-tekan-emisi-88608-ton-co2e-per-tahun"
+    ],
+    "R13": [
+      "Riau Aktual (12 Agustus 2026). PTPN IV Regional III Raih 11 Proper Biru dari Kementerian Lingkungan Hidup. Unit Sei Buatan/Sei Intan dan lainnya; bukan bukti tidak ada penangkapan.",
+      "https://riauaktual.com/amp/detail/120976/ptpn-iv-regional-iii-raih-11-proper-biru-dari-kementerian-lingkungan-hidup"
+    ],
+    "R14": [
+      "ITOCHU (2024). Mill List. Koordinat Lubuk Dalam, Sei Buatan, Sei Intan serta unit lain; bukan hubungan pasokan POME.",
+      "https://www.itochu.co.jp/en/csr/pdf/mill_list_2024.pdf#page=8"
+    ],
+    "R15": [
+      "Riau Aktual (6 Agustus 2025). PKS Tandun PTPN IV Regional III Ubah Limbah Sawit Jadi Listrik Ramah Lingkungan. Pernyataan kapasitas 1,5 MW, bukan data utilisasi.",
+      "https://riauaktual.com/amp/detail/108510/pks-tandun-ptpn-iv-regional-iii-ubah-limbah-sawit-jadi-listrik-ramah-lingkungan"
+    ],
+    "R16": [
+      "Nisshin OilliO Group. Total Mill List, entri Tandun, PO1000004402. Koordinat yang dibulatkan dalam daftar pemasok.",
+      "https://www.nisshin-oillio.com/company/sustainability/sustain/pdf/Nisshin_OilliO_Group_Total_Mill_List.pdf#page=15"
+    ],
+    "R17": [
+      "Siadari, C., Alfarizi, D., & Siregar, D. (2026). Pengenalan Konstruksi Alat, Workshop dan Perawatan di PKS Ujung Tanjung Mill PT Ivo Mas Tunggal. Repositori Politeknik LPP, abstrak. Fulltext terbatas, kapasitas saja yang digunakan.",
+      "https://repository.polteklpp.ac.id/id/eprint/8447/"
+    ],
+    "R18": [
+      "PT Rohul Sawit Industri dkk. VCS Joint Project Description & Monitoring Report — Biogas Project PT Rohul Sawit Industri. PDF registri. Monitoring 20 April 2023–30 April 2024; ringkasan SDG air limbah dan catatan pemeliharaan (bagian implementasi, sekitar hal. 58). Catatan SRUK.",
+      "https://asset.srnmenlh.id/srn-menlhk/files/adf576b7-4c13-4cf1-aa0d-e25d92d50500.pdf"
+    ],
+    "R19": [
+      "Bumitama Agri (5 Mei 2023). First Greenhouse Gas Reducing Facility Successfully Connected to National Grid Operator; Hero Global Investment — PLTBg Ujung Batu. Kapasitas dan PPA.",
+      "https://bumitama-agri.com/wp-content/uploads/2023/05/NR-First-Greenhouse-Gas-Reducing-Facility-Successfully-Connected-to-National-Grid-Operator.pdf"
+    ],
+    "R20": [
+      "IPCC (2019). 2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 5, Ch. 6: Wastewater Treatment and Discharge. Dasar konseptual estimasi metana dengan COD, B₀, MCF dan recovery. Gunakan metodologi proyek yang berlaku untuk kredit/validasi.",
+      "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf"
+    ],
+    "R21": [
+      "Sumarno, M., Amri, I., & Amri, A. (16 November 2026). Analisis Produksi Biometan pada Biogas Co-Firing Pilot Plant PTPN V Sei Pagar. DOI; PDF. Observasi Juli–September 2025; nilai karakteristik dan stabilitas proses.",
+      "https://doi.org/10.31258/jbchees.7.2.1-16"
+    ],
+    "R22": [
+      "ANTARA Riau (14 November 2025). PTPN IV Regional III Perkuat Posisi Pelopor Pemanfaatan EBT Dari Limbah Sawit. Operasi Sei Rokan.",
+      "https://riau.antaranews.com/berita/429929/ptpn-iv-regional-iii-perkuat-posisi-pelopor-pemanfaatan-ebt-dari-limbah-sawit"
+    ],
+    "R23": [
+      "ANTARA Riau (17 Desember 2026). Terapkan ekonomi sirkular, PTPN IV PalmCo manfaatkan Tankos dan Limbah cair untuk nutrisi lahan. Pernyataan LA dan methane capture; tidak memakai proyeksi daya dari artikel sebagai parameter model.",
+      "https://riau.antaranews.com/berita/462482/terapkan-ekonomi-sirkular-ptpn-iv-palmco-manfaatkan-tankos-dan-limbah-cair-untuk-nutrisi-lahan"
+    ],
+    "R24": [
+      "Supply chain pinch analysis to optimal planning of biogas production (2020). IOP Conference Series: Materials Science and Engineering, 778, 012096. DOI. Pembanding perencanaan rantai pasok POME dan time frame.",
+      "https://doi.org/10.1088/1757-899X/778/1/012096"
+    ],
+    "R25": [
+      "Lee, M. K., dkk. (2020). Integrated spatial and pinch analysis of optimal industrial energy supply mix with consideration of BioCNG derived from palm oil mill effluent. Energy, 118349. DOI. Pembanding integrasi spasial, biaya dan emisi.",
+      "https://doi.org/10.1016/j.energy.2020.118349"
+    ],
+    "R26": [
+      "Apriyanto, M., Marlina, M., & Burhan, D. A. (2026). Reconciling Measured and Energy-Equivalent Palm Kernel Shell Substitution in POME Biogas Boiler Cofiring. DOI. Rujukan tambahan dari brainstorm pivot; periksa versi dan metode pengukuran sebelum mengutip angka.",
+      "https://doi.org/10.33292/areste.v6i2.201"
+    ],
+    "R27": [
+      "Lok, X., Chan, Y. J., & Foo, D. C. Y. (2020). Simulation and optimisation of full-scale palm oil mill effluent (POME) treatment plant with biogas production. DOI. Pembanding optimasi on-site.",
+      "https://doi.org/10.1016/j.jwpe.2020.101558"
+    ],
+    "R28": [
+      "Pemerintah Republik Indonesia (2021). PP Nomor 22 Tahun 2021 tentang Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup. Kerangka persetujuan lingkungan dan pengendalian pencemaran; bukan izin khusus transfer POME.",
+      "https://peraturan.go.id/id/pp-no-22-tahun-2021"
+    ],
+    "R29": [
+      "Kementerian Lingkungan Hidup dan Kehutanan (2021). Permen LHK Nomor 5 Tahun 2021 tentang Tata Cara Penerbitan Persetujuan Teknis dan Surat Kelayakan Operasional Bidang Pengendalian Pencemaran Lingkungan. Lihat status dan ketentuan yang berlaku pada waktu implementasi.",
+      "https://peraturan.bpk.go.id/Details/210999/permen-lhk-no-5-tahun-2021"
+    ],
+    "R30": [
+      "Rokhmawati dkk. (2026). Evidence Quality and Carbon Credit Outcomes in a Methane Abatement Project. DOI. Penelitian Lubuk Dalam berdasarkan dua rezim MRV 19 Nov 2021–31 Des 2023 dan 1 Jan–18 Nov 2024. Publikasi tahun 2026 tidak menjadikannya bukti feeding tahun 2026.",
+      "https://doi.org/10.56578/jemse050205"
+    ],
+    "R31": [
+      "First Resources · Laporan ketertelusuran ASK, Januari hingga Desember 2025. Titik PKS menurut daftar dan ID UML, bukan koordinat peralatan biogas.",
+      "https://www.first-resources.com/wp-content/uploads/2026/04/20260330-FRs-Jan-Dec-2025-Traceability-Report_ASK_final.pdf#page=3"
+    ],
+    "R32": [
+      "ANTARA · 29 September 2026. Keterangan PTPN IV Regional III mengenai jenis pemanfaatan biogas.",
+      "https://www.antaranews.com/berita/5763211/6-ptbg-ptpn-iv-regional-iii-riau-tekan-emisi-88608-ton-karbondioksida"
+    ],
+    "FR25": [
+      "First Resources. (2026). Traceability summary for January to December 2025: Adhitya Serayakorita Refinery and Kernel Crushing Plant.",
+      "https://www.first-resources.com/wp-content/uploads/2026/04/20260330-FRs-Jan-Dec-2025-Traceability-Report_ASK_final.pdf"
+    ],
+    "PT25": [
+      "Adha, B. A. (2025, 7 Juli). PTPN IV Regional III Riau dan Aiken Jepang gesa pembangunan PTBg. ANTARA News.",
+      "https://www.antaranews.com/berita/4949381/ptpn-iv-regional-iii-riau-dan-aiken-jepang-gesa-pembangunan-ptbg"
+    ],
+    "PT26": [
+      "Adha, B. A. (2026, 29 September). 6 PTBg PTPN IV Regional III Riau tekan emisi 88.608 ton karbondioksida. ANTARA News.",
+      "https://www.antaranews.com/berita/5763211/6-ptbg-ptpn-iv-regional-iii-riau-tekan-emisi-88608-ton-karbondioksida"
+    ],
+    "RSI": [
+      "PT Gree Services Indonesia. (2026). Biogas project PT Rohul Sawit Industri: VCS joint project description & monitoring report (Version 3.2, Project ID 5323).",
+      "https://asset.srnmenlh.id/srn-menlhk/files/adf576b7-4c13-4cf1-aa0d-e25d92d50500.pdf"
+    ],
+    "BOIL": [
+      "PT Sucofindo ICS. (2024, 30 Desember). Laporan verifikasi laporan capaian aksi mitigasi: Pemanfaatan limbah pabrik kelapa sawit (POME) untuk biogas co-firing, PKS Lubuk Dalam (Versi 1.0). Sistem Registri Nasional Pengendalian Perubahan Iklim.",
+      "https://asset.srnmenlh.id/srn-menlhk/files/3434ab14-c476-4a18-bb77-f0589d9011ea.pdf"
+    ],
+    "GAS": [
+      "Rahayu, A. S., Karsiwulan, D., Yuwono, H., Trisnawati, I., Mulyasari, S., Rahardjo, S., Hokermin, S., & Paramita, V. (2015). Handbook POME-to-biogas project development in Indonesia (2nd ed.). Winrock International.",
+      "https://winrock.org/wp-content/uploads/2016/05/CIRCLE-Handbook-2nd-Edition-EN-25-Aug-2015-MASTER-rev02-final-new02-edited.pdf"
+    ],
+    "FUEL": [
+      "van Lovestadt, R. (2026, 15 Desember). Harga solar industri hari ini 15–31 Desember 2026: Update referensi Pertamina. Solar Distro.",
+      "https://solardistro.com/artikel/harga-solar-industri-15-31-desember-2026/"
+    ],
+    "CO2": [
+      "U.S. Environmental Protection Agency. (n.d.). Greenhouse gas equivalencies calculator: Calculations and references.",
+      "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references"
+    ],
+    "PAGAR": [
+      "Mardianto, Amri, I., & Amri, A. (2026). Analisis produksi biometan pada biogas co-firing pilot plant Sei Pagar. Journal of the Bioprocess, Chemical, and Environmental Engineering Science, 7(2), 1–16.",
+      "https://doi.org/10.31258/jbchees.7.2.1-16"
+    ],
+    "ROKAN": [
+      "Pangarso, S. S., & Kusdiyantini, E. (2022). Review potensi pemanfaatan biogas dari limbah cair pabrik kelapa sawit PTPN 5. Journal of Mechanical Engineering, Manufactures, Materials and Energy, 6(1), 18–31.",
+      "https://doi.org/10.31289/jmemme.v6i1.6298"
+    ],
+    "ESDM": [
+      "Kementerian ESDM. (2014, 16 September). Peresmian pilot project pemanfaatan limbah cair sawit (POME) untuk pembangkit listrik perdesaan 1 MW [Siaran pers].",
+      "https://esdm.go.id/en/media-center/news-archives/peresmian-pilot-project-pemanfaatan-limbah-cair-sawit-pome-untuk-pembangkit-listrik-perdesaan-1-mw"
+    ],
+    "DESA": [
+      "Pemerintah Desa Rantau Sakti. (2023, 15 Desember). Tindak lanjut ketersediaan limbah PKS untuk PLTBg.",
+      "https://www.rantausakti.desa.id/2023/12/tindak-lanjut-ketersediaan-limbah-pks.html"
+    ],
+    "IWMM": [
+      "Makropoulos, C., Kritikos, N.-A., & Pantazis, C. (2024). Matchmaking for industrial symbiosis: A digital tool for the identification, quantification and optimisation of symbiotic potential in industrial ecosystems. Frontiers in Chemical Engineering, 6, 1363888.",
+      "https://doi.org/10.3389/fceng.2024.1363888"
+    ],
+    "DAS": [
+      "Daş, G. S., Yeşilkaya, M., & Birgören, B. (2024). A two-stage stochastic model for an industrial symbiosis network under uncertain demand. Applied Mathematical Modelling, 125, 444–462.",
+      "https://doi.org/10.1016/j.apm.2023.10.007"
+    ]
+  },
+  "sites": [
+    {
+      "id": "SB",
+      "name": "Sei Buatan",
+      "company": "PTPN IV Regional III",
+      "area": "Siak",
+      "coordinates": [
+        101.864806,
+        0.653861
+      ],
+      "roles": [
+        "mill"
+      ],
+      "technology": "PKS",
+      "capacity": "60 ton TBS/jam · nominal R08",
+      "note": "Aplikasi lahan terdokumentasi. Komitmen saat ini belum diketahui.",
+      "coordinateSource": "R14",
+      "sources": [
+        "R14",
+        "R08",
+        "R09"
+      ],
+      "observed": "Jan–Mar 2021 · terbit 2024",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only"
+    },
+    {
+      "id": "LD",
+      "name": "Lubuk Dalam",
+      "company": "PTPN IV Regional III",
+      "area": "Siak",
+      "coordinates": [
+        101.779665,
+        0.629276
+      ],
+      "roles": [
+        "plant"
+      ],
+      "technology": "Co-firing",
+      "capacity": "45 ton TBS/jam · nominal R01",
+      "note": "Biogas menggantikan sebagian cangkang boiler. Pasokan dan COD pernah tidak stabil.",
+      "coordinateSource": "R14",
+      "sources": [
+        "R14",
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "observed": "19 Nov 2021–18 Nov 2024",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only"
+    },
+    {
+      "id": "SI",
+      "name": "Sei Intan",
+      "company": "PTPN IV Regional III",
+      "area": "Rokan Hulu",
+      "coordinates": [
+        100.610889,
+        0.784778
+      ],
+      "roles": [
+        "mill"
+      ],
+      "technology": "PKS",
+      "capacity": "30 ton TBS/jam · historis R07",
+      "note": "Ketersediaan POME mentah perlu dikonfirmasi.",
+      "coordinateSource": "R14",
+      "sources": [
+        "R14",
+        "R07"
+      ],
+      "observed": "Studi ITS 2016",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only"
+    },
+    {
+      "id": "TD",
+      "name": "Tandun",
+      "company": "PTPN IV Regional III",
+      "area": "Kampar",
+      "coordinates": [
+        100.693,
+        0.599
+      ],
+      "roles": [
+        "plant"
+      ],
+      "technology": "Listrik",
+      "capacity": "1,5 MW terpasang · R15",
+      "note": "Titik dibulatkan. Utilisasi dan hak tagih belum diketahui.",
+      "coordinateSource": "R16",
+      "sources": [
+        "R16",
+        "R15",
+        "R07"
+      ],
+      "observed": "Laporan 6 Agustus 2025",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only"
+    },
+    {
+      "id": "UT",
+      "name": "Ujung Tanjung",
+      "company": "PT Ivo Mas Tunggal",
+      "area": "Siak",
+      "coordinates": [
+        101.264908,
+        0.969969
+      ],
+      "roles": [
+        "mill"
+      ],
+      "technology": "PKS",
+      "capacity": "60 ton TBS/jam · R17, abstrak Juli 2026, realisasi belum diketahui",
+      "note": "Kolam anaerob tanpa catatan pemanfaatan atau pembakaran metana pada audit 2023. Status kini belum diketahui.",
+      "coordinateSource": "R06",
+      "sources": [
+        "R06",
+        "R17"
+      ],
+      "observed": "2023 · terbit 24 September 2024",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only"
+    },
+    {
+      "id": "SG",
+      "name": "Sei Galuh",
+      "area": "Kampar",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        101.228917,
+        0.546778
+      ],
+      "uml": "PO1000007604",
+      "roles": [],
+      "reference": true,
+      "technology": "PKS",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31"
+      ],
+      "observed": "2025",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Lokasi PKS tercatat dalam direktori. Teknologi pengolahan POME belum terkonfirmasi. Fasilitas pembanding tanpa peran transaksi."
+    },
+    {
+      "id": "TM",
+      "name": "Tanjung Medan",
+      "area": "Rokan Hilir",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        100.58781,
+        1.58386
+      ],
+      "uml": "PO1000008529",
+      "roles": [],
+      "reference": true,
+      "technology": "PKS",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31"
+      ],
+      "observed": "2025",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Lokasi PKS tercatat dalam direktori. Teknologi pengolahan POME belum terkonfirmasi. Fasilitas pembanding tanpa peran transaksi."
+    },
+    {
+      "id": "SP",
+      "name": "Sei Pagar",
+      "area": "Kampar",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        101.35233,
+        0.32614
+      ],
+      "uml": "PO1000006159",
+      "roles": [],
+      "reference": true,
+      "technology": "Co-firing",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31",
+        "R32"
+      ],
+      "observed": "2025 · Teknologi dilaporkan 29 September 2026",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Biogas untuk pembakaran bersama di boiler. Titik menunjukkan PKS, lokasi unit biogas belum diverifikasi. Fasilitas pembanding tanpa peran transaksi."
+    },
+    {
+      "id": "SR",
+      "name": "Sei Rokan",
+      "area": "Rokan Hulu",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        100.578972,
+        0.725722
+      ],
+      "uml": "PO1000005128",
+      "roles": [],
+      "reference": true,
+      "technology": "Co-firing",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31",
+        "R32"
+      ],
+      "observed": "2025 · Teknologi dilaporkan 29 September 2026",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Biogas untuk pembakaran bersama di boiler. Titik menunjukkan PKS, lokasi unit biogas belum diverifikasi. Fasilitas pembanding tanpa peran transaksi."
+    },
+    {
+      "id": "ST",
+      "name": "Sei Tapung",
+      "area": "Rokan Hulu",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        100.618167,
+        0.598056
+      ],
+      "uml": "PO1000008074",
+      "roles": [],
+      "reference": true,
+      "technology": "Co-firing",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31",
+        "R32"
+      ],
+      "observed": "2025 · Teknologi dilaporkan 29 September 2026",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Biogas untuk pembakaran bersama di boiler. Titik menunjukkan PKS, lokasi unit biogas belum diverifikasi. Fasilitas pembanding tanpa peran transaksi."
+    },
+    {
+      "id": "TR",
+      "name": "Terantam",
+      "area": "Kampar",
+      "company": "PT Perkebunan Nusantara IV",
+      "coordinates": [
+        100.750806,
+        0.578806
+      ],
+      "uml": "PO1000004206",
+      "roles": [],
+      "reference": true,
+      "technology": "Listrik",
+      "capacity": null,
+      "coordinateSource": "R31",
+      "sources": [
+        "R31",
+        "R32"
+      ],
+      "observed": "2025 · Teknologi dilaporkan 29 September 2026",
+      "identity": "directory",
+      "transferable": null,
+      "effectiveDemand": null,
+      "operational": null,
+      "verification": "historical_only",
+      "note": "Biogas untuk pembangkitan listrik. Titik menunjukkan PKS, lokasi unit biogas belum diverifikasi. Fasilitas pembanding tanpa peran transaksi."
+    }
+  ],
+  "observations": [
+    {
+      "id": "design",
+      "facility": "LD",
+      "value": 267900,
+      "unit": "ton TBS/tahun",
+      "start": null,
+      "end": null,
+      "source": "R01",
+      "published": null,
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": true,
+      "notes": "Asumsi desain sekitar"
+    },
+    {
+      "id": "actual",
+      "facility": "LD",
+      "value": 190000,
+      "unit": "ton TBS/tahun",
+      "start": null,
+      "end": "2022",
+      "source": "R01",
+      "published": null,
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": false,
+      "notes": "Realisasi historis kurang dari"
+    },
+    {
+      "id": "flow",
+      "facility": "LD",
+      "value": 50,
+      "unit": "% desain",
+      "start": null,
+      "end": null,
+      "source": "R01",
+      "published": null,
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": false,
+      "notes": "Awal operasi kurang dari"
+    },
+    {
+      "id": "irrInitial",
+      "facility": "LD",
+      "value": 16.68,
+      "unit": "%",
+      "start": null,
+      "end": null,
+      "source": "R01",
+      "published": null,
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": false,
+      "notes": "Estimasi awal tanpa pendapatan karbon"
+    },
+    {
+      "id": "irrUpdated",
+      "facility": "LD",
+      "value": 9.63,
+      "unit": "%",
+      "start": null,
+      "end": "2022",
+      "source": "R01",
+      "published": null,
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": false,
+      "notes": "Estimasi historis diperbarui tanpa pendapatan karbon"
+    },
+    {
+      "id": "feeding",
+      "facility": "LD",
+      "value": "Pasokan kurang, COD berubah dan operasi tidak teratur",
+      "unit": "catatan",
+      "start": "2021-11-19",
+      "end": "2024-11-18",
+      "source": "R02",
+      "published": "2024-12-27",
+      "verification": "framework_reference",
+      "category": "documented_fact",
+      "assumption": false,
+      "notes": "Kendala historis"
+    }
+  ],
+  "cases": {
+    "A": [
+      "SB",
+      "LD",
+      "heat"
+    ],
+    "B": [
+      "SI",
+      "TD",
+      "electric"
+    ],
+    "C": [
+      "UT",
+      "LD",
+      "heat"
+    ]
+  },
+  "categories": [
+    "documented_fact",
+    "inference",
+    "unverified_hypothesis",
+    "simulation_assumption",
+    "design_proposal",
+    "expected_impact"
+  ],
+  "directoryVersion": "R07.2",
+  "network": {
+    "sites": [
+      {
+        "id": "TP",
+        "name": "Tanah Putih",
+        "uml": "PO1000004268",
+        "company": "PTPN IV Regional III",
+        "area": "Rokan Hilir",
+        "coordinates": [
+          100.511167,
+          1.744167
+        ],
+        "roles": [
+          "mill"
+        ],
+        "reference": false,
+        "technology": "PKS",
+        "capacity": "60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas belum terkonfirmasi. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "TM",
+        "name": "Tanjung Medan",
+        "uml": "PO1000008529",
+        "company": "PTPN IV Regional III",
+        "area": "Rokan Hilir",
+        "coordinates": [
+          100.58781,
+          1.58386
+        ],
+        "roles": [
+          "mill"
+        ],
+        "reference": false,
+        "technology": "PKS",
+        "capacity": "30 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas belum terkonfirmasi. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "GA",
+        "name": "Sei Garo",
+        "uml": "PO1000007605",
+        "company": "PTPN IV Regional III",
+        "area": "Kampar",
+        "coordinates": [
+          101.11006,
+          0.64372
+        ],
+        "roles": [],
+        "reference": true,
+        "technology": "PKS",
+        "capacity": "30 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas proyek, status akhir perlu konfirmasi. Status akhir proyek belum diketahui. Dikeluarkan dari 30 kombinasi.",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "SG",
+        "name": "Sei Galuh",
+        "uml": "PO1000007604",
+        "company": "PTPN IV Regional III",
+        "area": "Kampar",
+        "coordinates": [
+          101.228917,
+          0.546778
+        ],
+        "roles": [
+          "mill"
+        ],
+        "reference": false,
+        "technology": "PKS",
+        "capacity": "60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas belum terkonfirmasi. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "SB",
+        "name": "Sei Buatan",
+        "uml": "PO1000004225",
+        "company": "PTPN IV Regional III",
+        "area": "Siak",
+        "coordinates": [
+          101.864806,
+          0.653861
+        ],
+        "roles": [
+          "mill"
+        ],
+        "reference": false,
+        "technology": "PKS",
+        "capacity": "45–60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas belum terkonfirmasi. Dua sumber melaporkan 45 dan 60 ton TBS/jam. Pemanfaatan di lahan pernah dikaji.",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R14",
+          "R08",
+          "R09"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "SP",
+        "name": "Sei Pagar",
+        "uml": "PO1000006159",
+        "company": "PTPN IV Regional III",
+        "area": "Kampar",
+        "coordinates": [
+          101.35233,
+          0.32614
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Co-firing",
+        "capacity": "30 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas co-firing. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31",
+          "R32"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "LD",
+        "name": "Lubuk Dalam",
+        "uml": "PO1000004219",
+        "company": "PTPN IV Regional III",
+        "area": "Siak",
+        "coordinates": [
+          101.779556,
+          0.629944
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Co-firing",
+        "capacity": "45 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas co-firing. Kendala umpan tercatat pada 2021–2024. Kebutuhan kini belum diketahui.",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R14",
+          "R01",
+          "R02",
+          "R03"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "TD",
+        "name": "Tandun",
+        "uml": "PO1000004402",
+        "company": "PTPN IV Regional III",
+        "area": "Kampar",
+        "coordinates": [
+          100.69361,
+          0.59853
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Listrik",
+        "capacity": "45 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas listrik. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R16",
+          "R15",
+          "R07"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "TR",
+        "name": "Terantam",
+        "uml": "PO1000004206",
+        "company": "PTPN IV Regional III",
+        "area": "Kampar",
+        "coordinates": [
+          100.750806,
+          0.578806
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Listrik",
+        "capacity": "60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas listrik. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31",
+          "R32"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "ST",
+        "name": "Sei Tapung",
+        "uml": "PO1000008074",
+        "company": "PTPN IV Regional III",
+        "area": "Rokan Hulu",
+        "coordinates": [
+          100.618167,
+          0.598056
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Co-firing",
+        "capacity": "60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas co-firing. Selisih koordinat antardaftar sekitar 40 km. Titik perlu diverifikasi.",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31",
+          "R32"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "SR",
+        "name": "Sei Rokan",
+        "uml": "PO1000005128",
+        "company": "PTPN IV Regional III",
+        "area": "Rokan Hulu",
+        "coordinates": [
+          100.578972,
+          0.725722
+        ],
+        "roles": [
+          "plant"
+        ],
+        "reference": false,
+        "technology": "Co-firing",
+        "capacity": "60 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas co-firing. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R31",
+          "R32"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      },
+      {
+        "id": "SI",
+        "name": "Sei Intan",
+        "uml": "PO1000006147",
+        "company": "PTPN IV Regional III",
+        "area": "Rokan Hulu",
+        "coordinates": [
+          100.611639,
+          0.783806
+        ],
+        "roles": [
+          "mill"
+        ],
+        "reference": false,
+        "technology": "PKS",
+        "capacity": "30 ton TBS/jam · nominal, kompilasi tim §5.1",
+        "note": "Biogas belum terkonfirmasi. ",
+        "coordinateSource": "FR25",
+        "sources": [
+          "FR25",
+          "PT25",
+          "PT26",
+          "R14",
+          "R07"
+        ],
+        "observed": "Daftar 2025, terbit April 2026 · status terlapor 2025–2026",
+        "identity": "directory",
+        "transferable": null,
+        "effectiveDemand": null,
+        "operational": null,
+        "verification": "historical_only"
+      }
+    ],
+    "cases": {
+      "TP-SP": [
+        "TP",
+        "SP",
+        "heat"
+      ],
+      "TP-LD": [
+        "TP",
+        "LD",
+        "heat"
+      ],
+      "TP-TD": [
+        "TP",
+        "TD",
+        "electric"
+      ],
+      "TP-TR": [
+        "TP",
+        "TR",
+        "electric"
+      ],
+      "TP-ST": [
+        "TP",
+        "ST",
+        "heat"
+      ],
+      "TP-SR": [
+        "TP",
+        "SR",
+        "heat"
+      ],
+      "TM-SP": [
+        "TM",
+        "SP",
+        "heat"
+      ],
+      "TM-LD": [
+        "TM",
+        "LD",
+        "heat"
+      ],
+      "TM-TD": [
+        "TM",
+        "TD",
+        "electric"
+      ],
+      "TM-TR": [
+        "TM",
+        "TR",
+        "electric"
+      ],
+      "TM-ST": [
+        "TM",
+        "ST",
+        "heat"
+      ],
+      "TM-SR": [
+        "TM",
+        "SR",
+        "heat"
+      ],
+      "SG-SP": [
+        "SG",
+        "SP",
+        "heat"
+      ],
+      "SG-LD": [
+        "SG",
+        "LD",
+        "heat"
+      ],
+      "SG-TD": [
+        "SG",
+        "TD",
+        "electric"
+      ],
+      "SG-TR": [
+        "SG",
+        "TR",
+        "electric"
+      ],
+      "SG-ST": [
+        "SG",
+        "ST",
+        "heat"
+      ],
+      "SG-SR": [
+        "SG",
+        "SR",
+        "heat"
+      ],
+      "SB-SP": [
+        "SB",
+        "SP",
+        "heat"
+      ],
+      "SB-LD": [
+        "SB",
+        "LD",
+        "heat"
+      ],
+      "SB-TD": [
+        "SB",
+        "TD",
+        "electric"
+      ],
+      "SB-TR": [
+        "SB",
+        "TR",
+        "electric"
+      ],
+      "SB-ST": [
+        "SB",
+        "ST",
+        "heat"
+      ],
+      "SB-SR": [
+        "SB",
+        "SR",
+        "heat"
+      ],
+      "SI-SP": [
+        "SI",
+        "SP",
+        "heat"
+      ],
+      "SI-LD": [
+        "SI",
+        "LD",
+        "heat"
+      ],
+      "SI-TD": [
+        "SI",
+        "TD",
+        "electric"
+      ],
+      "SI-TR": [
+        "SI",
+        "TR",
+        "electric"
+      ],
+      "SI-ST": [
+        "SI",
+        "ST",
+        "heat"
+      ],
+      "SI-SR": [
+        "SI",
+        "SR",
+        "heat"
+      ]
+    },
+    "version": "IEC-2026.12"
+  }
+}

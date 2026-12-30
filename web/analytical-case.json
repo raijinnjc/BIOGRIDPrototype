@@ -1,0 +1,204 @@
+{
+  "schema_version": "biogrid.route/1",
+  "model_version": "r06.1",
+  "scenario_id": "R05-anonim",
+  "scenario_type": "anonymous_research",
+  "windows": [
+    "Jendela 1",
+    "Jendela 2",
+    "Jendela 3"
+  ],
+  "units": {
+    "volume": "m³ per jendela",
+    "energy": "kWh per jendela",
+    "money": "Rp",
+    "unit_price": "Rp/m³",
+    "energy_price": "Rp/kWh",
+    "trip_cost": "Rp/rit"
+  },
+  "profiles": {
+    "donor": null,
+    "receiver": null,
+    "logistics": {
+      "road_km": null,
+      "travel_hours": null
+    }
+  },
+  "parameters": {
+    "generated": [
+      125,
+      25
+    ],
+    "releasable": [
+      125,
+      0
+    ],
+    "loading_limit": [
+      125,
+      125
+    ],
+    "arrival_capacity": [
+      125,
+      0,
+      0
+    ],
+    "process_capacity": [
+      0,
+      125,
+      0
+    ],
+    "generator_headroom_gross": [
+      0,
+      10000,
+      0
+    ],
+    "export_headroom": [
+      0,
+      10000,
+      0
+    ],
+    "primary_billable_cap": [
+      0,
+      10000,
+      0
+    ],
+    "surplus_billable_cap": [
+      0,
+      0,
+      0
+    ],
+    "gross_yield": 65,
+    "own_use": 5,
+    "quality_volume_factor": 1,
+    "transit_windows": 0,
+    "lag_windows": 1,
+    "primary_rate": 750,
+    "surplus_rate": 0,
+    "cash_fraction": 1,
+    "own_site_value": 10500,
+    "donor_cost": 2500,
+    "donor_avoided": 1000,
+    "receiver_cost": 8000,
+    "fixed_trip_cost": 600000,
+    "payload": 25,
+    "transfer_price": 12500
+  },
+  "proposed_lot": [
+    100,
+    0
+  ],
+  "route_clearance": "ASSUMED_FOR_SCENARIO",
+  "assumption_consent": true,
+  "assumptions": [
+    "Jendela berdurasi sama dan indeksnya bersifat ilustratif.",
+    "Tidak ada penyimpanan lintas jendela atau konsolidasi rit antarjendela.",
+    "Biaya tetap per rit ditanggung penerima. POME dipertahankan di asal sebagai pembanding.",
+    "R05: lot dan nilai energi bersifat inkremental terhadap operasi internal."
+  ],
+  "evidence": {
+    "generated": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "releasable": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "loading_limit": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "arrival_capacity": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "process_capacity": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "generator_headroom_gross": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "export_headroom": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "primary_billable_cap": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "surplus_billable_cap": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "gross_yield": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "own_use": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "quality_volume_factor": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "transit_windows": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "lag_windows": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "primary_rate": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "surplus_rate": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "cash_fraction": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "own_site_value": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "donor_cost": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "donor_avoided": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "receiver_cost": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "fixed_trip_cost": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "payload": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "transfer_price": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "proposed_lot": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    },
+    "route_clearance": {
+      "status": "HYPOTHETICAL_SCENARIO",
+      "source": "R05/data/case.json · kasus anonim. Ruang pasokan acuan 125 m³ untuk uji frontier; lot awal 100 m³."
+    }
+  }
+}

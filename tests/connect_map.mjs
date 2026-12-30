@@ -22,8 +22,8 @@ const create=document.createElementNS.bind(document)
 document.createElementNS=(ns,tag)=>{const x=create(ns,tag);if(tag==='svg')x.createSVGRect=()=>({});return x}
 for(const c of document.querySelectorAll('[checked]'))c.checked=true
 const storage=new Map()
-const location={assign(url){this.url=url}}
-const context=vm.createContext({...explore,Element:dom.Element,console,window,document,navigator:{platform:'Mac',userAgent:'Mozilla',appVersion:'5.0'},location,AbortController,
+const location={search:"?dataset=bangka",assign(url){this.url=url}}
+const context=vm.createContext({...explore,URLSearchParams,Element:dom.Element,console,window,document,navigator:{platform:'Mac',userAgent:'Mozilla',appVersion:'5.0'},location,AbortController,
   sessionStorage:{getItem:k=>storage.get(k),removeItem:k=>storage.delete(k),setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,matchMedia:q=>({matches:process.argv.includes('--mobile')&&/max-width|reduced-motion/.test(q)}),
   ResizeObserver:class{observe(){}},fetch:async(path,options={})=>{
     if(path.endsWith('json'))return {ok:true,json:async()=>JSON.parse(read(path.slice(1)))}

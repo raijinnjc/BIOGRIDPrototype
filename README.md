@@ -1,4 +1,25 @@
-# BIOGRID 2.0
+# BIOGRID R07 — Riau Dynamic POME Allocation Framework
+
+Jalankan dari folder ini dengan Python 3.10+ melalui `python3 -B app.py --open`. Server mendengarkan hanya di [127.0.0.1:8765](http://127.0.0.1:8765/). Pada Mac, buka Start BIOGRID.command. Tutup server lama di port yang sama sebelum berpindah versi.
+
+## Demo IEC Riau
+
+1. Mulai dari [Demo 5 langkah](http://127.0.0.1:8765/allocation.html#esai). Amati Agustus di Rohul Sawit Industri, lalu periksa bagaimana mutu membatasi umpan di Sei Pagar.
+2. Buka [12 PKS di Connect](http://127.0.0.1:8765/connect?view=all). Empat pasangan berada di bawah 25 km garis lurus. Pilih Sei Intan atau Sei Buatan untuk melihat kelompoknya. Semua 30 pasangan riset masih TUNDA.
+3. Pada [contoh panas 20 m³](http://127.0.0.1:8765/allocation.html#panas), bandingkan jarak jalan asumsi 15 dan 20 km di Rp600/kWh panas. Kembali ke 15 km, pilih **Bagi manfaat**, lalu coba Rp7.500/m³. Penerima rugi walaupun manfaat gabungan positif.
+4. Unduh perhitungan ilustrasi sebagai JSON. Pilih **Periksa bukti pasangan** untuk kembali ke data riset. Untuk menguji parameter lain, pilih **Coba asumsi simulasi** di Simulator. Contoh alokasi R07 dengan pilihan 40 m³ memakai asumsi berbeda dari contoh esai satu rit.
+5. Bandingkan strategi dan ekspor skenario dari Simulator. [A](docs/R07/example-A.json), [B](docs/R07/example-B.json) dan [C](docs/R07/example-C.json) tetap dapat diimpor sebagai contoh lama. JSON esai hanya laporan.
+
+## Menelusuri hasil
+
+Buka [Riset](http://127.0.0.1:8765/allocation.html#riset) untuk melihat pengamatan historis, keterbatasan, dan sumber. [Register Riau](web/riau.json) mencatat lokasi kandidat. [Mesin alokasi](riau.py) membandingkan strategi untuk satu pasangan, sedangkan [eksperimen esai](essay.py) menguji biaya satu rit. Nilai panas dan emisi angkutan tidak membuktikan manfaat operasional atau pengurangan emisi bersih.
+
+Tautan **Peta** mempertahankan konteks analisis. **Buka diagnosis** kembali ke mode bukti. **Lanjut simulasi** memulihkan asumsi yang tersimpan di tab untuk pasangan tersebut. Perhitungan yang mengubah asumsi memerlukan API Python.
+
+## Arsip fungsi Bangka dan R06
+
+Petunjuk di bawah berlaku untuk benchmark lama. Gunakan /bangka.html untuk simulator tahunan, /connect?dataset=bangka untuk direktori historis dan /analytical untuk eksperimen R06. Versi portabel hanya memuat Bangka. Publikasi R07 memerlukan persetujuan terpisah.
+
 
 Simulator berbahasa Indonesia untuk menguji kapan pembelian tambahan limbah cair sawit (POME) memberi nilai ekonomi bagi pembangkit biogas. Pengguna langsung mencoba tanpa akun. Visual 3D menggambarkan proses konseptual. Hasil model tidak membuktikan kelayakan operasional atau penghematan nyata.
 
@@ -8,13 +29,13 @@ Simulator berbahasa Indonesia untuk menguji kapan pembelian tambahan limbah cair
 
 ## Connect
 
-Gunakan aplikasi Python atau paket lengkap Vercel untuk membuka /connect. Versi statis public/index.html hanya untuk simulator portabel. Jangan mengunggah ZIP sebagai satu berkas ke GitHub.
+Buka /connect?dataset=bangka untuk direktori ini. Versi statis public/index.html hanya untuk simulator portabel. Jangan mengunggah ZIP sebagai satu berkas ke GitHub.
 
-Pilih calon pemasok dari Tengkalat, buka profil, tinjau sumber, isi asumsi pengangkutan dan uji simulasi. Buka hasil di simulator untuk membandingkan strategi. Periksa juga /connect langsung setelah unggah. Uji POST /pair dari formulir. Peta mencoba EOX 2024 saat online untuk demo nonkomersial dan memakai Natural Earth lokal saat citra gagal. [Panduan peta](docs/connect/ATLAS.md). PIKSEL belum aktif sebagai lapisan.
+Pilih calon pemasok dari Tengkalat, buka profil, tinjau sumber, isi asumsi pengangkutan dan uji simulasi. Buka hasil di simulator untuk membandingkan strategi. Periksa juga /connect?dataset=bangka langsung setelah unggah. Uji POST /pair dari formulir. Peta mencoba EOX 2024 saat online untuk demo nonkomersial dan memakai Natural Earth lokal saat citra gagal. [Panduan peta](docs/connect/ATLAS.md). PIKSEL belum aktif sebagai lapisan.
 
 [Ringkasan](docs/connect/SCOPE.md) · [Audit](docs/connect/AUDIT.md) · [Verifikasi](docs/connect/VERIFICATION.md)
 
-## Pilih cara menjalankan
+## Pilihan untuk Bangka historis
 
 | Kebutuhan | Lokasi | Kemampuan |
 | --- | --- | --- |
@@ -24,7 +45,7 @@ Pilih calon pemasok dari Tengkalat, buka profil, tinjau sumber, isi asumsi penga
 
 ## Lokal
 
-Buka **Start BIOGRID.command** pada Mac atau jalankan dari direktori utama dengan Python 3.9+.
+Buka **Start BIOGRID.command** pada Mac atau jalankan dari direktori utama dengan Python 3.10+.
 
 ```sh
 python3 -B app.py --open
@@ -32,20 +53,13 @@ python3 -B app.py --open
 
 Buka http://127.0.0.1:8765/ pada perangkat yang sama. Tekan Control+C di Terminal untuk berhenti. Tidak perlu instalasi paket untuk demo lokal. Gunakan browser modern yang mendukung modul JavaScript, DecompressionStream dan WebGL. Tambahkan `?flat=1` untuk skema 2D.
 
-## Git dan deploy
+## Pratinjau Vercel
 
-Gunakan isi folder ini sebagai akar repositori baru. Periksa berkas sebelum mengunggah, termasuk .gitignore. Repositori privat disarankan karena kode dan parameter riset ada di sini. Akses situs diatur terpisah dari akses repositori. Siapa pun yang dapat membuka versi statis dapat menyalin data demo di dalamnya.
+Gunakan akar repositori dengan [vercel.json](vercel.json), folder web sebagai keluaran statis dan api untuk fungsi Python. Direktori public hanya memuat Bangka portabel. Uji URL pratinjau terpisah sebelum mempertimbangkan promosi ke produksi.
 
-### Vercel untuk simulator lengkap
-
-1. Ekstrak BIOGRID-Demo.zip. Unggah isinya ke repositori Git privat. Pastikan vercel.json, app.py, api/, engine/ dan web/ berada pada tingkat yang sama.
-2. Di Vercel pilih Root Directory yang berisi vercel.json. Gunakan ./ jika berkas tersebut langsung berada di akar repositori. Pilih Framework Preset **Other**, matikan override Build Command dan Output Directory. vercel.json memilih web sebagai keluaran statis. Jangan arahkan Root Directory ke web atau public.
-3. Deploy commit terbaru ke Production. Periksa URL unik deployment terlebih dahulu. Halaman / harus terbuka dan /config harus mengembalikan JSON. Coba Rp421 lalu Rp422 dan periksa volume 38.854,47 lalu 62.388 m³/tahun. Uji juga domain produksi.
-4. Bila hanya alamat produksi yang 404, cek penetapan domain dan deployment Production. Jika keduanya gagal, cek commit yang dipakai dan daftar file di Build Output. Fungsi Python api/config.py, api/simulate.py dan api/pair.py menangani permintaan melalui WSGI. Procfile hanya untuk hosting WSGI terpisah.
-
-Jika fungsi hitung sementara gagal, situs tetap menyediakan hasil engine Python untuk preset yang sama persis dengan nilai surplus bulat Rp0–2.000/kWh. Demo 90 detik memakai hasil tersimpan itu langsung. Perubahan parameter khusus memerlukan fungsi Python aktif. Jalankan `python3 -B portable.py` untuk memperbarui `web/preset-results.json` bersama file portabel setelah perubahan model atau preset.
-
-Referensi [Vercel Python](https://vercel.com/docs/functions/runtimes/python/api-directory) dan [diagnosis 404](https://vercel.com/docs/errors/not_found).
+- Buka /allocation.html#panas, ubah 15 km menjadi 20 km dan cek POST /essay.
+- Buka /allocation.html#sim, periksa TUNDA, lalu jalankan contoh simulasi melalui POST /allocate.
+- Buka /connect?view=all dan periksa pemilihan lokasi. Periksa juga /bangka.html#sim dengan POST /simulate dan /analytical dengan POST /evaluate-route.
 
 ### Aplikasi lengkap di layanan Python WSGI
 
@@ -84,6 +98,11 @@ npm install --no-save --package-lock=false linkedom playwright
 node tests/controller.mjs
 node tests/controller.mjs --file
 python3 -B tests/run_browser.py
+node tests/r07.cjs
+# Dengan app.py berjalan di port 8765
+node tests/essay.cjs
+node tests/essay_map.cjs
+node tests/refinement.cjs
 ```
 
 Periksa ulang ekspor JSON dengan `python3 -B replay.py skenario.json`. Untuk memulihkan rilis, deploy kembali commit terakhir yang sudah diuji. Tidak ada basis data yang perlu dimigrasikan.
@@ -93,3 +112,15 @@ Periksa ulang ekspor JSON dengan `python3 -B replay.py skenario.json`. Untuk mem
 Lihat [arsitektur](docs/ARCHITECTURE.md) dan [data sumber Bangka](engine/inputs.json) dari [Sodri & Septriana, 2022](https://doi.org/10.3390/en15197265). Lisensi [Three.js](web/vendor/three.LICENSE) dan [Inter](web/vendor/inter.LICENSE) disertakan. Matplotlib hanya diperlukan untuk membuat ulang grafik riset opsional, di luar aplikasi.
 
 [Navigasi dan Motion](docs/NAVIGATION.md)
+
+## Batas pengalihan POME · R06
+
+Buka [Batas POME](/analytical) pada aplikasi lengkap atau kunjungi
+http://127.0.0.1:8765/analytical setelah menyalakan aplikasi lokal.
+Eksperimen anonim memperlihatkan pengaruh jadwal, batas tagih, biaya rit diskret,
+dan pembagian manfaat. Data historis Bangka tetap tersedia pada simulator tahunan.
+
+Dari profil kandidat Connect, **Buka batas POME** membawa identitas lokasi dan
+parameter per rit atau per m³ yang telah dimasukkan. Volume dan kapasitas tahunan
+tidak dikonversi menjadi jendela. **Buka simulator tahunan** meneruskan alur Connect lama.
+Ekspor analitis membawa input dan hasil turunan. Impor menghitung ulang dari input.
