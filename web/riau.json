@@ -162,7 +162,7 @@
       "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references"
     ],
     "PAGAR": [
-      "Mardianto, Amri, I., & Amri, A. (2026). Analisis produksi biometan pada biogas co-firing pilot plant Sei Pagar. Journal of the Bioprocess, Chemical, and Environmental Engineering Science, 7(2), 1–16.",
+      "Sumarno, M., Amri, I., & Amri, A. (2026). Analisis produksi biometan pada Biogas Co-Firing Pilot Plant PTPN V Sei Pagar. Journal of Bioprocess, Chemical and Environmental Engineering Science, 7(2), 1–16.",
       "https://doi.org/10.31258/jbchees.7.2.1-16"
     ],
     "ROKAN": [
@@ -184,6 +184,50 @@
     "DAS": [
       "Daş, G. S., Yeşilkaya, M., & Birgören, B. (2024). A two-stage stochastic model for an industrial symbiosis network under uncertain demand. Applied Mathematical Modelling, 125, 444–462.",
       "https://doi.org/10.1016/j.apm.2023.10.007"
+    ],
+    "SB20": [
+      "Nippon Koei Co., Ltd., & Kawasaki City. (2021, Maret). Project to promote development of circular economy for oil palm industry and 2050 zero carbon city in Riau Province region: FY2020 report. Ministry of the Environment, Japan.",
+      "https://www.env.go.jp/earth/coop/lowcarbon-asia/english/project/data/EN_IDN_2020_03.pdf"
+    ],
+    "SI23": [
+      "PT Mutuagung Lestari. (2023). RSPO assessment report: Sei Intan Palm Oil Mill – PT Perkebunan Nusantara V (ASA-4).",
+      "https://mutucertification.com/wp-content/uploads/2024/01/Summary-Report-RSPO-ASA-4-of-PT-Perkebunan-Nusantara-V-Sei-Intan-POM-subsidiary-of-PT-Perkebunan-Nusantara-III.pdf"
+    ],
+    "SHELL": [
+      "Ramadhan, A., Susilawati, A., & Nazaruddin. (2025). Development of a Python-based decision support system for evaluating biomass price feasibility in co-firing applications: Evidence from Riau, Indonesia. Journal of Ocean, Mechanical and Aerospace–Science and Engineering, 69(2), 138–145.",
+      "https://isomase.org/Journals/index.php/jomase/article/download/542/412"
+    ],
+    "MAP": [
+      "Mapbox. (n.d.). Directions API [Estimasi jaringan jalan].",
+      "https://docs.mapbox.com/api/navigation/directions/"
+    ],
+    "ERD": [
+      "Erdianto. (2020). Analisis teknis dan ekonomi pemanfaatan gas metana sebagai bahan bakar pengganti pada cogeneration system (studi kasus: PT Arya Rama Prakarsa Kabupaten Rokan Hulu Provinsi Riau) [Skripsi, Universitas Islam Negeri Sultan Syarif Kasim Riau].",
+      "https://repository.uin-suska.ac.id/28316/"
+    ],
+    "PIPE": [
+      "Syaifullah. (2016, September–Oktober). PLTBg Rantau Sakti: Limbah berbahaya yang jadi cahaya. BaKTI News, 129, 27–31.",
+      "https://bakti.or.id/sites/default/files/files/baktinews/BaKTINEWS%20EDISI%20129_low.pdf"
+    ],
+    "SHARE": [
+      "Perkebunan Indonesia. (2026, 23 Desember). Harga TBS sawit mitra swadaya Riau naik Rp102,49 per kg.",
+      "https://www.perkebunanindonesia.com/harga-tbs-sawit-mitra-swadaya-riau-naik-rp-10249-per-kg/"
+    ],
+    "PALM": [
+      "Kementerian Pertanian. (2024). Peraturan Menteri Pertanian Nomor 13 Tahun 2024 tentang pembelian tandan buah segar kelapa sawit produksi pekebun mitra.",
+      "https://peraturan.bpk.go.id/Download/372469/Permentan_13-2024_%28tte%29.pdf"
+    ],
+    "SYMB": [
+      "Mollica, M., Fraccascia, L., & Nastasi, A. (2025). What drives the success of online platforms for industrial symbiosis? An agent-based model. Ecological Economics, 230, 108502.",
+      "https://doi.org/10.1016/j.ecolecon.2024.108502"
+    ],
+    "DEA": [
+      "Danish Energy Agency. (2021). Pre-feasibility studies for renewable energy projects in Riau.",
+      "https://ens.dk/media/5125/download"
+    ],
+    "MERANTI": [
+      "Ramadani, S. (2022). Tinjauan yuridis terhadap perjanjian kontrak pengelolaan limbah cair di Perkebunan Nusantara III Pabrik Kelapa Sawit Sei Meranti dan Perkebunan Nusantara V Tanah Putih [Skripsi, Universitas Islam Riau].",
+      "https://repository.uir.ac.id/17365/1/181010033.pdf"
     ]
   },
   "sites": [
@@ -737,7 +781,7 @@
         "reference": false,
         "technology": "PKS",
         "capacity": "45–60 ton TBS/jam · nominal, kompilasi tim §5.1",
-        "note": "Biogas belum terkonfirmasi. Dua sumber melaporkan 45 dan 60 ton TBS/jam. Pemanfaatan di lahan pernah dikaji.",
+        "note": "Pada 2020 produksi POME mencapai 131.292 m³ dengan COD 56.177 mg/L. Pemanfaatan di lahan pernah dikaji. Sisa yang bisa dikirim belum diketahui.",
         "coordinateSource": "FR25",
         "sources": [
           "FR25",
@@ -752,7 +796,8 @@
         "transferable": null,
         "effectiveDemand": null,
         "operational": null,
-        "verification": "historical_only"
+        "verification": "historical_only",
+        "historySource": "SB20"
       },
       {
         "id": "SP",
@@ -802,7 +847,7 @@
         "reference": false,
         "technology": "Co-firing",
         "capacity": "45 ton TBS/jam · nominal, kompilasi tim §5.1",
-        "note": "Biogas co-firing. Kendala umpan tercatat pada 2021–2024. Kebutuhan kini belum diketahui.",
+        "note": "Biogas menggantikan sebagian cangkang di boiler. Umpan naik dari 54.381 m³ pada 2022 ke 114.230 m³ pada 2023. Kebutuhan saat ini belum diketahui.",
         "coordinateSource": "FR25",
         "sources": [
           "FR25",
@@ -965,7 +1010,7 @@
         "reference": false,
         "technology": "PKS",
         "capacity": "30 ton TBS/jam · nominal, kompilasi tim §5.1",
-        "note": "Biogas belum terkonfirmasi. ",
+        "note": "Audit 2023 mencatat kolam dan aplikasi lahan. Ketersediaan POME mentah saat ini belum diketahui.",
         "coordinateSource": "FR25",
         "sources": [
           "FR25",
@@ -979,7 +1024,8 @@
         "transferable": null,
         "effectiveDemand": null,
         "operational": null,
-        "verification": "historical_only"
+        "verification": "historical_only",
+        "historySource": "SI23"
       }
     ],
     "cases": {
@@ -1134,6 +1180,168 @@
         "heat"
       ]
     },
-    "version": "IEC-2026.12"
+    "version": "IEC-2026.12",
+    "roads": {
+      "SB-LD": {
+        "outKm": 13.485,
+        "backKm": 13.45
+      },
+      "SI-TD": {
+        "outKm": 45.609,
+        "backKm": 45.628
+      },
+      "SI-ST": {
+        "outKm": 39.801,
+        "backKm": 39.79
+      },
+      "SI-SR": {
+        "outKm": 10.794,
+        "backKm": 10.813
+      }
+    },
+    "routing": {
+      "mode": "kendaraan biasa",
+      "source": "MAP",
+      "screened": "2026-12-30",
+      "table": "L4",
+      "verifiedTanker": false
+    }
+  },
+  "iec": {
+    "version": "IEC-L1-L6.1",
+    "case": "SB-LD",
+    "referenceM3": 120000,
+    "feeding": [
+      {
+        "year": 2022,
+        "m3": 54381,
+        "gasM3": 832881,
+        "codKgM3": 46.6,
+        "imputedGas": true
+      },
+      {
+        "year": 2023,
+        "m3": 114230,
+        "gasM3": 1869352,
+        "codKgM3": 45.5
+      },
+      {
+        "year": 2024,
+        "m3": 105994,
+        "gasM3": 1519711,
+        "codKgM3": 42.1,
+        "through": "2024-11-18"
+      }
+    ],
+    "donor": {
+      "year": 2020,
+      "codKgM3": 56.177,
+      "productionM3": 131292,
+      "availableM3": null
+    },
+    "offers": [
+      {
+        "rpKg": 1850,
+        "kcalKg": 4300
+      },
+      {
+        "rpKg": 1900,
+        "kcalKg": 4264
+      },
+      {
+        "rpKg": 2000,
+        "kcalKg": 4190
+      }
+    ],
+    "roundKm": 26.934686,
+    "loadM3": 20,
+    "assumed": {
+      "removal": 0.8,
+      "methaneNm3PerKg": 0.35,
+      "methaneFraction": 0.6108,
+      "temperatureC": 36.52,
+      "mjNm3": 35.7,
+      "gasEfficiency": 0.8,
+      "shellEfficiency": 0.8,
+      "kmL": 3,
+      "rpL": 22477.5,
+      "fixedRp": 650000,
+      "processRpM3": 5000,
+      "opportunityRpM3": 5000
+    },
+    "rsiMonths": [
+      [
+        "Mei 2023",
+        17285.49,
+        71.43,
+        1616.72
+      ],
+      [
+        "Juni",
+        16166.99,
+        71.88,
+        1522.64
+      ],
+      [
+        "Juli",
+        16760,
+        63.87,
+        1470.48
+      ],
+      [
+        "Agustus",
+        6388,
+        59.3,
+        366.29
+      ],
+      [
+        "September",
+        12983,
+        50.75,
+        1077.01
+      ],
+      [
+        "Oktober",
+        16856,
+        68.93,
+        1303.64
+      ],
+      [
+        "November",
+        24210,
+        42.21,
+        1790.78
+      ],
+      [
+        "Desember",
+        20596,
+        77.61,
+        1465.41
+      ],
+      [
+        "Januari 2024",
+        26012,
+        72,
+        1608.53
+      ],
+      [
+        "Februari",
+        27107,
+        59,
+        1868.3
+      ],
+      [
+        "Maret",
+        26181,
+        88.64,
+        1949.8
+      ],
+      [
+        "April",
+        21946,
+        94.74,
+        1766.57
+      ]
+    ]
   }
 }

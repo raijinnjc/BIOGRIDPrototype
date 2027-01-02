@@ -49,14 +49,39 @@ function research(){
   }
   for(const s of registry.network.sites){
     const p=add($('profiles'),'p',s.name+' · '+s.area+' · '+(s.capacity||'Kapasitas belum diketahui')+'. '+s.note)
-    for(const id of s.sources)ref(p,id)
+    for(const id of [...s.sources,s.historySource].filter(Boolean))ref(p,id)
   }
   const obs=registry.observations
-  $('record').textContent='Pada 2021–2024, umpan kurang, kadar organik berubah dan operasi tidak teratur.'
+  $('record').textContent='Pada 2022, gangguan pengendali pembakar membuat sebagian gas dibakar di suar. Periksa kondisi alat sebelum menambah umpan.'
   $('cite').textContent='Laporan LCAM · hlm. 16–17 ↗'
   $('cite').title='Pemantauan 19 November 2021 hingga 18 November 2024. Terbit 27 Desember 2024.'
   $('cite').setAttribute('aria-label',$('cite').textContent+' '+$('cite').title)
   $('cite').href=registry.sources.R02[1]
+  const {feeding,referenceM3,rsiMonths}=registry.iec
+  const feed=add($('history'),'div')
+  add(feed,'h3','Umpan POME di Lubuk Dalam')
+  for(const year of feeding.filter(y=>!y.through)){
+    const row=add(feed,'div',null,'reading')
+    add(row,'span',year.year+' · '+number(year.m3)+' m³')
+    const share=100*year.m3/referenceM3
+    add(row,'strong',number(Math.round(share*100)/100)+'%')
+    add(add(row,'div',null,'rail'),'i').style.width=share+'%'
+  }
+  add(feed,'p','Acuan '+number(referenceM3)+' m³/tahun. Selisih '+number(referenceM3-feeding[1].m3)+' m³ pada 2023 belum menunjukkan kebutuhan pembelian. Data 2024 hanya sampai 18 November.')
+  link(feed,'LCAM · Tabel L1 esai ↗',registry.sources.R02[1])
+  const rsi=add($('history'),'div')
+  add(rsi,'h3','Listrik neto di Rohul Sawit Industri')
+  const peak=Math.max(...rsiMonths.map(m=>m[3]))
+  for(const i of [3,9,10]){
+    const [label,,,value]=rsiMonths[i]
+    const month=label.slice(0,3)+(i<8?' 2023':' 2024')
+    const row=add(rsi,'div',null,'reading')
+    add(row,'span',month)
+    add(row,'strong',number(value)+' MWh')
+    add(add(row,'div',null,'rail'),'i').style.width=100*value/peak+'%'
+  }
+  add(rsi,'p','Dari Februari ke Maret, umpan turun 926 m³ tetapi listrik neto naik 81,50 MWh. Volume saja belum menjelaskan hasil energi.')
+  link(rsi,'Bandingkan umpan dan listrik','#esai')
   for(const [heading,indices,labels,unit,note] of [
     ['Buah sawit yang diolah',[0,1],['Rancangan','Hingga 2022'],' ton/tahun','Pada awal operasi, volume POME yang diproses kurang dari '+number(obs[2].value)+'% kapasitas desain.'],
     ['Tingkat pengembalian investasi (IRR)',[3,4],['Estimasi awal','Estimasi revisi'],'%','Kedua estimasi historis ini belum memasukkan pendapatan karbon. IRR saat ini belum diketahui.']
@@ -385,13 +410,19 @@ function render(){
     }
     add(intro,'small',r.status+' · '+r.binding)
   }
+  const road=registry.network.roads[state.case]
+  if(road&&state.mode==='research')add(intro,'small','Estimasi jalan pergi '+number(road.outKm)+' km. Akses truk dan waktu tiba belum terverifikasi.')
+  if(state.case==='SB-LD'&&state.mode==='research'){
+    add(intro,'p',strategy?'Bandingkan pengolahan lokal dengan satu rit 20 m³. Dalam esai, tiga penawaran cangkang menghasilkan margin positif hanya pada potensi teoretis.':'Cortex perlu catatan umpan dan pemakaian uap pada hari yang sama. Connect perlu bukti sisa POME di Sei Buatan.')
+  }
+  if(state.case==='SB-LD'&&state.mode==='simulation')add(intro,'small','Latihan alokasi terpisah. Uji esai memakai satu rit 20 m³ dengan biaya dan hasil panas berbeda.')
   const actions=add(intro,'div',null,'actions')
   if(state.donor==='SB'&&state.receiver==='LD'){
-    link(actions,strategy?'Bagi manfaat':'Uji panas 20 m³',strategy?'#bagi':'#panas')
+    link(actions,'Uji panas 20 m³','#panas')
   }else if(state.receiver==='SP')link(actions,'Uji mutu','#mutu')
   else link(actions,'Cek jarak','#jejaring')
   link(actions,'Peta','/connect?case='+state.case+'&basis='+state.mode+(registry.network.cases[state.case]?'&focus=1':''))
-  link(actions,strategy?'Simulator':'Bandingkan',strategy?'#sim':'#strategi')
+  link(actions,strategy?'Cortex':'Bandingkan',strategy?'#sim':'#strategi')
   if(r.missing.length){
     if(strategy){
       add(output,'h3','Apa yang dibandingkan?')
@@ -402,7 +433,7 @@ function render(){
     add(evidence,'p','Dampak emisi bersih belum dapat ditentukan.')
     for(const site of (registry.network.cases[state.case]?registry.network:registry).sites.filter(s=>s.id===state.donor||s.id===state.receiver)){
       const note=add(evidence,'p',site.name+' · '+site.note)
-      for(const key of site.sources)link(note,' '+key,registry.sources[key][1])
+      for(const key of [...site.sources,site.historySource].filter(Boolean))link(note,' '+key,registry.sources[key][1])
     }
     const reasons=['Menentukan kekurangan umpan efektif.','Membatasi volume yang bisa dilepas dan diterima.','Menentukan kecocokan jendela dan jumlah rit.','Menguji apakah kedua pihak memperoleh manfaat.','Membatasi nilai energi yang dapat direalisasikan.','Menguji mitigasi terhadap kondisi tanpa transfer.']
     const gaps=details(breakdown,'Data yang diperlukan')
@@ -656,7 +687,7 @@ function route(){
     return
   }
   const strategy=location.hash==='#strategi'
-  $('heading').textContent=strategy?'Strategi POME':'Simulator POME'
+  $('heading').textContent=strategy?'Strategi POME':'Cortex'
   $('simulator').classList.toggle('comparing',strategy)
   document.title=(study?'Studi Lubuk Dalam':demo?'Demo terpandu':$('heading').textContent)+' · BIOGRID'
   syncNavigation()

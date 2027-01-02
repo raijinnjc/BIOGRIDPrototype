@@ -4,24 +4,26 @@ Jalankan dari folder ini dengan Python 3.10+ melalui `python3 -B app.py --open`.
 
 ## Demo IEC Riau
 
-1. Mulai dari [Demo 5 langkah](http://127.0.0.1:8765/allocation.html#esai). Amati Agustus di Rohul Sawit Industri, lalu periksa bagaimana mutu membatasi umpan di Sei Pagar.
-2. Buka [12 PKS di Connect](http://127.0.0.1:8765/connect?view=all). Empat pasangan berada di bawah 25 km garis lurus. Pilih Sei Intan atau Sei Buatan untuk melihat kelompoknya. Semua 30 pasangan riset masih TUNDA.
-3. Pada [contoh panas 20 m³](http://127.0.0.1:8765/allocation.html#panas), bandingkan jarak jalan asumsi 15 dan 20 km di Rp600/kWh panas. Kembali ke 15 km, pilih **Bagi manfaat**, lalu coba Rp7.500/m³. Penerima rugi walaupun manfaat gabungan positif.
-4. Unduh perhitungan ilustrasi sebagai JSON. Pilih **Periksa bukti pasangan** untuk kembali ke data riset. Untuk menguji parameter lain, pilih **Coba asumsi simulasi** di Simulator. Contoh alokasi R07 dengan pilihan 40 m³ memakai asumsi berbeda dari contoh esai satu rit.
-5. Bandingkan strategi dan ekspor skenario dari Simulator. [A](docs/R07/example-A.json), [B](docs/R07/example-B.json) dan [C](docs/R07/example-C.json) tetap dapat diimpor sebagai contoh lama. JSON esai hanya laporan.
+1. Buka [studi Riau](http://127.0.0.1:8765/allocation.html#riset) dan [demo Cortex dan Connect](http://127.0.0.1:8765/allocation.html#esai). Bandingkan umpan Lubuk Dalam dan listrik neto Rohul Sawit Industri. Uji mutu Sei Pagar tetap terpisah.
+2. Pada [Lokasi](http://127.0.0.1:8765/allocation.html#jejaring), ubah garis lurus menjadi estimasi jalan pergi. Pada ambang 25 km jumlah pasangan turun dari empat ke dua. [Connect](http://127.0.0.1:8765/connect?view=all) menunjukkan titik fasilitas. Akses truk tangki belum diverifikasi.
+3. Di [uji satu rit 20 m³](http://127.0.0.1:8765/allocation.html#panas) pilih penawaran Rp1.900/kg. Bandingkan margin teoretis Rp143.470, proksi 2023 −Rp224.606 dan proksi 2024 −Rp268.541. Proksi 2023 menjadi contoh awal. Pilih **Bagi manfaat** untuk memeriksa pengaruh kompensasi.
+4. Unduh laporan JSON. Tekan **Periksa bukti pasangan** untuk melihat data yang masih diperlukan. Latihan alokasi 40 m³ pada Cortex dan Strategi menggunakan asumsi terpisah.
+5. Bandingkan strategi dan ekspor skenario dari Cortex. [A](docs/R07/example-A.json), [B](docs/R07/example-B.json) dan [C](docs/R07/example-C.json) tetap dapat diimpor sebagai contoh lama. JSON esai hanya laporan.
+
+Lihat [acuan data dan pengujian](docs/R07/IEC-Cortex-Connect.md).
 
 ## Menelusuri hasil
 
 Buka [Riset](http://127.0.0.1:8765/allocation.html#riset) untuk melihat pengamatan historis, keterbatasan, dan sumber. [Register Riau](web/riau.json) mencatat lokasi kandidat. [Mesin alokasi](riau.py) membandingkan strategi untuk satu pasangan, sedangkan [eksperimen esai](essay.py) menguji biaya satu rit. Nilai panas dan emisi angkutan tidak membuktikan manfaat operasional atau pengurangan emisi bersih.
 
-Tautan **Peta** mempertahankan konteks analisis. **Buka diagnosis** kembali ke mode bukti. **Lanjut simulasi** memulihkan asumsi yang tersimpan di tab untuk pasangan tersebut. Perhitungan yang mengubah asumsi memerlukan API Python.
+Tautan **Peta** mempertahankan konteks analisis. **Buka Cortex** kembali ke mode bukti. **Lanjut di Cortex** memulihkan asumsi yang tersimpan di tab untuk pasangan tersebut. Perhitungan yang mengubah asumsi memerlukan API Python.
 
 ## Arsip fungsi Bangka dan R06
 
-Petunjuk di bawah berlaku untuk benchmark lama. Gunakan /bangka.html untuk simulator tahunan, /connect?dataset=bangka untuk direktori historis dan /analytical untuk eksperimen R06. Versi portabel hanya memuat Bangka. Publikasi R07 memerlukan persetujuan terpisah.
+Petunjuk di bawah berlaku untuk benchmark lama. Gunakan /bangka.html untuk Cortex tahunan, /connect?dataset=bangka untuk direktori historis dan /analytical untuk eksperimen R06. Versi portabel hanya memuat Bangka. Publikasi R07 memerlukan persetujuan terpisah.
 
 
-Simulator berbahasa Indonesia untuk menguji kapan pembelian tambahan limbah cair sawit (POME) memberi nilai ekonomi bagi pembangkit biogas. Pengguna langsung mencoba tanpa akun. Visual 3D menggambarkan proses konseptual. Hasil model tidak membuktikan kelayakan operasional atau penghematan nyata.
+Cortex berbahasa Indonesia untuk menguji kapan pembelian tambahan limbah cair sawit (POME) memberi nilai ekonomi bagi pembangkit biogas. Pengguna langsung mencoba tanpa akun. Visual 3D menggambarkan proses konseptual. Hasil model tidak membuktikan kelayakan operasional atau penghematan nyata.
 
 ## Demo juri
 
@@ -29,9 +31,9 @@ Simulator berbahasa Indonesia untuk menguji kapan pembelian tambahan limbah cair
 
 ## Connect
 
-Buka /connect?dataset=bangka untuk direktori ini. Versi statis public/index.html hanya untuk simulator portabel. Jangan mengunggah ZIP sebagai satu berkas ke GitHub.
+Buka /connect?dataset=bangka untuk direktori ini. Versi statis public/index.html hanya untuk Cortex portabel. Jangan mengunggah ZIP sebagai satu berkas ke GitHub.
 
-Pilih calon pemasok dari Tengkalat, buka profil, tinjau sumber, isi asumsi pengangkutan dan uji simulasi. Buka hasil di simulator untuk membandingkan strategi. Periksa juga /connect?dataset=bangka langsung setelah unggah. Uji POST /pair dari formulir. Peta mencoba EOX 2024 saat online untuk demo nonkomersial dan memakai Natural Earth lokal saat citra gagal. [Panduan peta](docs/connect/ATLAS.md). PIKSEL belum aktif sebagai lapisan.
+Pilih calon pemasok dari Tengkalat, buka profil, tinjau sumber, isi asumsi pengangkutan dan uji simulasi. Buka hasil di Cortex untuk membandingkan strategi. Periksa juga /connect?dataset=bangka langsung setelah unggah. Uji POST /pair dari formulir. Peta mencoba EOX 2024 saat online untuk demo nonkomersial dan memakai Natural Earth lokal saat citra gagal. [Panduan peta](docs/connect/ATLAS.md). PIKSEL belum aktif sebagai lapisan.
 
 [Ringkasan](docs/connect/SCOPE.md) · [Audit](docs/connect/AUDIT.md) · [Verifikasi](docs/connect/VERIFICATION.md)
 
@@ -95,7 +97,7 @@ Opsional untuk pengujian antarmuka dengan Node.js 22+, npm dan Chrome terpasang
 
 ```sh
 npm install --no-save --package-lock=false linkedom playwright
-node tests/controller.mjs
+node --test tests/*.mjs
 node tests/controller.mjs --file
 python3 -B tests/run_browser.py
 node tests/r07.cjs
@@ -118,9 +120,9 @@ Lihat [arsitektur](docs/ARCHITECTURE.md) dan [data sumber Bangka](engine/inputs.
 Buka [Batas POME](/analytical) pada aplikasi lengkap atau kunjungi
 http://127.0.0.1:8765/analytical setelah menyalakan aplikasi lokal.
 Eksperimen anonim memperlihatkan pengaruh jadwal, batas tagih, biaya rit diskret,
-dan pembagian manfaat. Data historis Bangka tetap tersedia pada simulator tahunan.
+dan pembagian manfaat. Data historis Bangka tetap tersedia pada Cortex tahunan.
 
 Dari profil kandidat Connect, **Buka batas POME** membawa identitas lokasi dan
 parameter per rit atau per m³ yang telah dimasukkan. Volume dan kapasitas tahunan
-tidak dikonversi menjadi jendela. **Buka simulator tahunan** meneruskan alur Connect lama.
+tidak dikonversi menjadi jendela. **Buka Cortex tahunan** meneruskan alur Connect lama.
 Ekspor analitis membawa input dan hasil turunan. Impor menghitung ulang dari input.

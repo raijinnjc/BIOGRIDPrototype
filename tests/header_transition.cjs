@@ -33,7 +33,7 @@ const assert=require('node:assert/strict')
   await page.waitForTimeout(500)
   const activeBounds=()=>page.locator('.mast nav [aria-current]').boundingBox()
   for(const [selector,url,title] of [
-   ['#simTab','**/allocation.html#sim','Simulator'],
+   ['#simTab','**/allocation.html#sim','Cortex'],
    ['.mast nav a[href="/#kasus"]','**/#kasus','Studi Kasus'],
    ['#connectLink','**/connect','Connect'],
    ['.mast nav a[href$="#strategi"]','**/allocation.html#strategi','Strategi'],

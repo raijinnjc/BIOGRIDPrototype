@@ -6,7 +6,7 @@
 <link rel="preload" href="/vendor/Inter.woff2" as="font" type="font/woff2" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="/riau.json" as="fetch" crossorigin>
 <link rel="preload" href="/r07-fields.json" as="fetch" crossorigin>
-<title>Alokasi POME Riau · BIOGRID</title>
+<title>Cortex · BIOGRID</title>
 <meta name="description" content="Jelajahi kapan jadwal, tambahan rit, dan hak tagih mengubah nilai pengalihan POME.">
 <link rel="icon" href="/logo_biogrid_pome_20261223_lime.svg">
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/shell.css"><link rel="stylesheet" href="/allocation.css">
@@ -15,14 +15,14 @@
 <body>
 <header class="mast">
 <a class="brand" href="/" aria-label="BIOGRID, studi kasus"><img src="/logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
-<nav aria-label="Navigasi utama"><a href="/#kasus">Studi Kasus</a><a href="/allocation.html#sim">Simulator</a><a href="/connect">Connect</a><a href="/allocation.html#strategi">Strategi</a><a class="library" href="#riset">Riset</a><span id="railCursor" aria-hidden="true"></span></nav>
+<nav aria-label="Navigasi utama"><a href="/#kasus">Studi Kasus</a><a href="/allocation.html#sim">Cortex</a><a href="/connect">Connect</a><a href="/allocation.html#strategi">Strategi</a><a class="library" href="#riset">Riset</a><span id="railCursor" aria-hidden="true"></span></nav>
 <div class="mastActions"><a class="guideLink" href="#esai"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v12l9-6Z"/></svg>Demo<span>5 langkah</span></a></div>
 </header>
 <script src="/initial-tab.js"></script>
 <main>
 <p id="boot" role="status">Menyiapkan studi Riau…</p>
 <section id="essay" hidden aria-label="Demo esai Riau">
-<div class="demoTop"><strong>Jejaring POME di Riau</strong><a href="#demo">Latihan biaya per rit</a></div>
+<div class="demoTop"><strong>BIOGRID Cortex dan Connect</strong><a href="#demo">Latihan terpisah 40 m³</a></div>
 <div id="chapters"></div>
 <div class="spread"><div id="storyCopy"></div><div id="labView"></div></div>
 <div class="demoTop"><a id="backStory"></a><a class="action-button" id="nextStory"></a></div>
@@ -30,7 +30,7 @@
 <div id="essaySources"></div><button id="essayFile" hidden>Unduh JSON esai</button>
 </section>
 <section id="demo" hidden aria-label="Demo terpandu">
-<div class="demoTop"><strong>Latihan logistik · skenario terpisah 40 m³</strong><a href="#sim">Kembali ke simulator</a></div>
+<div class="demoTop"><strong>Latihan logistik · skenario terpisah 40 m³</strong><a href="#sim">Kembali ke Cortex</a></div>
 <a href="#esai">Buka demo esai · dari kebutuhan ke pembagian manfaat</a><div id="stepsGuide" role="group" aria-label="Langkah demo"></div>
 <div class="spread">
 <div id="lessonCopy" aria-live="polite"><span class="location" id="stageCount"></span>
@@ -38,16 +38,16 @@
 <figure id="illustration" aria-live="polite"></figure>
 </div>
 <div class="demoTop"><button id="previous">Kembali</button><button class="action-button" id="forward"></button></div>
-<p>Contoh memakai asumsi. Skenario di simulator tidak berubah.</p>
+<p>Contoh memakai asumsi. Skenario di Cortex tidak berubah.</p>
 </section>
 <section id="study" hidden>
 <div class="spread">
 <div>
 <p class="location">Lubuk Dalam, Siak</p>
-<h1>Mengapa produksi biogas terganggu?</h1>
+<h1>Apakah pabrik perlu tambahan POME?</h1>
 <p class="lead">Biogas dari limbah cair sawit (POME) menggantikan sebagian cangkang sebagai bahan bakar boiler.</p>
 <div class="observation"><p id="record"></p><a id="cite" target="_blank" rel="noopener"></a></div>
-<div class="caseActions"><button id="tryCase" class="action-button">Coba simulasi <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></button><a href="#sim" id="realCase">Cek bukti</a></div>
+<div class="caseActions"><button id="tryCase" class="action-button">Coba Cortex <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></button><a href="#sim" id="realCase">Cek bukti</a></div>
 </div>
 <figure>
 <div class="toggle"><button class="path-option" id="localPath">Di pabrik</button><button class="path-option" id="transferPath">Jika dikirim</button></div>
@@ -77,32 +77,36 @@
 <div id="history"></div>
 </section>
 <div class="next"><div><h2>Perlukah pasokan dari pabrik lain?</h2>
-<p>Kebutuhan dan pasokan saat ini belum terverifikasi. Uji satu rit dengan asumsi esai.</p></div>
+<p>Untuk Sei Buatan dan Lubuk Dalam, kebutuhan dan pasokan serentak belum terbukti. Keenam simulasi berbasis catatan gas menghasilkan margin negatif.</p></div>
 <button id="experiment" class="action-button">Uji biaya 20 m³</button></div>
 <section class="essayResearch">
-<h2>Dari pengolahan lokal ke keputusan bersama</h2>
-<p>Pada 2022, Sei Rokan dan Sei Tapung pernah dipertimbangkan sebagai sumber POME (Pangarso &amp; Kusdiyantini, 2022). Pada 2026 keduanya dilaporkan memiliki fasilitas biogas (Adha, 2026). Nilai energi yang dapat dipakai sendiri perlu dihitung kembali sebelum menawarkan sisa POME.</p>
+<h2>Bagaimana Cortex dan Connect bekerja?</h2>
+<p>Cortex menghitung kebutuhan umpan yang bisa dipakai setelah memperhitungkan pasokan internal dan kesiapan alat. Connect mencocokkannya dengan sisa POME di pabrik asal, mutu saat tiba, jadwal dan biaya. Pengolahan lokal tetap menjadi pembanding.</p>
+<details><summary>Mengapa peran pabrik bisa berubah?</summary><p>Pada 2022, Sei Rokan dan Sei Tapung pernah dipertimbangkan sebagai sumber POME (Pangarso &amp; Kusdiyantini, 2022). Pada 2026 keduanya dilaporkan memiliki fasilitas biogas (Adha, 2026). Nilai energi yang dapat dipakai sendiri perlu dihitung kembali sebelum menawarkan sisa POME.</p><p>Di Rantau Sakti, pasokan melalui pipa pernah dihentikan sementara saat gas berlebih. Daya rata-rata yang dicatat sekitar 300 kW dari kapasitas 1 MW (Syaifullah, 2016 dan Erdianto, 2020). Untuk Sei Meranti dan Tanah Putih, perjanjian pengelolaan limbah yang dilaporkan Ramadani (2022) belum membuktikan pasokan untuk biogas.</p></details>
 <details><summary>Eksperimen terkait</summary><div class="caseIndex"><a href="#esai">Umpan RSI</a><a href="#mutu">Mutu Sei Pagar</a><a href="#jejaring">Peta kandidat</a><a href="#panas">Panas boiler</a><a href="#bagi">Kompensasi</a><a href="#demo">Biaya per rit</a></div></details>
 <details><summary>Apa yang harus dibuktikan sebelum memperluas jejaring?</summary>
 <p>Di Rantau Sakti, pembangkit desa 1 MW melayani 1.050 keluarga saat peresmian pada 2014. Pada 2023 pemerintah desa kembali membahas ketersediaan limbah dengan pengelola dan perusahaan. Pasokan dan pembagian tanggung jawab perlu disepakati (ESDM, 2014 dan Pemerintah Desa Rantau Sakti, 2023).</p>
-<ol><li>Bulan 1 sampai 3 · Cocokkan catatan operasi dua pabrik selama 30 sampai 90 hari yang sama. Periksa kebutuhan lokal, mutu, energi dan izin.</li><li>Bulan 4 sampai 6 · Kalibrasi model dengan operator dan minta dua penawaran angkutan untuk rute yang sama.</li><li>Bulan 7 sampai 9 · Tanpa pengiriman, bandingkan waktu, biaya dan kesalahan keputusan dengan prosedur operator pada informasi yang sama.</li><li>Bulan 10 sampai 12 · Uji fisik hanya jika izin, kesepakatan, manfaat bersama, mutu dan penurunan emisi terpenuhi. Pantau efluen, tumpahan dan pengaduan warga.</li></ol>
+<ol><li>Bulan 1 sampai 3 · Cocokkan catatan operasi dua pabrik selama 30 sampai 90 hari yang sama. Periksa kebutuhan lokal, mutu, energi dan izin.</li><li>Bulan 4 sampai 6 · Perbarui direktori Riau, periksa izin, ukur nilai jual bersih cangkang dan minta dua penawaran angkutan untuk rute yang sama.</li><li>Bulan 7 sampai 9 · Tanpa pengiriman, bandingkan waktu, biaya dan kesalahan keputusan dengan prosedur operator pada informasi yang sama.</li><li>Bulan 10 sampai 12 · Uji fisik hanya jika izin, kesepakatan, manfaat bersama, mutu dan penurunan emisi terpenuhi. Pantau efluen, tumpahan dan pengaduan warga.</li></ol>
 <p>Mahasiswa dan laboratorium kampus dapat menguji mutu dan memeriksa penghematan bahan bakar. Ukur biaya jasa, kesediaan membayar dan kemampuan operator mengulang analisis. Transaksi yang menguntungkan belum membuktikan manfaat platform.</p></details>
+<details><summary>Bagaimana mengukur manfaat bagi pekebun?</summary><p>Telusuri cangkang yang benar-benar tergantikan, hasil penjualan bersih, dan bagian yang masuk ke harga tandan buah segar (TBS) pekebun mitra. Komponen cangkang Rp14,16/kg TBS dilaporkan untuk periode 23 Desember 2026 hingga 12 Januari 2027 di Riau. Nilai historis ini tidak dapat diklaim sebagai dampak BIOGRID. Periksa sumber SHARE dan PALM.</p></details>
+<details><summary>Empat grafik dari esai</summary><div class="originals"><a href="/iec/01_Lubuk_Dalam.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/01_Lubuk_Dalam.png" alt="Umpan tahun 2022 dan 2023 mencapai 45,32% dan 95,19% dari acuan.">Umpan Lubuk Dalam ↗</a><a href="/iec/02_Rohul_Sawit_Industri.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/02_Rohul_Sawit_Industri.png" alt="Dari Februari ke Maret 2024, listrik neto naik meski umpan turun.">Umpan dan listrik RSI ↗</a><a href="/iec/03_Matriks_Jarak_Riau.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/03_Matriks_Jarak_Riau.png" alt="Dua pasangan memenuhi ambang 25 km juga lewat jalan, yaitu Sei Buatan–Lubuk Dalam dan Sei Intan–Sei Rokan.">Matriks 30 pasangan ↗</a><a href="/iec/04_Margin_per_Rit.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/04_Margin_per_Rit.png" alt="Tiga margin teoretis positif dan enam margin berdasarkan proksi operasi negatif.">Margin satu rit 20 m³ ↗</a></div></details>
 <details><summary>Apa yang sudah diuji di Bangka?</summary><p>Uji tim 30 Desember 2026 pada model historis v1.1.0. Saat nilai listrik surplus naik dari Rp421 ke Rp422/kWh, pilihan berubah dari 38.854,47 menjadi 62.388 m³/tahun. Pada nilai surplus nol, strategi adaptif dan berbasis target setara.</p>
-<p>Contoh Connect dari Fenyen Agro Lestari ke Tengkalat memakai 20.000 m³/tahun dan 1.000 rit hipotetis. Nilai 1,2 GWh × Rp1.575/kWh dikurangi logistik Rp280 juta, proses Rp60 juta dan biaya peluang Rp40 juta menghasilkan Rp1,51 miliar gabungan dalam simulasi.</p><a href="/bangka.html#sim">Ulangi simulasi listrik</a> · <a href="/connect?dataset=bangka">Direktori Bangka</a></details>
+<p>Contoh Connect dari Fenyen Agro Lestari ke Tengkalat memakai 20.000 m³/tahun dan 1.000 rit hipotetis. Nilai 1,2 GWh × Rp1.575/kWh dikurangi logistik Rp280 juta, proses Rp60 juta dan biaya peluang Rp40 juta menghasilkan Rp1,51 miliar gabungan dalam simulasi.</p><a href="/bangka.html#sim">Ulangi simulasi listrik</a> · <a href="/connect?dataset=bangka">Direktori Bangka</a><p>Pratinjau tim memakai contoh Bangka. Nama Cortex mengacu pada fungsi Simulasi POME. Keduanya belum menunjukkan uji lapangan di Riau.</p><div class="originals"><a href="/iec/05_Cortex.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/05_Cortex.png" alt="Simulasi POME untuk target listrik Bangka.">Cortex di Bangka ↗</a><a href="/iec/06_Connect.png" target="_blank" rel="noopener"><img loading="lazy" src="/iec/06_Connect.png" alt="Direktori calon mitra di Bangka.">Connect di Bangka ↗</a></div></details>
 </section>
 <details><summary>12 PKS dalam penapisan esai</summary><div id="profiles"></div>
 <p>Kapasitas nominal tidak menunjukkan POME yang tersedia. Lihat <a href="/connect?dataset=archive">arsip R07</a> untuk titik pembanding lama.</p></details>
 <details><summary>Metode dan batas interpretasi</summary>
-<p>Makropoulos dkk. (2024) menilai kecocokan material dan nilai ekonomi. Daş dkk. (2024) mengkaji ketidakpastian permintaan. BIOGRID mengaitkan keduanya dengan diagnosis proses biogas. Belum ada bukti keunggulan atas metode dengan data dan kendala setara.</p>
+<p>Makropoulos dkk. (2024) menilai kecocokan material dan nilai ekonomi. Mollica dkk. (2025) membahas platform simbiosis industri. Kajian angkutan POME di Tandun sudah dilakukan Khumaidah dkk. (2016). BIOGRID mengaitkan keduanya dengan diagnosis proses biogas. Belum ada bukti keunggulan atas metode dengan data dan kendala setara.</p>
 <p>Uji mutu Sei Pagar dan contoh panas 20 m³ berdiri sendiri. Latihan alokasi memakai COD setara dan asumsi mutu lain, tanpa mengalihkan hasil Sei Pagar ke pabrik berbeda.</p>
+<p>Penyaringan 12 PKS menyisakan dua pasangan dengan estimasi jalan pergi hingga 25 km. Jarak dari Sei Intan ke Sei Rokan lebih pendek. Pasangan Sei Buatan dan Lubuk Dalam dipilih karena tersedia data mutu sumber dan catatan gas penerima.</p>
 <p>Periksa data dari periode yang sama. Batasi kebutuhan umpan berdasarkan kesiapan, beban organik, reaktor, gas, pemanfaatan energi dan residu. Kurangi umpan internal yang sesuai. Cocokkan volume yang dapat dilepas, waktu datang, mutu dan izin sebelum menghitung rit.</p>
 <p>Harga mengalihkan manfaat antarpihak. Nilai gabungan menghitung energi yang bisa dimanfaatkan dikurangi seluruh biaya tambahan. Bandingkan dengan penjadwalan, perawatan dan pengolahan lokal. Keunggulan terhadap SOP atau spreadsheet belum diuji.</p>
 <p>Emisi acuan kedua pihak dikurangi emisi proyek, perjalanan, penyimpanan, kebocoran dan residu. Setiap faktor harus saling terpisah. Potensi metana, gas yang dilepas, ditangkap dan dimusnahkan memerlukan pengukuran tersendiri. Mitigasi terjadi di fasilitas. Pendapatan kredit karbon di luar model.</p>
-<p>Ekspor JSON menyimpan parameter per periode. Saat diimpor, Python menghitung ulang hasil. Model membandingkan satu pasangan dalam satu jendela, dengan rit paralel. Jarak jalan hanya informasi karena biaya rit sudah pulang pergi.</p></details>
-<details><summary>Sumber penelitian</summary><p>Kutipan mengikuti dokumen konsolidasi. Tanggal yang tidak tercantum belum diketahui. Status aktual setiap lokasi perlu diperiksa kembali.</p><div id="refs"></div></details>
+<p>Ekspor JSON menyimpan parameter per periode. Saat diimpor, Python menghitung ulang hasil. Model membandingkan satu pasangan dalam satu jendela, dengan rit paralel. Dalam latihan alokasi, tarif sudah mencakup perjalanan pulang-pergi. Dalam uji esai, jarak 26,935 km menentukan biaya solar. Hasil JSON esai merupakan laporan terpisah.</p></details>
+<details><summary>Sumber penelitian</summary><p>Sumber mencakup esai Cortex dan Connect dan arsip R07. Tanggal yang tidak tercantum belum diketahui. Status aktual setiap lokasi perlu diperiksa kembali.</p><div id="refs"></div></details>
 </section>
 <section id="simulator" hidden>
-<div class="intro"><div class="demoTop"><h1 id="heading">Diagnosis POME</h1></div><div id="explain">
+<div class="intro"><div class="demoTop"><h1 id="heading">Cortex</h1></div><div id="explain">
 <p>Apakah manfaat pengiriman POME menutup biayanya?</p>
 <p>Bandingkan manfaat dan emisi empat pilihan.</p>
 </div>
