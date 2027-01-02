@@ -779,7 +779,7 @@ async function beginTour(){
     }))
     if(!tourActive||job!==demoSerial)return
     tourCases=cases;$('tourNext').disabled=false;chapter(0)
-  }catch{if(tourActive&&job===demoSerial)put('tourTitle','Demo belum tersedia. Periksa koneksi ke simulator.')}
+  }catch{if(tourActive&&job===demoSerial)put('tourTitle','Demo belum tersedia. Periksa koneksi ke Cortex.')}
 }
 $('replay2019').onclick=()=>{
   $('evidence').close();navigate('lab');setPreset(5)
@@ -930,11 +930,11 @@ $('compareSaved').onclick=async()=>{
 }
 
 function commands(){
-  const list=[[riauHome?'Studi kasus':'Kasus Bangka','storyTab'],['Mulai simulasi','simTab'],[riauHome?'Pelajari studi kasus':'Demo 90 detik','startTour'],
+  const list=[[riauHome?'Studi kasus':'Kasus Bangka','storyTab'],['Buka Cortex','simTab'],[riauHome?'Pelajari studi kasus':'Demo 90 detik','startTour'],
     ['Bandingkan strategi','compareTab'],['Buka riset','info'],['Ekspor hasil','export'],['Skenario saya','library'],
     ['Atur ulang simulasi','reset'],['Jelajahi Connect','connectLink']]
   const query=$('findCmd').value.toLowerCase().trim()
-  const items=list.filter(([name,id])=>((riauHome&&!['library','reset','export'].includes(id))||config)&&$(id)&&!$(id).disabled&&!$(id).hidden&&name.toLowerCase().includes(query))
+  const items=list.filter(([name,id])=>((riauHome&&!['library','reset','export'].includes(id))||config)&&$(id)&&!$(id).disabled&&!$(id).hidden&&(name+(id==='simTab'?' simulator simulasi':'')).toLowerCase().includes(query))
   $('actions').replaceChildren(...items.map(([name,id])=>actionable(name,()=>{
     $('commands').close()
     if(['library','reset'].includes(id))navigate('lab')

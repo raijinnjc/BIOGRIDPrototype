@@ -3,7 +3,7 @@ export function distance(a,b){
   if(!a||!b)return null
   const rad=Math.PI/180
   const h=Math.sin((a[1]-b[1])*rad/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin((a[0]-b[0])*rad/2)**2
-  return 12742.0176*Math.asin(Math.min(1,Math.sqrt(h)))
+  return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
 }
 export function candidates(sites,origin,{mode,query='',region='',radius='',identity='',sort='near',profile='',referenceOnly=false}){
   const match=query.toLowerCase().trim()

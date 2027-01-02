@@ -297,3 +297,5 @@ html,body{overflow-x:clip}
 @media(max-width:800px){
  main.inspecting #status{top:8px;left:56px;right:8px;transform:none;font-size:12px;text-align:center}
 }
+
+#reset{flex-shrink:0;white-space:nowrap}

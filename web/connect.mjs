@@ -48,7 +48,7 @@ document.addEventListener('pointerdown',closeOutside,true)
 document.addEventListener('focusin',closeOutside)
 document.addEventListener('scroll',e=>{if(!directories.hidden&&!directories.contains(e.target))directoryMenu(false)},true)
 window.addEventListener?.('resize',()=>directoryMenu(false))
-let cases={},handoff,overviewMode=false
+let roads={},cases={},handoff,overviewMode=false
 const assessments=new Map()
 function caseId(site){
   const route=pair(origin,site,mode)
@@ -106,7 +106,7 @@ function focusCluster(button){
   $('status').textContent=''
   const points=[coords(byId(id))]
   for(const [source,target] of Object.values(cases)){
-    if(source===id&&distance(byId(id).coordinates,byId(target).coordinates)<25)
+    if(source===id&&distance(byId(id).coordinates,byId(target).coordinates)<=25)
       points.push(coords(byId(target)))
   }
   list(false)
@@ -173,7 +173,7 @@ function paint(){
     if(overviewMode){
       for(const [a,b] of Object.values(cases)){
         const pair=[byId(a),byId(b)]
-        if(distance(pair[0].coordinates,pair[1].coordinates)<25)
+        if(distance(pair[0].coordinates,pair[1].coordinates)<=25)
           L.polyline(pair.map(coords),{color:'#c9ef8c',dashArray:'5 7',weight:2.5,interactive:false}).addTo(edges)
       }
     }else for(const s of visible.filter(s=>!s.reference&&(checked.has(s.id)||s.id===current?.id))){
@@ -188,7 +188,7 @@ function paint(){
   if(origin.coordinates&&radius>0&&radius<=300){
     L.circle(coords(origin),{radius:radius*1000,weight:1.5,color:'#d8f6ab',fillOpacity:.055,interactive:false}).addTo(edges)
   }
-  $('guide').textContent=overviewMode?'Jarak lurus · pasokan belum terverifikasi':hasLink?'Garis putus-putus menunjukkan jarak lurus.':current&&!current.coordinates?'Lokasi ini belum memiliki koordinat.':historical?'Pilih lokasi di peta atau daftar untuk menguji biaya.':'Pilih penanda untuk memeriksa sumber dan teknologi.'
+  $('guide').textContent=overviewMode?'4 garis lurus ≤ 25 km. Dua juga lolos estimasi jalan.':hasLink?'Garis putus-putus menunjukkan jarak lurus.':current&&!current.coordinates?'Lokasi ini belum memiliki koordinat.':historical?'Pilih lokasi di peta atau daftar untuk menguji biaya.':'Pilih penanda untuk memeriksa sumber dan teknologi.'
 }
 function focusSite(s){
   if(!map)return
@@ -410,7 +410,7 @@ function render(){
   close.onclick=()=>{list(false);$('listToggle').focus()}
   $('results').replaceChildren(close)
   if(overviewMode){
-    $('count').textContent='Jarak lurus · pasokan belum terverifikasi'
+    $('count').textContent='4 garis lurus ≤ 25 km. Dua juga lolos estimasi jalan.'
     $('listToggle').textContent='Daftar (12)'
     for(const s of sites){
       const item=node('div',undefined,'result')
@@ -425,7 +425,8 @@ function render(){
     return
   }
   const points=rows.filter(r=>r.coordinates).length
-  const count=cases['SB-LD']?rows.filter(site=>!site.reference).length+' kandidat · belum terverifikasi':rows.length+' kandidat · '+points+' di peta'
+  const refs=rows.filter(s=>s.reference).length
+  const count=cases['SB-LD']?(rows.length-refs)+' kandidat'+(refs?' + '+refs+' pembanding':'')+' · TUNDA':rows.length+' kandidat · '+points+' di peta'
   $('count').textContent=valid?count:'Radius 0–20.000 km'
   $('listToggle').textContent='Daftar ('+rows.length+')'
   if(!origin.coordinates)$('results').append(node('p','Titik asal belum tersedia. Jarak dan radius belum bisa dihitung.'))
@@ -440,8 +441,10 @@ function render(){
     }
     const item=node('div',undefined,'result');item.dataset.site=s.id
     const b=node('button'),line=node('span',undefined,'row')
-    line.append(node('strong',s.name),node('span',s.km==null?'—':km(s.km),'km'))
-    b.append(line,node('small',kind(s)+' · '+s.area+(s.coordinates?'':' · Tanpa titik')))
+    const road=roads[caseId(s)]
+    const prefix=cases['SB-LD']?'Lurus ':''
+    line.append(node('strong',s.name),node('span',s.km==null?'—':prefix+km(s.km),'km'))
+    b.append(line,node('small',kind(s)+' · '+s.area+(s.coordinates?'':' · Tanpa titik')+(road?' · Jalan ≈ '+num(road.outKm,3)+' km':'')))
     if(!cases['SB-LD'])b.append(node('small',status[s.identity]+' · '+(calculations.has(key(s))?'Sudah diuji':'Belum dikonfirmasi'),'proof'))
     const assessed=assessments.get(caseId(s))
     if(assessed)b.append(node('small','Simulasi · '+assessed.result.status+' · '+num(assessed.result.preferred)+' m³'))
@@ -491,9 +494,10 @@ function openProfile(s,source=false){
   $('economy').open=false
   $('company').textContent=s.company+' · '+s.area
   const [from,to]=mode==='mill'?[s,origin]:[origin,s]
+  const road=!source&&roads[caseId(s)]
   $('journey').hidden=source
   $('journey').replaceChildren(node('strong',km(distance(origin.coordinates,s.coordinates))),
-    node('small',s.coordinates&&origin.coordinates?'Garis lurus · rute jalan belum diketahui':'Koordinat salah satu lokasi belum tersedia'),
+    node('small',s.coordinates&&origin.coordinates?(road?'Garis lurus · jalan pergi ≈ '+num(road.outKm,3)+' km':'Garis lurus · estimasi jalan belum tersedia'):'Koordinat salah satu lokasi belum tersedia'),
     node('span',from.name+' → '+to.name))
   $('assurance').textContent=source?'Lokasi awal pencarian.':'Ketersediaan POME dan penerimaan belum dikonfirmasi.'
   focusSite(s)
@@ -504,11 +508,14 @@ function openProfile(s,source=false){
     ['Bukti identitas',status[s.identity]],['Wilayah',s.address||s.area],['ID UML dilaporkan',s.uml],
     ['Lintang, bujur',s.coordinates?[...s.coordinates].reverse().join(', '):unknown],
     ['Jarak lurus',source?'Titik awal':km(distance(origin.coordinates,s.coordinates))],
-    ['Rute jalan dan waktu',unknown],['Kapasitas publik',s.capacity],['POME eksternal',unknown],
+    ...(road?[
+      ['Jalan pergi / kembali',num(road.outKm,3)+' / '+num(road.backKm,3)+' km'],
+      ['Estimasi Mapbox','Kendaraan biasa, 30 Des 2026 (Tabel L4). Akses truk dan waktu belum diverifikasi.']
+    ]:[['Rute jalan dan waktu',unknown]]),['Kapasitas publik',s.capacity],['POME eksternal',unknown],
     ['Mutu dan ruang proses',unknown],['Pemanfaatan di asal',unknown],
     ['Jadwal dan penerimaan',unknown],['Izin dan kontrak',unknown],['Status operasi terkini',unknown],['Kontak grup',s.contact],['Periode sumber',s.observed],['Dokumen diperiksa',s.checked]
   ]),node('p',s.note),node('h3','Dasar informasi'))
-  for(const key of s.sources){
+  for(const key of new Set([...s.sources,s.historySource,road?'MAP':null].filter(Boolean))){
     const [title,url]=sources[key]
     const a=node('a',title+(key===s.coordinateSource?' · titik':'')+' ↗')
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';content.append(a)
@@ -538,10 +545,10 @@ function openProfile(s,source=false){
     const id=caseId(s)
     const resume=assessed&&params.get('case')===id&&params.get('basis')==='simulation'
     const destination='/allocation.html?case='+id+'&basis='
-    $('plan').textContent=resume?'Lanjut simulasi':'Buka diagnosis'
+    $('plan').textContent=resume?'Lanjut di Cortex':'Buka Cortex'
     $('plan').onclick=()=>location.assign(destination+(resume?'simulation':'research')+'#sim')
     if(!source&&assessed&&!s.reference){
-      const other=node('a',resume?'Periksa bukti fasilitas':'Lanjut simulasi tersimpan')
+      const other=node('a',resume?'Periksa bukti fasilitas':'Lanjut di Cortex dengan asumsi tersimpan')
       other.href=destination+(resume?'research':'simulation')+'#sim'
       content.prepend(other)
     }
@@ -684,7 +691,7 @@ $('send').onclick=()=>{
       filters:Object.fromEntries(['query','region','radius','identity','sort','profileType'].map(id=>[id,$(id).value]))}))
     sessionStorage.setItem('bg-plan',JSON.stringify(calculations.get(key(current)).plan))
     location.assign('/?pair=1#sim')
-  }catch{$('outcome').append(node('p','Aktifkan penyimpanan tab untuk membuka simulator.'))}
+  }catch{$('outcome').append(node('p','Aktifkan penyimpanan tab untuk membuka Cortex.'))}
 }
 // Facility identity and route assumptions are passed independently of annual energy balances.
 $('analyticalPair').onclick=async()=>{
@@ -754,6 +761,7 @@ function compare(){
   const metrics=historical?null:[
     ['Bukti operasi',()=> 'TUNDA'],
     ['Jarak lurus',s=>km(distance(origin.coordinates,s.coordinates))],
+    ...(Object.keys(roads).length?[['Estimasi jalan pergi',s=>roads[caseId(s)]?num(roads[caseId(s)].outKm,3)+' km':unknown]]:[]),
     ['Teknologi',s=>cases[caseId(s)][2]==='heat'?'Co-firing':'Listrik'],
     ['Periode simulasi',s=>({day:'Harian',week:'Mingguan',year:'Tahunan'})[assessments.get(caseId(s))?.input.period]||unknown],
     ['Simulasi',s=>assessments.get(caseId(s))?.result.status||'Belum diuji'],
@@ -890,7 +898,7 @@ async function init(){
     const registry=await json(historical?'/facilities.json':'/riau.json')
     const archive=params.get('dataset')==='archive'||Object.hasOwn(registry.cases||{},params.get('case'))
     const essay=!historical&&!archive
-    if(essay)Object.assign(registry,registry.network)
+    if(essay){Object.assign(registry,registry.network);roads=registry.roads}
     else if(archive&&!historical)document.querySelector('h1').textContent='Direktori Riau'
     if(historical){
       document.querySelector('h1').textContent='Direktori historis'
@@ -953,7 +961,7 @@ async function init(){
     if(!historical)return
   }catch{
     $('count').textContent='Direktori tidak dapat dimuat.'
-    $('status').textContent='Muat ulang atau buka Simulasi.'
+    $('status').textContent='Muat ulang atau buka Cortex.'
     return
   }
   try{

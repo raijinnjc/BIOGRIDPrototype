@@ -15,7 +15,7 @@ def make_server(host, port, application):
 
 
 WEB = ROOT/'web'
-TYPES = {'.json':'application/json','.geojson':'application/geo+json','.svg':'image/svg+xml','.html':'text/html','.css':'text/css','.js':'text/javascript',
+TYPES = {'.png':'image/png','.json':'application/json','.geojson':'application/geo+json','.svg':'image/svg+xml','.html':'text/html','.css':'text/css','.js':'text/javascript',
          '.mjs':'text/javascript','.woff2':'font/woff2','.LICENSE':'text/plain'}
 FILES = {'/'+p.relative_to(WEB).as_posix():p for p in WEB.rglob('*') if p.suffix in TYPES}
 FILES['/'] = WEB/'index.html'

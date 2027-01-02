@@ -27,6 +27,7 @@ async function test(){
         [null,'#begin'],['#simTab','#output h2'],['#switch','.balance'],
         ['.mast a[href$="#strategi"]','.comparison'],['.mast .library','#study'],
         ['.mast a[href="/connect"]','#map .pin'],['.mast .library','#study'],
+        ['#study details:has(.caseIndex) summary','.caseIndex'],
         ['#study a[href="#demo"]','#illustration svg'],['#forward','#illustration dl']
       ]){
         if(link)await page.click(link)
@@ -35,7 +36,9 @@ async function test(){
         await page.waitForTimeout(dir?1100:650)
         const position=await page.evaluate(()=>{
           const r=document.querySelector('.mast nav').getBoundingClientRect()
-          return [Math.round(r.x),Math.round(r.y+scrollY)]
+          // Sticky navigation stays fixed in viewport space while opening research details.
+          const sticky=getComputedStyle(document.querySelector('.mast')).position==='sticky'
+          return [Math.round(r.x),Math.round(sticky?r.y:r.y+scrollY)]
         })
         anchor??=position
         assert.deepEqual(position,anchor,link||'home')
@@ -47,7 +50,7 @@ async function test(){
       })
       await page.waitForSelector('#output:not([inert]) .balance')
       await page.waitForTimeout(650)
-      assert.equal(await page.locator('.mast nav [aria-current]').textContent(),'Simulator')
+      assert.equal(await page.locator('.mast nav [aria-current]').textContent(),'Cortex')
       assert.equal(await page.evaluate(()=>document.querySelector('#workspace').getAnimations().length),0)
       const scenario=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('r07')))
       let calls=0

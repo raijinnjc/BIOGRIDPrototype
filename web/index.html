@@ -17,7 +17,7 @@
 <header class="mast">
 <a class="brand" href="#kasus" data-screen-link="story" aria-label="BIOGRID, studi kasus Riau"><img src="logo_biogrid_pome_20261223_lime.svg" width="34" height="34" alt=""><strong>BIOGRID</strong></a>
 <nav aria-label="Navigasi utama"><button id="storyTab" data-screen-link="story" aria-current="page">Studi Kasus</button>
-<button id="simTab" data-screen-link="lab">Simulator</button>
+<button id="simTab" data-screen-link="lab">Cortex</button>
 <a id="connectLink" href="/connect">Connect</a>
 <button id="compareTab" data-screen-link="analysis">Strategi</button>
 <button class="library" id="info">Riset</button><span id="navLine" aria-hidden="true"></span></nav>
@@ -27,9 +27,9 @@
 <div class="workspace" id="workspace">
 <section class="intro" id="story" aria-labelledby="question">
 <h1 id="question" tabindex="-1">Kapan POME lebih bernilai jika dialihkan?</h1>
-<p>Pabrik sawit bisa mengolah limbah cairnya (POME) menjadi listrik atau panas. Jika energi itu bisa dipakai di tempat, kapan pengiriman ke pabrik lain masuk akal?</p>
-<p class="premise">BIOGRID memeriksa kebutuhan penerima dan sisa POME di pabrik asal. Bandingkan manfaat bagi kedua pihak dan periksa dampak emisinya.</p>
-<button id="begin" class="primary" data-screen-link="lab">Coba simulator <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<p>Pabrik sawit di Riau bisa mengolah limbah cairnya (POME) menjadi panas atau listrik. Apakah manfaatnya lebih besar jika diolah di pabrik lain?</p>
+<p class="premise">Cortex memeriksa kebutuhan energi. Connect mencari calon mitra. Uji apakah nilai energi tambahan bisa menutup biaya pengiriman.</p>
+<button id="begin" class="primary" data-screen-link="lab">Buka Cortex <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 <button id="startTour" disabled><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-11 7Z"/></svg>Pelajari studi kasus</button>
 <p class="access"><a href="/allocation.html#esai">Baru pertama kali? <u>Ikuti demo 5 langkah</u></a></p>
 </section>
@@ -56,8 +56,8 @@
 <div id="steps" aria-label="Pilih proses"></div>
 <div class="explain"><span id="inspection"></span><button id="cut" hidden>Buka kubah</button></div>
 </section>
-<aside id="lab" aria-label="Simulator tahunan" inert>
-<div class="row"><h2 id="labTitle" tabindex="-1">Simulasi POME</h2><button class="plain" id="reset">Atur ulang</button></div>
+<aside id="lab" aria-label="Cortex tahunan" inert>
+<div class="row"><h2 id="labTitle" tabindex="-1">Cortex</h2><button class="plain" id="reset">Atur ulang</button></div>
 <label class="visually-hidden" for="preset">Skenario tahunan</label>
 <select id="preset" aria-describedby="note"></select>
 <p id="note"></p>
